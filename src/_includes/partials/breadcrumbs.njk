@@ -1,10 +1,11 @@
 {%- if breadcrumbs %}
-<nav aria-label="Você está em" class="text-sm text-ink-soft">
+{#- crumbsLight: versão clara para fundo escuro (hero verde) #}
+<nav aria-label="Você está em" class="text-sm {{ 'text-ivory/80' if crumbsLight else 'text-ink-soft' }}">
   <ol class="flex flex-wrap items-center gap-2">
-    <li><a href="/" class="hover:text-ink">Início</a></li>
+    <li><a href="/" class="{{ 'hover:text-ivory' if crumbsLight else 'hover:text-ink' }}">Início</a></li>
     {%- for b in breadcrumbs %}
-    <li aria-hidden="true" class="text-gray">›</li>
-    <li>{% if loop.last %}<span aria-current="page" class="text-ink">{{ b.name }}</span>{% else %}<a href="{{ b.url }}" class="hover:text-ink">{{ b.name }}</a>{% endif %}</li>
+    <li aria-hidden="true" class="{{ 'text-ivory/60' if crumbsLight else 'text-gray' }}">›</li>
+    <li>{% if loop.last %}<span aria-current="page" class="{{ 'text-ivory' if crumbsLight else 'text-ink' }}">{{ b.name }}</span>{% else %}<a href="{{ b.url }}" class="{{ 'hover:text-ivory' if crumbsLight else 'hover:text-ink' }}">{{ b.name }}</a>{% endif %}</li>
     {%- endfor %}
   </ol>
 </nav>

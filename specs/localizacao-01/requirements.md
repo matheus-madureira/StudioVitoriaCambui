@@ -14,6 +14,7 @@ Pedido do Matheus (2026-12-20): na página Localização, do tablet para cima, o
 - R4. O campo de origem mostra "CEP ou endereço completo".
 - R6. **Rodapé.** O texto "Vitória Cambuí · Beauty Studio © <ano> - Todos os direitos reservados." fica em maiúsculas, com o mesmo tamanho, peso e espaçamento de "Privacidade" e "Cookies", à direita na mesma linha.
 - R7. **Home, Cartão fidelidade.** O mesmo arranjo do mapa: do tablet para cima, a foto dos cartões ocupa toda a metade esquerda da seção, de cima a baixo e até a borda, sem arredondamento; o texto fica à direita. No celular, nada muda.
+- R8. **Sobre, topo.** Só o bloco "Sobre / Prazer, Vitória Cambuí." ganha o fundo verde do estúdio (`#2F4234`, o mesmo da seção de atendimentos); textos escuros viram brancos (ivory) e "Vitória Cambuí" continua rosa. O resto da página não muda. Observação: o rosa `#C93C7C` sobre esse verde tem contraste de ~2,3:1, abaixo do mínimo de 3:1 para títulos grandes; mantido por pedido do Matheus.
 - R5. No celular (abaixo de 768 px), a ordem e o visual continuam os de hoje.
 
 ## Critérios de aceite
