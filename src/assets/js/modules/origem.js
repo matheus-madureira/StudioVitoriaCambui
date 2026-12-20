@@ -25,16 +25,22 @@ export function getEndereco() {
   return COORDS.test(coords || "") && typeof endereco === "string" ? endereco.slice(0, 200) : "";
 }
 
-export function saveOrigem(coords, endereco = "") {
+// de onde veio o endereço salvo: "google", "osm" (OpenStreetMap, pede o crédito na tela) ou ""
+export function getFonte() {
+  const { fonte } = load();
+  return getEndereco() && (fonte === "google" || fonte === "osm") ? fonte : "";
+}
+
+export function saveOrigem(coords, endereco = "", fonte = "") {
   if (!COORDS.test(coords)) return;
   const data = { coords, salvoEm: new Date().toISOString().slice(0, 10) };
-  if (endereco) data.endereco = endereco;
+  if (endereco) Object.assign(data, { endereco, fonte });
   write(KEY, JSON.stringify(data));
   document.dispatchEvent(new CustomEvent("origem:change"));
 }
 
-// Coordenadas → endereço pela /api/endereco (Geocoding do Google). Sem a chave no
-// Netlify a função responde 503 e fica só "Minha localização atual" (spec rodape-luxo-01).
+// Coordenadas → endereço pela /api/endereco: Google com a chave no Netlify, senão
+// OpenStreetMap (spec ajustes-01, R1). Se nenhum achar, fica "Minha localização atual".
 const pending = new Map(); // evita duas consultas iguais ao mesmo tempo
 export function resolveEndereco(coords) {
   if (!COORDS.test(coords)) return Promise.resolve("");
@@ -51,9 +57,9 @@ async function lookup(coords) {
       body: JSON.stringify({ lat, lng }),
     });
     if (!res.ok) return "";
-    const { endereco } = await res.json();
+    const { endereco, fonte } = await res.json();
     if (typeof endereco !== "string" || !endereco.trim()) return "";
-    if (getOrigem() === coords) saveOrigem(coords, endereco.trim());
+    if (getOrigem() === coords) saveOrigem(coords, endereco.trim().slice(0, 200), fonte);
     return endereco.trim();
   } catch {
     return "";

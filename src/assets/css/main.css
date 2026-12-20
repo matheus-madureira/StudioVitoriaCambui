@@ -176,6 +176,8 @@
   .stack-card[data-pos="1"] { z-index: 3; transform: translate(5%, -2.5%) rotate(4deg); }
   .stack-card[data-pos="2"] { z-index: 2; transform: translate(9%, -4%) rotate(9deg); }
   .stack-card[data-pos="3"] { z-index: 1; transform: translate(9%, -4%) rotate(9deg); opacity: 0; pointer-events: none; }
+  /* foto que sai da frente (troca para a próxima): desliza para a esquerda e some, depois vai para o fundo */
+  .stack-card[data-pos="out"] { z-index: 5; transform: translate(-55%, 6%) rotate(-14deg); opacity: 0; pointer-events: none; }
   .stack-dot { @apply h-0.5 max-w-8 flex-1 rounded-full bg-ivory/25 transition-colors duration-300; }
   .stack-dot[data-active] { @apply bg-peach; }
 
@@ -193,6 +195,13 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .stack-card { transition: none; }
+}
+/* texto ao lado da pilha: entra suave junto com a foto (spec ajustes-01, R3) */
+@media (prefers-reduced-motion: no-preference) {
+  [data-stack-text]:not([hidden]) { animation: stack-text-in 0.6s var(--ease-soft); }
+}
+@keyframes stack-text-in {
+  from { opacity: 0; transform: translateY(10px); }
 }
 /* sem JS: sem controles da pilha nem filtros (a primeira foto e a galeria ficam visíveis) */
 .no-js [data-stack-controls], .no-js [data-filters] { display: none; }

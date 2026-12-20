@@ -1,5 +1,5 @@
 import { track } from "./tracking.js";
-import { getOrigem, getEndereco, requestOrigem, resolveEndereco } from "./origem.js";
+import { getOrigem, getEndereco, getFonte, requestOrigem, resolveEndereco } from "./origem.js";
 
 const DESTINATION = "Rua Fluorita, 368 - Invernada, Guarulhos - SP, 07145-270";
 const ICONS = {
@@ -184,8 +184,8 @@ export function initRoutes() {
   input.addEventListener("input", () => { coords = ""; });
 
   // "Usar minha localização": a posição também fica salva neste aparelho (spec melhorias-05).
-  // Com a chave do Google no Netlify, o campo mostra o endereço, que a pessoa pode corrigir
-  // (número errado, por exemplo); sem a chave, fica "Minha localização atual".
+  // O campo recebe o endereço dessa posição (rua, número, bairro), que a pessoa pode corrigir
+  // (spec ajustes-01, R1). Se o endereço não vier, a rota sai das coordenadas ("Minha localização atual").
   form.querySelector("[data-route-geo]")?.addEventListener("click", async () => {
     if (!navigator.geolocation) return say("Seu navegador não permite usar a localização. Digite o endereço.");
     say("Buscando sua localização…");
@@ -195,11 +195,12 @@ export function initRoutes() {
       if (endereco) {
         coords = "";
         input.value = endereco;
-        say("Confira o endereço e corrija o número, se precisar. Depois escolha transporte público ou carro.");
+        const credito = getFonte() === "osm" ? " Endereço aproximado, dados © colaboradores do OpenStreetMap." : "";
+        say(`Confira o endereço e corrija a rua ou o número, se precisar. Depois escolha transporte público ou carro.${credito}`);
       } else {
         coords = found;
         input.value = HERE;
-        say("Pronto. Agora escolha transporte público ou carro.");
+        say("Não encontramos o nome da rua, mas a rota sai da sua localização. Se preferir, digite o endereço. Depois escolha transporte público ou carro.");
       }
     } catch {
       say("Não conseguimos acessar sua localização. Digite o endereço de partida.");
