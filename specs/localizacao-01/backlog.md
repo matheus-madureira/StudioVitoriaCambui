@@ -12,6 +12,7 @@
 | 9 | Sobre: nome em rosa-claro (peach) | feito |
 | 10 | Home: mapa do "Onde estamos" em tela cheia à direita (md+) | feito |
 | 11 | Atendimentos: galeria em cards no estilo Airbnb e descrição do vídeo | feito |
+| 12 | Atendimentos: galeria em bento grid (md+), uma coluna no celular | feito |
 | 5 | Rodapé: direitos em maiúsculas, no estilo de Privacidade e Cookies | feito |
 
 ## QA

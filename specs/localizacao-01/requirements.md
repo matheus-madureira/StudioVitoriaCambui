@@ -18,6 +18,7 @@ Pedido do Matheus (2026-12-20): na página Localização, do tablet para cima, o
 - R8a. **Sobre, nome.** "Vitória Cambuí" no topo verde passa para o rosa-claro da marca (`#F3CCBE`, peach), a pedido do Matheus, para ter contraste no verde.
 - R9. **Home, "Onde estamos".** O mesmo arranjo da Localização: do tablet para cima, o mapa ocupa toda a metade direita da seção, de ponta a ponta; texto e botões à esquerda. No celular, nada muda.
 - R10. **Atendimentos, galeria.** Cards no estilo de anúncio do Airbnb: foto quadrada com cantos arredondados (sem moldura de polaroid), título à esquerda e serviço à direita na mesma linha, descrição curta embaixo, em grade de 1 a 4 colunas. O vídeo ganha uma descrição curta e "Vídeo · 1 min".
+- R11. **Atendimentos, bento grid.** Com o exemplo de card do Airbnb enviado pelo Matheus: no celular, uma coluna de cards; do tablet para cima, bento grid, com o vídeo como quadrado grande (2×2), fotos quadradas ao lado e a última foto em duas colunas, sem buracos (3 colunas no tablet, 4 no desktop).
 - R5. No celular (abaixo de 768 px), a ordem e o visual continuam os de hoje.
 
 ## Critérios de aceite
