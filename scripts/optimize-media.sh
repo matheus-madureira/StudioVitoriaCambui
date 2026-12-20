@@ -31,6 +31,7 @@ LIST
 ffmpeg -y -loglevel error -i "$SRC/WhatsApp Video 2026-12-19 at 15.52.29.mp4" \
   -an -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart \
   src/assets/video/tour-estudio.mp4
-ffmpeg -y -loglevel error -ss 2 -i src/assets/video/tour-estudio.mp4 -frames:v 1 -q:v 3 "${TMPDIR:-/tmp}/poster.jpg"
+# capa em ~4 s: o quadro de 2 s repetia a foto "O espaço" (spec melhorias-01, R7)
+ffmpeg -y -loglevel error -ss 4 -i src/assets/video/tour-estudio.mp4 -frames:v 1 -q:v 3 "${TMPDIR:-/tmp}/poster.jpg"
 magick "${TMPDIR:-/tmp}/poster.jpg" -quality 75 src/assets/video/tour-estudio-poster.webp && rm "${TMPDIR:-/tmp}/poster.jpg"
 echo "ok"
