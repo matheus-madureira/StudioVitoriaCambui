@@ -8,6 +8,7 @@ em produção, e tirar os depoimentos de exemplo.
   como o Matheus enviou (só pontuação e maiúsculas ajustadas, nenhuma palavra acrescentada).
 - R3. Um card só aparece quando `nome` e `texto` estão preenchidos. Sem nenhum, vale o convite
   "Enviar meu depoimento".
+- R2a. Cada card mostra o bairro da cliente: "Bairro, Guarulhos - SP".
 - R4. Sem nota em estrelas nem data: não foram informadas.
 - R5. Exemplos fictícios removidos por completo (`depoimentosExemplo.js` e o selo de exemplo).
 - R6. llms.txt e llms-full.txt listam as avaliações publicadas.

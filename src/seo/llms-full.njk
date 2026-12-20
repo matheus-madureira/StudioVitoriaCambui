@@ -50,7 +50,7 @@ Fotos e vídeos reais do estúdio, com filtro por serviço.
 {% endfor %}{% for d in depoimentos %}{% if loop.first %}
 ### Avaliações recentes de clientes (publicadas com autorização)
 
-{% endif %}> "{{ d.texto }}" — {{ d.nome }}, {{ d.servico }}
+{% endif %}> "{{ d.texto }}" — {{ d.nome }}{% if d.bairro %} ({{ d.bairro }}, Guarulhos - SP){% endif %}, {{ d.servico }}
 
 {% endfor %}
 ## Perguntas frequentes gerais

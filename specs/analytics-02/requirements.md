@@ -5,8 +5,8 @@ GTM-5Q7NSDFH já carregava, mas o `<script>` do gtm.js era criado por JavaScript
 no fim do `<head>`.
 
 - R1. A tag fica logo depois de charset e viewport, no topo do `<head>`.
-- R2. Formato do snippet que o Google entregou: `gtag("js", new Date())` e
-  `<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-…">` escrito no HTML.
+- R2. O snippet que o Google entregou, igual, logo depois do bloco de Consent Mode:
+  `<script async src="…gtm.js?id=GTM-…">` e `gtag('js', new Date())`. Único carregador do gtm.js.
 - R3. Consent Mode v2 continua: padrão negado, antes do gtm.js; o banner atualiza para concedido.
 - R4. O `<noscript>` com o iframe do GTM segue logo após `<body>`.
 - Aceite: HTML servido em produção contém a URL do gtm.js no topo do `<head>`; no navegador,

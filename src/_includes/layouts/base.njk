@@ -19,9 +19,13 @@
       analytics_storage: localStorage.getItem("vc-consent") === "granted" ? "granted" : "denied",
       wait_for_update: 500
     });
-    gtag("js", new Date());
   </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id={{ site.analytics.gtmId }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   {%- endif %}
   <title>{{ title }}</title>
   <meta name="description" content="{{ description }}">
