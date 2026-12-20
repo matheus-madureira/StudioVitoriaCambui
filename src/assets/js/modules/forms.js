@@ -1,5 +1,5 @@
 import { track } from "./tracking.js";
-import { validarAgendamento, validarContatoEmail } from "./validacao.js";
+import { formatarTelefone, validarAgendamento, validarContatoEmail } from "./validacao.js";
 
 // Erros por campo, acessíveis (spec seguranca-forms-01, R4): cada campo tem um
 // <p data-erro="nome"> ligado por aria-describedby; o campo inválido ganha
@@ -69,6 +69,13 @@ export function initEmailForm() {
   const button = form.querySelector("button[type=submit]");
   const validar = () => validarContatoEmail(new FormData(form));
   const marcarTentativa = revalidarAoEditar(form, validar);
+
+  // máscara do telefone: (11) 91234-5678 enquanto digita ou cola (tira o +55)
+  const telefone = form.elements.telefone;
+  telefone?.addEventListener("input", () => {
+    const formatado = formatarTelefone(telefone.value);
+    if (formatado !== telefone.value) telefone.value = formatado;
+  });
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();

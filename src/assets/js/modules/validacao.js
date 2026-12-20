@@ -8,8 +8,8 @@
 // que escondem texto, campos inesperados e envios gigantes ou automáticos.
 
 // Limites (referências na spec): nome 70 (padrão de dados do governo do Reino Unido,
-// GDS), e-mail 254 (RFC 5321, parte local até 64), telefone 20 caracteres digitados
-// (E.164 tem até 15 dígitos, mais espaços e parênteses), mensagem 2000 e observação 500.
+// GDS), e-mail 254 (RFC 5321, parte local até 64), telefone 15 caracteres com máscara,
+// "(11) 91234-5678" (no servidor aceita até 20, para "+55 11 91234-5678" colado sem JavaScript), mensagem 2000 e observação 500.
 export const LIMITES = Object.freeze({
   nome: { min: 2, max: 70 },
   email: { max: 254, local: 64 },
@@ -103,22 +103,41 @@ export function validarEmail(bruto) {
   return { valor: `${local}@${dominio}` };
 }
 
-// Opcional. Aceita (11) 98765-4321, 11987654321, +55 11 98765-4321.
+// Telefone brasileiro, opcional. Fica só com os dígitos (tira +55 colado), aceita
+// celular com 11 dígitos, (11) 91234-5678, e fixo com 10, (11) 1234-5678.
+// DDD de 11 a 99 sem zero; celular começa com 9; fixo com 2 a 5.
+export function soDigitosTelefone(bruto) {
+  let digitos = String(bruto ?? "").replace(/\D/g, "");
+  if (digitos.length > 11 && digitos.startsWith("55")) digitos = digitos.slice(2);
+  return digitos.slice(0, 11);
+}
+
+/** Máscara enquanto digita: (11) 91234-5678 ou (11) 1234-5678. */
+export function formatarTelefone(bruto) {
+  const d = soDigitosTelefone(bruto);
+  if (!d) return "";
+  if (d.length <= 2) return `(${d}`;
+  const ddd = d.slice(0, 2);
+  const resto = d.slice(2);
+  if (resto.length <= 4) return `(${ddd}) ${resto}`;
+  const corte = d.length === 11 ? 5 : 4;
+  return `(${ddd}) ${resto.slice(0, corte)}-${resto.slice(corte)}`;
+}
+
 export function validarTelefone(bruto) {
   const texto = String(bruto ?? "");
   if (QUEBRA.test(texto)) return { erro: "O telefone precisa ficar em uma linha só." };
   const valor = limparLinha(texto);
   if (!valor) return { valor: "" };
-  if (valor.length > LIMITES.telefone.max) return { erro: `O telefone pode ter até ${LIMITES.telefone.max} caracteres.` };
-  if (MARCACAO.test(valor) || !/^\+?[\d\s().-]+$/.test(valor)) {
-    return { erro: "Use só números no telefone, com DDD. Exemplo: (11) 98765-4321" };
+  if (valor.length > LIMITES.telefone.max || !/^\+?[\d\s().-]+$/.test(valor)) {
+    return { erro: "Use só números no telefone. Ex.: (11) 91234-5678" };
   }
-  const digitos = valor.replace(/\D/g, "");
-  const nacional = digitos.length > 11 && digitos.startsWith("55") ? digitos.slice(2) : digitos;
-  if (!/^[1-9]{2}9?\d{8}$/.test(nacional)) {
-    return { erro: "Confira o telefone com DDD. Exemplo: (11) 98765-4321" };
-  }
-  return { valor };
+  let d = valor.replace(/\D/g, "");
+  if (d.length > 11 && d.startsWith("55")) d = d.slice(2);
+  const celular = /^[1-9]{2}9\d{8}$/.test(d);
+  const fixo = /^[1-9]{2}[2-5]\d{7}$/.test(d);
+  if (!celular && !fixo) return { erro: "Informe um celular com DDD. Ex.: (11) 91234-5678" };
+  return { valor: formatarTelefone(d) };
 }
 
 export function validarMensagem(bruto, { min = LIMITES.mensagem.min, max = LIMITES.mensagem.max, opcional = false } = {}) {

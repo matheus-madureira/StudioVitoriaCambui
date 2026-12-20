@@ -111,18 +111,18 @@ heroLead: "O jeito mais rápido é pelo WhatsApp: escolha o serviço e o melhor 
       <div class="grid gap-6 sm:grid-cols-2">
         <div class="field">
           <label for="em-nome">Nome</label>
-          <input id="em-nome" name="nome" class="input" autocomplete="name" required minlength="2" maxlength="70" aria-describedby="em-nome-erro">
+          <input id="em-nome" name="nome" class="input" autocomplete="name" required minlength="2" maxlength="70" aria-describedby="em-nome-erro" placeholder="Seu nome completo">
           <p id="em-nome-erro" data-erro="nome" class="field-error" hidden></p>
         </div>
         <div class="field">
           <label for="em-tel">WhatsApp <span class="font-normal text-ink-soft">(opcional)</span></label>
-          <input id="em-tel" name="telefone" type="tel" class="input" autocomplete="tel" inputmode="tel" maxlength="20" aria-describedby="em-tel-erro" placeholder="(11) 9 0000-0000">
+          <input id="em-tel" name="telefone" type="tel" class="input" autocomplete="tel" inputmode="tel" maxlength="15" aria-describedby="em-tel-erro" placeholder="(11) 91234-5678">
           <p id="em-tel-erro" data-erro="telefone" class="field-error" hidden></p>
         </div>
       </div>
       <div class="field">
         <label for="em-email">E-mail</label>
-        <input id="em-email" name="email" type="email" class="input" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" required maxlength="254" aria-describedby="em-email-erro">
+        <input id="em-email" name="email" type="email" class="input" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" required maxlength="254" aria-describedby="em-email-erro" placeholder="seuemail@exemplo.com">
         <p id="em-email-erro" data-erro="email" class="field-error" hidden></p>
       </div>
       <div class="field">
@@ -137,7 +137,7 @@ heroLead: "O jeito mais rápido é pelo WhatsApp: escolha o serviço e o melhor 
       </div>
       <div class="field">
         <label for="em-msg">Mensagem</label>
-        <textarea id="em-msg" name="mensagem" rows="5" class="input" required minlength="10" maxlength="2000" aria-describedby="em-msg-dica em-msg-erro"></textarea>
+        <textarea id="em-msg" name="mensagem" rows="5" class="input" required minlength="10" maxlength="2000" aria-describedby="em-msg-dica em-msg-erro" placeholder="Ex.: Quero um orçamento para noiva em março, com unhas e cílios."></textarea>
         <p id="em-msg-dica" class="text-xs text-ink-soft">De 10 a 2.000 caracteres.</p>
         <p id="em-msg-erro" data-erro="mensagem" class="field-error" hidden></p>
       </div>
