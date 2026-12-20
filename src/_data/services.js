@@ -1,6 +1,8 @@
 // Serviços do estúdio. Cada categoria gera uma página em /servicos/<slug>/
 // e entra no schema.org, no llms.txt e no WhatsApp pré-preenchido.
 //
+// about: texto do acordeão da página Sobre e do llms-full.txt (spec melhorias-02).
+//
 // Preços: preencha `price` (número, em reais) para exibir "a partir de" no
 // site e no schema. Com null, o site mostra "valor sob consulta".
 
@@ -16,6 +18,10 @@ export default [
       "Manicure, pedicure, esmaltação em gel e alongamento em fibra em Guarulhos (SP). Atendimento com hora marcada no Vitória Cambuí beauty studio. Agende pelo WhatsApp.",
     photo: "cartela-de-cores-esmaltes",
     photoAlt: "Vitória Cambuí segurando uma cartela de cores de esmaltes em tons nude e vermelho",
+    about: [
+      "No estúdio, unhas são manicure e pedicure feitas com calma. A cutícula é tratada com delicadeza, o formato acompanha o desenho da sua mão e do seu pé e a esmaltação vai em camadas finas, para ficar uniforme e durar mais.",
+      "Antes de começar, você escolhe a cor na cartela, do nude ao vermelho clássico. Na pedicure, os pés recebem lixa nas áreas que pedem atenção e uma hidratação no final.",
+    ],
     summary:
       "Cutícula respeitada, lixa no ponto e esmalte que dura. Do clássico ao alongamento, com acabamento conferido em cada unha.",
     intro: [
@@ -49,6 +55,10 @@ export default [
       "Extensão de cílios fio a fio, volume brasileiro e volume russo em Guarulhos (SP). Lash designer com hora marcada. Agende pelo WhatsApp.",
     photo: "extensao-de-cilios-guarulhos",
     photoAlt: "Vitória Cambuí com materiais de extensão de cílios: pinças, fios e resultado no olhar",
+    about: [
+      "A extensão de cílios aplica fios sintéticos, leves, sobre os seus cílios naturais, um a um e sem tocar a pele. Você acorda com o olhar marcado e pode deixar o rímel de lado.",
+      "Antes de aplicar, a gente avalia o formato do seu olho e a espessura dos seus fios para escolher a técnica: fio a fio, para um efeito natural, ou volume, para um olhar mais cheio. Você fica deitada, de olhos fechados, e como os cílios naturais se renovam, a manutenção repõe os fios que caíram.",
+    ],
     summary:
       "Fio a fio, volume brasileiro ou volume russo: escolhemos juntas o efeito que combina com o seu olhar e com a sua rotina.",
     intro: [
@@ -82,6 +92,10 @@ export default [
       "Design de sobrancelhas com pinça ou linha, henna e laminação em Guarulhos (SP). Brow designer com hora marcada. Agende pelo WhatsApp.",
     photo: "vitoria-cambui-lash-nail-designer",
     photoAlt: "Vitória Cambuí, lash, nail e brow designer, sentada sobre um vidro de esmalte vermelho",
+    about: [
+      "O design de sobrancelhas começa pelo seu rosto: as proporções, o formato dos olhos e o desenho natural dos seus fios. A partir disso, a gente define o traçado e retira só o que está fora dele, com pinça ou linha.",
+      "Para preencher falhas ou marcar mais o desenho, a henna colore fios e pele por alguns dias. Já a laminação alinha os fios e deixa a sobrancelha com aparência mais cheia e penteada.",
+    ],
     summary:
       "Nada de formato padrão. A gente estuda o seu rosto, respeita o que já é seu e define o desenho que ilumina o olhar.",
     intro: [

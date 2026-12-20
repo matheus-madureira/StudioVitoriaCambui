@@ -4,7 +4,7 @@ permalink: /sobre/
 title: "Sobre Vitória Cambuí, Lash, Nail & Brow Designer em Guarulhos"
 description: "Conheça Vitória Cambuí e o estúdio de beleza em Guarulhos (SP): atendimento com hora marcada para unhas, cílios e sobrancelhas."
 pageType: AboutPage
-image: /assets/img/estudio/vitoria-cambui-lash-nail-designer-800.webp
+image: /assets/img/estudio/vitoria-cambui-lash-nail-designer-1200.webp
 breadcrumbs:
   - { name: "Sobre", url: "/sobre/" }
 heroEyebrow: "Sobre"
@@ -15,8 +15,10 @@ heroLead: "Lash, nail & brow designer em Guarulhos. Um estúdio pequeno, pensado
 
 <section class="py-14 lg:py-24">
   <div class="wrap grid items-start gap-12 lg:grid-cols-2 lg:gap-20">
-    <div class="reveal overflow-hidden rounded-[2rem] lg:sticky lg:top-28">
+    {#- canto recortado sem botão (spec melhorias-02, R4) #}
+    <div class="reveal notch-frame overflow-hidden rounded-[2rem] lg:sticky lg:top-28">
       {% foto "vitoria-cambui-lash-nail-designer", "Vitória Cambuí, de terno branco, sentada sobre um vidro de esmalte vermelho em ensaio editorial", "(min-width: 1024px) 45vw, 92vw", "aspect-[4/5] w-full object-cover", true %}
+      <span class="notch" aria-hidden="true"><span class="notch-empty"></span></span>
     </div>
     <div class="reveal">
       <h2 class="text-5xl lg:text-6xl">Beleza com <em>calma</em>, do jeito certo.</h2>
@@ -33,23 +35,31 @@ heroLead: "Lash, nail & brow designer em Guarulhos. Um estúdio pequeno, pensado
       </dl>
 
       <h2 class="mt-16 text-4xl">As especialidades</h2>
-      <ul class="mt-6 divide-y divide-line border-y border-line">
+      {#- acordeão com o que é cada atendimento (spec melhorias-02, R2); funciona sem JavaScript #}
+      <div class="mt-6 divide-y divide-line border-y border-line">
         {%- for s in services %}
-        <li>
-          <a href="/servicos/{{ s.slug }}/" class="group flex items-center justify-between gap-6 py-5">
+        <details class="group">
+          <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
             <span><span class="eyebrow block !text-pink">{{ s.eyebrow }}</span><span class="font-serif text-3xl">{{ s.name }}</span></span>
-            <span class="grid size-11 shrink-0 place-items-center rounded-full border border-line transition group-hover:border-ink group-hover:bg-ink group-hover:text-ivory" aria-hidden="true">→</span>
-          </a>
-        </li>
+            <span class="grid size-11 shrink-0 place-items-center rounded-full border border-line text-xl transition group-open:rotate-45 group-open:border-pink group-open:text-pink" aria-hidden="true">+</span>
+          </summary>
+          <div class="max-w-xl space-y-3 pb-6 text-ink-soft">
+            {%- for p in s.about %}
+            <p>{{ p }}</p>
+            {%- endfor %}
+            <a href="/servicos/{{ s.slug }}/" class="prose-link inline-block">Ver os procedimentos de {{ s.name | lower }}</a>
+          </div>
+        </details>
         {%- endfor %}
-      </ul>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="bg-peach-soft py-16 lg:py-24" aria-labelledby="tour-titulo">
   <div class="wrap grid items-center gap-10 md:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-    <figure data-video class="group relative mx-auto w-full max-w-sm overflow-hidden rounded-[2rem] bg-ink">
+    <figure data-video class="notch-frame group relative mx-auto w-full max-w-sm overflow-hidden rounded-[2rem] bg-ink [--notch-bg:var(--color-peach-soft)]">
+      <span class="notch" aria-hidden="true"><span class="notch-empty"></span></span>
       <video class="aspect-[9/16] w-full object-cover" poster="/assets/video/tour-estudio-poster.webp?v={{ site.buildId }}" muted loop playsinline preload="none" aria-label="Tour em vídeo pelo estúdio">
         <source src="/assets/video/tour-estudio.mp4" type="video/mp4">
       </video>
