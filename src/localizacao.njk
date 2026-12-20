@@ -8,7 +8,7 @@ breadcrumbs:
   - { name: "Localização", url: "/localizacao/" }
 heroEyebrow: "Localização"
 heroTitle: "Como chegar ao <em class='text-pink'>estúdio</em>."
-heroLead: "Digite de onde você vai sair e veja as melhores opções de ônibus, metrô, trem e carro até a gente, com base no Google Maps."
+heroLead: "Digite de onde você vai sair e escolha transporte público ou carro: a rota abre pronta no Google Maps, em outra aba."
 ---
 {% include "partials/page-hero.njk" %}
 
@@ -17,35 +17,43 @@ heroLead: "Digite de onde você vai sair e veja as melhores opções de ônibus,
     <div>
       <div class="card p-6 sm:p-8">
         <h2 id="rota-titulo" class="text-4xl">Monte sua rota</h2>
-        <form data-route-form class="mt-6 grid gap-4" novalidate>
+        {#- Sem JavaScript, o formulário já abre o Google Maps em outra aba. Com JavaScript,
+            a origem e o modo também ficam na URL (?de=…&modo=…) e voltam ao recarregar (spec melhorias-01, R3 a R5). #}
+        <form data-route-form action="https://www.google.com/maps/dir/" method="get" target="_blank" class="mt-6 grid gap-5" novalidate>
+          <input type="hidden" name="api" value="1">
+          <input type="hidden" name="destination" value="{{ site.address.full }}">
           <div class="field">
             <label for="origem">De onde você vai sair?</label>
-            <input id="origem" name="origem" class="input" required minlength="4" maxlength="200" autocomplete="street-address"
+            <input id="origem" name="origin" class="input" required minlength="4" maxlength="200" autocomplete="street-address"
                    placeholder="Rua e número, bairro ou estação">
-          </div>
-          <div class="flex flex-col gap-3 sm:flex-row lg:flex-col">
-            <button type="submit" class="btn btn-primary flex-1">Ver rotas</button>
-            <button type="button" data-route-geo class="btn btn-ghost flex-1">
-              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7.5"/></svg>
+            <button type="button" data-route-geo class="mt-1 inline-flex min-h-11 items-center gap-2 self-start text-sm font-medium underline decoration-ink/30 underline-offset-4 hover:decoration-pink">
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7.5"/></svg>
               Usar minha localização
             </button>
           </div>
-          <p class="text-xs text-gray">Seu endereço é usado só para calcular a rota e não fica salvo.</p>
+          <fieldset class="field">
+            <legend>Como você vai?</legend>
+            <div class="mt-1 grid gap-3 sm:grid-cols-2">
+              <button type="submit" name="travelmode" value="transit" data-mode="transit" class="btn btn-lg btn-ghost">
+                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14M8 18v3M16 18v3"/><circle cx="8.5" cy="14.5" r=".8"/><circle cx="15.5" cy="14.5" r=".8"/></svg>
+                Transporte público
+              </button>
+              <button type="submit" name="travelmode" value="driving" data-mode="driving" class="btn btn-lg btn-ghost">
+                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5M5 16h14M5 16v2M19 16v2M4 11h16"/><circle cx="8" cy="13.5" r=".8"/><circle cx="16" cy="13.5" r=".8"/></svg>
+                Carro
+              </button>
+            </div>
+          </fieldset>
+          <p class="text-sm text-ink-soft">A rota abre no Google Maps, em outra aba. O endereço fica só no seu navegador, para você voltar a esta rota.</p>
         </form>
       </div>
 
       <div data-route-status class="mt-6 hidden rounded-2xl bg-white px-5 py-4 text-sm" role="status" aria-live="polite"></div>
-      <div data-route-results class="mt-6 grid gap-4" aria-live="polite"></div>
-
-      {# links do Google Maps: funcionam sempre, mesmo sem a API #}
-      <div data-route-links class="mt-6 hidden">
-        <p class="eyebrow">Abrir no Google Maps</p>
-        <div class="mt-3 grid gap-3 sm:grid-cols-3">
-          <a data-mode="transit" data-track="maps" data-track-label="rota-transporte" target="_blank" rel="noopener" class="btn btn-dark">Transporte público</a>
-          <a data-mode="driving" data-track="maps" data-track-label="rota-carro" target="_blank" rel="noopener" class="btn btn-ghost">Carro</a>
-          <a data-mode="walking" data-track="maps" data-track-label="rota-a-pe" target="_blank" rel="noopener" class="btn btn-ghost">A pé</a>
-        </div>
+      <div data-route-last class="mt-6 hidden rounded-2xl bg-peach-soft px-5 py-4 text-sm">
+        <p><span class="eyebrow block">Sua rota</span><span data-route-last-text class="mt-1 block text-base"></span></p>
+        <a data-route-last-link href="#" target="_blank" rel="noopener" data-track="maps" data-track-label="rota-reabrir" class="prose-link mt-2 inline-block">Abrir de novo no Google Maps<span class="sr-only"> (abre em outra aba)</span></a>
       </div>
+      <div data-route-results class="mt-6 grid gap-4" aria-live="polite"></div>
     </div>
 
     <div class="flex flex-col gap-6">
@@ -64,7 +72,7 @@ heroLead: "Digite de onde você vai sair e veja as melhores opções de ônibus,
           {%- set hoursClass = "mt-3" %}{% include "partials/hours.njk" %}
         </div>
       </div>
-      <a href="{{ site.whatsapp.url }}" data-track="whatsapp" data-track-label="localizacao" target="_blank" rel="noopener" class="btn btn-primary">Já sabe como chegar? Agende seu horário</a>
+      <a href="{{ site.whatsapp.url }}" data-track="whatsapp" data-track-label="localizacao" target="_blank" rel="noopener" class="btn btn-lg btn-primary">Já sabe como chegar? Agende seu horário</a>
     </div>
   </div>
 </section>

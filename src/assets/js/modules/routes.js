@@ -15,59 +15,75 @@ const icon = (name) =>
 const esc = (text = "") =>
   String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
+// Modos oferecidos na página (spec melhorias-01, R3): o valor é o "travelmode" do Google Maps.
+const MODES = {
+  transit: { label: "transporte público", dirflg: "r", track: "rota-transporte" },
+  driving: { label: "carro", dirflg: "d", track: "rota-carro" },
+};
+const COORDS = /^-?\d{1,2}\.\d+,-?\d{1,3}\.\d+$/;
+const HERE = "Minha localização atual";
+
+export const mapsUrl = (origin, mode) =>
+  `https://www.google.com/maps/dir/?${new URLSearchParams({ api: "1", origin, destination: DESTINATION, travelmode: mode })}`;
+
 export function initRoutes() {
   const form = document.querySelector("[data-route-form]");
   if (!form) return;
+  const input = form.elements.origin;
   const status = document.querySelector("[data-route-status]");
   const results = document.querySelector("[data-route-results]");
-  const links = document.querySelector("[data-route-links]");
+  const last = document.querySelector("[data-route-last]");
   const map = document.querySelector("[data-route-map]");
-  const submit = form.querySelector("button[type=submit]");
+  let coords = ""; // "lat,lng" quando a pessoa usa a localização do aparelho
 
   const say = (text) => {
     status.textContent = text;
     status.classList.toggle("hidden", !text);
   };
 
-  const updateLinks = (origin) => {
-    links.querySelectorAll("a[data-mode]").forEach((a) => {
-      const params = new URLSearchParams({ api: "1", destination: DESTINATION, travelmode: a.dataset.mode });
-      if (origin) params.set("origin", origin);
-      a.href = `https://www.google.com/maps/dir/?${params}`;
-    });
-    links.classList.remove("hidden");
-    if (map && origin) {
-      map.src = `https://www.google.com/maps?output=embed&saddr=${encodeURIComponent(origin)}&daddr=${encodeURIComponent(DESTINATION)}&dirflg=r`;
+  // origem que vai para o Google Maps e para a URL
+  const currentOrigin = () => (coords && input.value === HERE ? coords : input.value.trim());
+
+  // mostra a rota escolhida: mapa, resumo com link e botão marcado
+  function show(origin, mode) {
+    const info = MODES[mode];
+    if (!info) return;
+    if (map) {
+      map.src = `https://www.google.com/maps?output=embed&saddr=${encodeURIComponent(origin)}&daddr=${encodeURIComponent(DESTINATION)}&dirflg=${info.dirflg}`;
     }
-  };
+    form.querySelectorAll("button[data-mode]").forEach((button) => {
+      const active = button.dataset.mode === mode;
+      button.classList.toggle("btn-dark", active);
+      button.classList.toggle("btn-ghost", !active);
+    });
+    last.querySelector("[data-route-last-text]").textContent =
+      `De ${COORDS.test(origin) ? "sua localização" : origin}, de ${info.label}.`;
+    last.querySelector("[data-route-last-link]").href = mapsUrl(origin, mode);
+    last.classList.remove("hidden");
+  }
 
-  async function search(payload, originLabel) {
+  // estado na URL (?de=…&modo=…): sobrevive à troca de aba, ao recarregar e ao compartilhar (R5)
+  function save(origin, mode) {
+    const url = new URL(location.href);
+    url.searchParams.set("de", origin);
+    url.searchParams.set("modo", mode);
+    history.replaceState(null, "", url);
+  }
+
+  async function summarize(origin) {
     results.innerHTML = "";
-    submit.disabled = true;
-    say("Calculando as melhores rotas…");
-    updateLinks(originLabel);
-    track("busca_rota", { tipo: payload.lat ? "geolocalizacao" : "endereco" });
-
+    const payload = COORDS.test(origin)
+      ? { lat: Number(origin.split(",")[0]), lng: Number(origin.split(",")[1]) }
+      : { origem: origin };
     try {
       const res = await fetch("/api/rotas", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const data = await res.json().catch(() => ({}));
-      if (res.status === 422 || data.error === "sem_rota") {
-        say("Não encontramos esse endereço. Tente incluir o número e o bairro, ou use os botões do Google Maps abaixo.");
-        return;
-      }
-      if (!res.ok) throw new Error(data.error || res.status);
-      say("");
-      render(data);
-      results.scrollIntoView({ behavior: "smooth", block: "start" });
-    } catch {
-      say("Abra a rota direto no Google Maps pelos botões abaixo: lá você vê ônibus, metrô e carro em tempo real.");
-    } finally {
-      submit.disabled = false;
-    }
+      if (!res.ok) return; // sem chave da Routes API ou sem rota: o Google Maps já resolve
+      render(await res.json());
+    } catch { /* rede instável: o link do Google Maps continua valendo */ }
   }
 
   function render({ transit = [], drive }) {
@@ -105,27 +121,57 @@ export function initRoutes() {
   }
 
   form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const origin = form.elements.origem.value.trim();
+    const mode = event.submitter?.dataset.mode || "transit";
+    const origin = currentOrigin();
     if (origin.length < 4) {
-      say("Digite um endereço, bairro ou estação para calcular a rota.");
-      form.elements.origem.focus();
+      event.preventDefault();
+      say("Digite um endereço, bairro ou estação para abrir a rota.");
+      input.focus();
       return;
     }
-    search({ origem: origin }, origin);
+    say("");
+    save(origin, mode);
+    show(origin, mode);
+    track("clique_rota_maps", { local: MODES[mode].track, page_path: location.pathname });
+    track("busca_rota", { tipo: COORDS.test(origin) ? "geolocalizacao" : "endereco", modo: mode });
+    summarize(origin);
+    // com a localização do aparelho, a origem são coordenadas: abre o link montado aqui
+    if (origin !== input.value.trim()) {
+      event.preventDefault();
+      const opened = window.open(mapsUrl(origin, mode), "_blank", "noopener");
+      if (!opened) location.href = mapsUrl(origin, mode);
+    }
+    // senão, o próprio formulário abre o Google Maps em outra aba (target=_blank)
   });
+
+  input.addEventListener("input", () => { coords = ""; });
 
   form.querySelector("[data-route-geo]")?.addEventListener("click", () => {
     if (!navigator.geolocation) return say("Seu navegador não permite usar a localização. Digite o endereço.");
     say("Buscando sua localização…");
     navigator.geolocation.getCurrentPosition(
-      ({ coords }) => {
-        const label = `${coords.latitude.toFixed(5)},${coords.longitude.toFixed(5)}`;
-        form.elements.origem.value = "Minha localização atual";
-        search({ lat: coords.latitude, lng: coords.longitude }, label);
+      ({ coords: c }) => {
+        coords = `${c.latitude.toFixed(5)},${c.longitude.toFixed(5)}`;
+        input.value = HERE;
+        say("Pronto. Agora escolha transporte público ou carro.");
       },
       () => say("Não conseguimos acessar sua localização. Digite o endereço de partida."),
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 },
     );
   });
+
+  // restaura a última rota a partir da URL
+  const params = new URLSearchParams(location.search);
+  const savedOrigin = (params.get("de") || "").trim().slice(0, 200);
+  const savedMode = params.get("modo");
+  if (savedOrigin.length >= 4 && MODES[savedMode]) {
+    if (COORDS.test(savedOrigin)) {
+      coords = savedOrigin;
+      input.value = HERE;
+    } else {
+      input.value = savedOrigin;
+    }
+    show(savedOrigin, savedMode);
+    summarize(savedOrigin);
+  }
 }
