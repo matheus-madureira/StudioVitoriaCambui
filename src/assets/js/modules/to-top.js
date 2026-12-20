@@ -2,9 +2,9 @@
 // Um listener de rolagem passivo, com no máximo uma conta por quadro (rAF):
 // leve para celulares antigos.
 const MOBILE = "(max-width: 767.98px)";
-const TELAS_MINIMAS = 4; // página precisa ter mais que isso para valer a pena
-const MOSTRAR_DEPOIS = 1.5; // telas rolando para baixo antes de poder aparecer
-const FOLGA = 12; // px: ignora tremidas pequenas do dedo
+// aparece depois de uma tela rolada e fica visível enquanto a pessoa estiver abaixo
+// disso, subindo ou descendo (pedido do Matheus, 2026-12-20); some perto do topo
+const MOSTRAR_DEPOIS = 1;
 
 export function initToTop() {
   const button = document.querySelector("[data-to-top]");
@@ -13,7 +13,6 @@ export function initToTop() {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   button.hidden = false;
 
-  let ultimoY = window.scrollY;
   let agendado = false;
 
   const mostrar = (visivel) => {
@@ -25,17 +24,7 @@ export function initToTop() {
 
   const atualizar = () => {
     agendado = false;
-    const y = window.scrollY;
-    const tela = window.innerHeight;
-    const longa = document.documentElement.scrollHeight > tela * TELAS_MINIMAS;
-    if (!mobile.matches || !longa || y < tela * MOSTRAR_DEPOIS) {
-      mostrar(false);
-    } else {
-      const noFim = y + tela >= document.documentElement.scrollHeight - tela * 0.5;
-      if (noFim || y < ultimoY - FOLGA) mostrar(true); // chegou ao fim ou rolou para cima
-      else if (y > ultimoY + FOLGA) mostrar(false); // voltou a descer: sai da frente
-    }
-    if (Math.abs(y - ultimoY) > FOLGA) ultimoY = y;
+    mostrar(mobile.matches && window.scrollY > window.innerHeight * MOSTRAR_DEPOIS);
   };
 
   window.addEventListener(
@@ -58,5 +47,5 @@ export function initToTop() {
     document.querySelector('[data-header] a[href="/"]')?.focus({ preventScroll: true });
   });
 
-  mostrar(false);
+  atualizar();
 }
