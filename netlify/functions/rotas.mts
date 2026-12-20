@@ -29,8 +29,7 @@ type Origin = { address: string } | { location: { latLng: { latitude: number; lo
 
 export default async (req: Request, context: Context) => {
   const key = Netlify.env.get("GOOGLE_MAPS_API_KEY");
-  // TEMPORÁRIO, só para o QA visual da prévia (será revertido): números de exemplo
-  if (!key) return json({ transit: [{ duration: "48 min", distance: "9,8 km", summary: "Ônibus EXEMPLO", steps: [{ type: "walk", minutes: 5, meters: 400 }] }], drive: { duration: "21 min", distance: "11,3 km", via: "EXEMPLO" } });
+  if (!key) return json({ error: "indisponivel", fallback: true }, 503);
 
   if (!sameSite(req)) return json({ error: "origem_invalida" }, 403);
 
