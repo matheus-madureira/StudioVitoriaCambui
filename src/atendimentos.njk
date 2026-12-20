@@ -76,7 +76,7 @@ heroLead: "Fotos e vídeos reais do estúdio: os atendimentos, os detalhes e o e
       <li data-servico="{{ it.servico }}"{% if largo %} class="sm:col-span-2"{% endif %}>
         <figure>
           <div class="overflow-hidden rounded-2xl bg-sand [&>picture]:block">
-            {% foto it.foto, it.alt, ("(min-width: 1024px) 50vw, (min-width: 640px) 92vw, 92vw" if largo else "(min-width: 1024px) 24vw, (min-width: 768px) 31vw, (min-width: 640px) 46vw, 92vw"), ("aspect-square w-full object-cover sm:aspect-[2.08/1] sm:object-[50%_20%]" if largo else "aspect-square w-full object-cover") %}
+            {% foto it.foto, it.alt, ("(min-width: 1024px) 50vw, (min-width: 640px) 92vw, 92vw" if largo else "(min-width: 1024px) 24vw, (min-width: 768px) 31vw, (min-width: 640px) 46vw, 92vw"), ("aspect-square w-full object-cover sm:aspect-[2.08/1] sm:object-[50%_40%]" if largo else "aspect-square w-full object-cover") %}
           </div>
           <figcaption class="mt-3">
             <span class="flex items-baseline justify-between gap-3"><span class="text-[1.0625rem] font-semibold leading-snug">{{ it.titulo }}</span><span class="shrink-0 text-sm text-ink-soft">{{ servicoNome[it.servico] }}</span></span>
