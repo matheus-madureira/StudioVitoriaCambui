@@ -11,6 +11,8 @@ Pedido do Matheus, no PR #9. Referências escolhidas por ele (Dribbble): aviso d
 - R5. **Onde fica e onde é usada.** A localização fica só no aparelho (localStorage `vc-origem`, com coordenadas de 5 casas e a data). Não é enviada a lugar nenhum ao salvar. Ela preenche o ponto de partida em Localização ("Minha localização atual"), e os botões "Abrir no Google Maps" da home e de Localização passam a abrir a rota a partir dela. Ela só sai do aparelho quando a pessoa pede a rota. O botão "Usar minha localização" da página Localização também salva. Dá para apagar no painel de cookies.
 - R6. **Política de privacidade.** Novo item "Sua localização" explicando onde fica, para que serve e como apagar; o item de rotas diz que a localização só vai ao Google Maps quando a pessoa pede a rota; o de cookies diz como mudar a escolha.
 
+- R7. **Rodapé.** Botão do WhatsApp no verde do estúdio (`#2F4234`) com texto marfim; no hover continua verde e o texto fica no dourado do rodapé. Logo do rodapé na versão toda branca (`logotipo-compacto-branco.svg`, copiado de `brand/logos/`). Fundo continua preto liso; a versão com detalhes de luxo no fundo fica numa prévia separada.
+
 ## Critérios de aceite
 
 1. Fluxo testado em 1440 e 390 px: aviso → Preferências → interruptor → Salvar (grava `granted`, fecha painel e aviso) → convite de localização → Usar localização (grava `vc-origem`, link do Maps vira rota) → Localização com o campo preenchido → Apagar no painel limpa o campo → Esc fecha.
