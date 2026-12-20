@@ -67,12 +67,13 @@ faqSource: faq
     </div>
 
     <div class="mt-12 grid gap-6 md:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-8">
-      {%- for s in services %}
-      <article class="reveal card group flex flex-col overflow-hidden {% if loop.last %}md:col-span-2 lg:col-span-1{% endif %}">
+      {#- ordem pedida pelo Matheus: unhas, sobrancelhas, cílios (spec melhorias-02, R5) #}
+      {%- for slug in ["unhas", "sobrancelhas", "cilios"] %}{% set s = services | find("slug", slug) %}
+      <article class="reveal card notch-frame group flex flex-col overflow-hidden {% if loop.last %}md:col-span-2 lg:col-span-1{% endif %}">
         <a href="/servicos/{{ s.slug }}/" class="relative block overflow-hidden" tabindex="-1" aria-hidden="true">
           {% foto s.photo, s.photoAlt, "(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 92vw", "aspect-[5/4] w-full object-cover transition duration-1000 ease-(--ease-soft) group-hover:scale-105" %}
-          <span class="absolute top-4 left-4 rounded-full bg-ivory/90 px-3 py-1 text-xs tracking-[0.18em] backdrop-blur">0{{ loop.index }}</span>
         </a>
+        <div class="notch"><a href="/servicos/{{ s.slug }}/" class="notch-btn" aria-label="Ver a página de {{ s.name | lower }}">{% include "partials/notch-arrow.njk" %}</a></div>
         <div class="flex flex-1 flex-col p-6 lg:p-7">
           <p class="eyebrow !text-pink">{{ s.eyebrow }}</p>
           <h3 class="mt-3 text-4xl"><a href="/servicos/{{ s.slug }}/" class="hover:text-pink">{{ s.name }}</a></h3>

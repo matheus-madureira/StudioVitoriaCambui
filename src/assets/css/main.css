@@ -123,6 +123,29 @@
   }
   .chip input:focus-visible + span { @apply outline-2 outline-offset-2 outline-pink; }
 
+  /* Moldura com canto recortado (spec melhorias-02, R3): o recorte no canto
+     superior direito usa a cor do fundo da seção em --notch-bg. */
+  .notch-frame { @apply relative; --notch-bg: var(--color-ivory); --notch-r: 1.25rem; }
+  .notch {
+    @apply absolute top-0 right-0 z-[2] rounded-bl-[1.6rem] pb-2 pl-2;
+    background: var(--notch-bg);
+  }
+  .notch::before, .notch::after {
+    content: "";
+    position: absolute;
+    width: var(--notch-r);
+    height: var(--notch-r);
+    background: radial-gradient(circle at 0 100%, transparent var(--notch-r), var(--notch-bg) calc(var(--notch-r) + 0.5px));
+  }
+  .notch::before { top: 0; left: calc(var(--notch-r) * -1); }
+  .notch::after { right: 0; bottom: calc(var(--notch-r) * -1); }
+  .notch-btn {
+    @apply grid size-12 place-items-center rounded-full bg-ink text-pink transition duration-200 ease-in-out;
+  }
+  .notch-btn svg { @apply size-5; }
+  a.notch-btn:hover, .group:hover .notch-btn { @apply bg-pink text-white; }
+  .notch-empty { @apply block size-12; }
+
   .card { @apply rounded-(--radius-card) bg-white shadow-[0_1px_0_rgb(36_31_33/0.04),0_20px_40px_-28px_rgb(36_31_33/0.35)]; }
 }
 
