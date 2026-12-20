@@ -10,3 +10,4 @@
 | Data | Commit | Viewport/comando | Resultado | Próxima ação |
 |---|---|---|---|---|
 | 2026-12-20 | — | `npm run build && npm run check`; páginas sem endereço de foto, vídeo ou logo sem `?v=` (fora JSON-LD/OG) | 0 erros, 0 avisos | conferir no site publicado |
+| 2026-12-20 | d31a46b (produção) | studiovitoriacambui.com.br/sobre/ | logos, fotos e vídeo servidos com `?v=<hash>`; versão nova no ar | — |
