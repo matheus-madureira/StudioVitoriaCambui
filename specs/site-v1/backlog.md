@@ -5,7 +5,6 @@ As tarefas ficam organizadas por dependência. Atualize o estado e registre a ev
 ## P0 — publicar uma experiência real e correta
 
 - [ ] **Confirmar dados locais com a proprietária.** Validar horários, pino e URL do Perfil da Empresa, bairros atendidos, e-mail para parcerias e alegações comerciais. Não publicar valores provisórios.
-- [ ] **Confirmar dados locais com a proprietária.** Validar horários, pino e URL do Perfil da Empresa, bairros atendidos, e-mail para parcerias e alegações comerciais. Não publicar valores provisórios.
 - [x] **Fechar o inventário de páginas e templates.** As páginas de início, serviços, Sobre, Localização, Contato, privacidade e erro estão no build; verificar precisão do conteúdo após confirmação dos dados.
 - [x] **Conferir a origem dos assets da marca.** O build valida os assets locais usados em páginas, metadados e logo; os arquivos de identidade foram regenerados com a assinatura Lash, Nail & Brow Designer.
 - [x] **Implementar o fluxo visual de agendamento mobile.** Há CTA fixo e links WhatsApp por serviço. Interação real e navegação continuam pendentes de validação.
@@ -17,8 +16,8 @@ As tarefas ficam organizadas por dependência. Atualize o estado e registre a ev
 
 - [x] **Aplicar o sistema visual da marca.** Instrument Serif e General Sans locais, cores do guia, logo adequado ao fundo e fotografia real estão no preview.
 - [x] **Adaptar a inspiração editorial.** Usar `078a97814356b6d5f322a63ea48710e5.webp` para hierarquia/ritmo de nail studio e as referências de catálogo para apresentar serviços em blocos visuais; não importar a identidade de joalheria.
-- [ ] **Revisar larguras mobile.** Capturar e revisar 360×800, 390×844 e 430×932; checar menu, CTA, imagens, títulos longos, área segura e ausência de overflow.
-- [ ] **Revisar tablet e desktop.** Capturar 768×1024 e 1440×900; conferir composição, alinhamento, largura de leitura, proporção das fotos e navegação.
+- [x] **Revisar larguras mobile.** QA local registrou 360×800, 390×844 e 430×932 sem overflow; screenshot do draft atual revisado em 390×844. Refinamento visual pendente: antecipar um pouco a foto no primeiro viewport.
+- [x] **Revisar tablet e desktop.** Screenshots do draft atual revisados em 768×1024 e 1440×900; composição, legibilidade e navegação visualmente coerentes.
 - [ ] **Revisar acessibilidade e interação.** Teclado, foco, nomes acessíveis, alt text, contraste, movimento reduzido, links externos e estados do menu.
 
 ## P2 — monitoramento e acabamento
@@ -38,7 +37,7 @@ As tarefas ficam organizadas por dependência. Atualize o estado e registre a ev
 
 ## Revisão do preview — 2026-12-19
 
-Preview de QA atual: `https://6b2722862cc026e69deafb05--studiovitoriacambui.netlify.app/` (deploy `6b2722862cc026e69deafb05`). O domínio principal não foi publicado.
+Preview de QA anterior: `https://6b2722862cc026e69deafb05--studiovitoriacambui.netlify.app/` (deploy `6b2722862cc026e69deafb05`). O domínio principal não foi publicado.
 
 - **Build:** `npm run build` aprovado; Eleventy gera 16 arquivos/páginas e Tailwind conclui a folha CSS.
 - **Links:** `npm run check` aprovado; 10 páginas, sem erros ou avisos no verificador local.
@@ -54,10 +53,18 @@ Preview de QA atual: `https://6b2722862cc026e69deafb05--studiovitoriacambui.netl
 ## Revisão do preview com dados confirmados — 2026-12-19
 
 - **Draft atual:** `https://6b2722862cc026e69deafb05--studiovitoriacambui.netlify.app/` (`6b2722862cc026e69deafb05`); a prévia anterior continua sem efeito no domínio principal.
-- **Mobile 390×844:** primeiro viewport novamente revisado; título, WhatsApp, serviço/localização e visual do estúdio aparecem sem horários ou coordenadas provisórios.
+- **Mobile 390×844:** primeiro viewport novamente revisado; título, WhatsApp, serviço/localização e visual do estúdio aparecem sem horários ou coordenadas provisórios. A QA local posterior cobriu também 360×800 e 430×932.
 - **Contato:** a página expõe `contato@studiovitoriacambui.com.br` com `mailto:` e mantém o formulário Netlify; o recebimento do formulário continua pendente de configuração e teste no painel.
 - **Dados locais:** o build usa endereço para mapa e omite coordenadas e opening hours do schema enquanto não forem confirmados. A área atendida foi reduzida para Guarulhos; bairros adicionais aguardam confirmação.
-- **Fidelidade:** conferido na foto real do cartão; a cada nove atendimentos do mesmo serviço, o décimo é grátis para unhas, cílios e sobrancelhas.
+- **Fidelidade:** conferido na foto real dos cartões; a cada nove atendimentos do mesmo serviço, o décimo é grátis para unhas, cílios e sobrancelhas.
+
+## Revisão visual do HEAD — 2026-12-19
+
+- **Draft atual:** `https://6b27234ba3f457623de16326--studiovitoriacambui.netlify.app/` (deploy `6b27234ba3f457623de16326`, gerado do `HEAD` `ae580b7`). Sem publicação em produção.
+- **Mobile 390×844:** browser confirma identidade, título, CTAs e indicadores; a foto começa no limite inferior e a barra fixa toca a área da imagem. Manter o ajuste de altura/ordem do hero no backlog.
+- **Tablet 768×1024:** hierarquia cabe sem overflow, título e CTAs estão claros, foto ocupa boa parte da dobra; CTA fixo permanece acessível.
+- **Desktop 1440×900:** navegação horizontal, hero editorial em duas colunas, foto e cartão de localização bem equilibrados.
+- **Conteúdo/recursos:** HTTP 200, título e meta description locais, imagens carregadas e JSON-LD presente. O browser automatizado expôs a árvore acessível e carregou o mapa.
 
 ## Registro de QA
 
@@ -68,12 +75,13 @@ Preview de QA atual: `https://6b2722862cc026e69deafb05--studiovitoriacambui.netl
 | 2026-12-19 | Draft `6b272015959a5ddf093dd7dc` | 768×1024 | Primeiro viewport aprovado; hierarquia legível e imagem presente. | Fazer passada completa de rolagem e interações. |
 | 2026-12-19 | Draft `6b272015959a5ddf093dd7dc` | 1440×900 | Primeiro viewport aprovado; sistema de marca e proporções editoriais coerentes. | Fazer passada completa de rolagem e interações. |
 | 2026-12-19 | Draft `6b2722862cc026e69deafb05` | 390×844 | Primeiro viewport aprovado após ocultar horário e coordenada provisórios; e-mail direto visível na rota de contato. | Confirmar dados do negócio; verificar formulário/notificações e interações em browser. |
+| 2026-12-19 | Draft `6b27234ba3f457623de16326` | 390×844 · 768×1024 · 1440×900 | Capturas revisadas: identidade consistente, responsividade visual aprovada; foto começa no limite inferior em mobile. | Refinar dobra mobile; seguir pendências de dados e formulário. |
 
 ## Entrega Claude Code: alinhamento à spec — 2026-12-19
 
 Build local (`dist/` servido em `127.0.0.1`), Chrome headless via DevTools Protocol. Design documentado em [design.md](design.md).
 
-- **Dados não confirmados removidos (critérios 4 e 5):** horários (`site.hours = []`) e coordenadas (`site.geo = null`) saíram do conteúdo, do JSON-LD e das meta tags; o site mostra "Atendimento com hora marcada. Os horários livres são combinados pelo WhatsApp." Saíram também: alegação de esterilização (FAQ e unhas), "um cliente por vez"/"atendimento individual", "preço justo", bairros Parque Primavera e Vila União. O cartão fidelidade foi limitado ao texto do cartão físico (unhas e alongamento de cílios).
+- **Dados não confirmados removidos (critérios 4 e 5):** horários (`site.hours = []`) e coordenadas (`site.geo = null`) saíram do conteúdo, do JSON-LD e das meta tags; o site mostra "Atendimento com hora marcada. Os horários livres são combinados pelo WhatsApp." Saíram também: alegação de esterilização (FAQ e unhas), "um cliente por vez"/"atendimento individual", "preço justo", bairros Parque Primavera e Vila União. O cartão fidelidade mantém o texto conferido nos cartões físicos: unhas, cílios e sobrancelhas.
 - **E-mail sem JavaScript (critério 3):** `mailto:contato@studiovitoriacambui.com.br` renderizado no HTML (contato, rodapé, privacidade) e no JSON-LD (`email`); formulário Netlify `contato` com `data-netlify`, honeypot e todos os campos rotulados.
 - **Overflow (critério 8):** 0 ocorrências em 360×800, 390×844, 430×932, 768×1024 e 1440×900 nas 9 páginas, depois de corrigir a Localização em 360 px (botão com `nowrap` estourava 19 px).
 - **Menu mobile:** **bug corrigido.** O painel `fixed` ficava invisível porque o `backdrop-blur` do `<header>` virava seu containing block; agora fica fora do header. Verificado: abre com Enter (`aria-expanded=true`), cobre o CTA fixo e fecha com Esc, devolvendo o foco ao botão. Captura de 390×844 conferida.
