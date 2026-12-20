@@ -98,6 +98,26 @@ faqSource: faq
   </div>
 </section>
 
+{# ============================================================ ATENDIMENTOS (spec atendimentos-01) #}
+<section id="atendimentos" class="overflow-hidden bg-green py-20 text-ivory lg:py-28" aria-labelledby="atendimentos-titulo">
+  <div class="wrap">
+    <div class="reveal flex flex-col gap-6 border-b border-ivory/15 pb-10 lg:flex-row lg:items-end lg:justify-between lg:pb-14">
+      <div>
+        <p class="eyebrow !text-ivory/70">Atendimentos & bastidores</p>
+        <h2 id="atendimentos-titulo" class="mt-4 text-5xl lg:text-7xl">O trabalho, <em>de perto</em>.</h2>
+      </div>
+      <div class="flex flex-col gap-5 lg:items-end">
+        <p class="max-w-sm text-ivory/75 lg:text-right">Fotos reais dos atendimentos e do estúdio. Use as setas ou arraste a foto para o lado.</p>
+        <a href="/atendimentos/" class="btn btn-light self-start lg:self-end">Ver todos os atendimentos</a>
+      </div>
+    </div>
+    <div class="reveal mt-12 lg:mt-16">
+      {%- set stackItems = atendimentos.slice(0, 5) %}{% set stackLabel = "Atendimentos e bastidores do estúdio" %}
+      {% include "partials/polaroid-stack.njk" %}
+    </div>
+  </div>
+</section>
+
 {# ============================================================ FIDELIDADE #}
 <section class="bg-peach" aria-labelledby="fidelidade-titulo">
   <div class="wrap grid items-center gap-10 py-16 md:grid-cols-[0.9fr_1.1fr] lg:gap-20 lg:py-24">
