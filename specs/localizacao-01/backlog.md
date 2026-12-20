@@ -25,3 +25,4 @@
 | 2026-12-20 | prévia `deploy-preview-6` | 500 px, home e `/localizacao/` | Aprovado: celular igual à produção; rodapé com direitos em maiúsculas, como Privacidade e Cookies |
 | 2026-12-20 | prévia `deploy-preview-6` | 1440×813, `/sobre/` | Aprovado: topo verde, breadcrumb, eyebrow, título e texto em ivory, "Vitória Cambuí" em rosa; resto da página igual |
 | 2026-12-20 | prévia `deploy-preview-6` | 1440 px, `/atendimentos/` e home | Aprovado: galeria em 4 colunas com foto quadrada, título e serviço alinhados e descrição embaixo; vídeo com descrição; mapa do "Onde estamos" de ponta a ponta à direita |
+| 2026-12-20 | prévia `deploy-preview-6` | 1440 e 768 px, `/atendimentos/` | Aprovado: bento grid sem buracos (vídeo 2×2, fotos quadradas, última foto em duas colunas); foto da parede enquadrada mais para cima para mostrar o logo |
