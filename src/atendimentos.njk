@@ -13,7 +13,6 @@ heroTitle: "Atendimentos <em class='text-pink'>realizados</em>."
 heroLead: "Fotos e vídeos reais do estúdio: os atendimentos, os detalhes e o espaço onde tudo acontece."
 ---
 {%- set servicoNome = { "unhas": "Unhas", "cilios": "Cílios", "sobrancelhas": "Sobrancelhas", "estudio": "Estúdio" } -%}
-{%- set depoimentos = atendimentos | autorizados -%}
 {% include "partials/page-hero.njk" %}
 
 {# ============================================================ DESTAQUES (pilha) #}
@@ -89,53 +88,25 @@ heroLead: "Fotos e vídeos reais do estúdio: os atendimentos, os detalhes e o e
   </div>
 </section>
 
-{# ============================================================ DEPOIMENTOS #}
-<section class="bg-peach-soft py-16 lg:py-24" aria-labelledby="depoimentos-titulo">
+{# ============================================================ AVALIAÇÕES (spec avaliacoes-01) #}
+<section class="bg-peach-soft py-16 lg:py-24" aria-labelledby="avaliacoes-titulo">
   <div class="wrap">
     <p class="eyebrow">Depoimentos</p>
-    <h2 id="depoimentos-titulo" class="mt-4 text-5xl lg:text-7xl">O que as clientes <em class="text-pink">dizem</em>.</h2>
+    <h2 id="avaliacoes-titulo" class="mt-4 text-5xl lg:text-7xl">Avaliações <em class="text-pink">recentes</em>.</h2>
     {%- if depoimentos | length %}
-    <ul class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3" role="list">
-      {%- for it in depoimentos %}
-      <li class="card p-7">
-        <blockquote class="font-serif text-2xl leading-snug">“{{ it.depoimento.texto }}”</blockquote>
-        <p class="mt-5"><span class="font-medium">{{ it.depoimento.nome }}</span> <span class="text-ink-soft">· {{ servicoNome[it.servico] }}</span></p>
-      </li>
-      {%- endfor %}
-    </ul>
-    {%- elif depoimentosExemplo | length %}
-    {#- Só na prévia: depoimentos de exemplo para avaliar o layout (src/_data/depoimentosExemplo.js).
-        No build de produção a lista vem vazia e vale o bloco do else. #}
-    <p class="mt-6 inline-flex rounded-full bg-ink px-4 py-1.5 text-xs font-semibold tracking-[0.14em] text-peach uppercase">Exemplo de layout · depoimentos fictícios</p>
-    <ul class="mt-8 grid gap-5 md:grid-cols-3" role="list">
-      {%- for d in depoimentosExemplo %}
-      {%- set dataBr = d.data.split("-") %}
-      <li class="relative flex min-h-[22rem] flex-col overflow-hidden rounded-3xl {{ 'bg-ink text-ivory' if d.foto else 'bg-white' }} p-6 shadow-[0_20px_40px_-28px_rgb(36_31_33/0.35)]">
-        {%- if d.foto %}
-        <div class="absolute inset-0 [&>picture]:block [&>picture]:h-full" aria-hidden="true">{% foto d.foto, "", "(min-width: 768px) 30vw, 92vw", "h-full w-full object-cover" %}</div>
-        <div class="absolute inset-0 bg-gradient-to-b from-ink/60 via-transparent to-ink/70" aria-hidden="true"></div>
-        {%- endif %}
-        <div class="relative flex items-start justify-between gap-3">
-          <div class="flex items-center gap-3">
-            {%- if not d.foto %}<span class="grid size-11 shrink-0 place-items-center rounded-full bg-peach font-serif text-xl" aria-hidden="true">{{ d.nome | last }}</span>{% endif %}
-            <p class="leading-tight"><span class="block font-semibold">{{ d.nome }}</span><span class="text-sm {{ 'text-ivory/80' if d.foto else 'text-ink-soft' }}">{{ d.servico }}</span></p>
-          </div>
-          <span class="grid size-9 shrink-0 place-items-center rounded-xl {{ 'bg-ivory text-ink' if d.foto else 'bg-sand text-ink' }}" aria-hidden="true"><svg class="size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg></span>
-        </div>
-        {%- if d.destaque %}
-        <blockquote class="relative mt-6"><p class="text-lg font-semibold leading-snug">“{{ d.destaque }}</p><p class="mt-1 text-ink-soft">{{ d.texto }}”</p></blockquote>
-        {%- else %}
-        <p class="sr-only">Depoimento em vídeo de exemplo</p>
-        <span class="relative m-auto grid size-14 place-items-center rounded-full bg-ivory text-ink shadow-lg" aria-hidden="true"><svg class="ml-1 size-5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-        {%- endif %}
-        <div class="relative mt-auto flex items-center justify-between pt-6">
-          <span class="flex gap-0.5 {{ 'text-peach' if d.foto else 'text-pink' }}" role="img" aria-label="Nota 5 de 5">{% for i in range(5) %}<svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>{% endfor %}</span>
-          <span class="text-sm {{ 'text-ivory/80' if d.foto else 'text-ink-soft' }}">{{ dataBr[2] }}/{{ dataBr[1] }}/{{ dataBr[0] }}</span>
+    <ul class="mt-12 grid gap-5 md:grid-cols-2 {{ 'lg:grid-cols-3' if depoimentos | length == 3 else '' }}" role="list">
+      {%- for d in depoimentos %}
+      <li class="flex flex-col rounded-3xl bg-white p-6 shadow-[0_20px_40px_-28px_rgb(36_31_33/0.35)] sm:p-7">
+        <svg class="size-8 text-pink" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M13 8c-4.4 1.6-8 5.6-8 11v5h9v-9H9.4c.5-2.6 2.2-4.6 4.6-5.6zm14 0c-4.4 1.6-8 5.6-8 11v5h9v-9h-4.6c.5-2.6 2.2-4.6 4.6-5.6z"/></svg>
+        <blockquote class="mt-4 font-serif text-2xl leading-snug">{{ d.texto }}</blockquote>
+        <div class="mt-auto flex items-center gap-3 pt-7">
+          <span class="grid size-11 shrink-0 place-items-center rounded-full bg-peach font-serif text-xl" aria-hidden="true">{{ d.nome | first }}</span>
+          <p class="leading-tight"><span class="block font-semibold">{{ d.nome }}</span><span class="text-sm text-ink-soft">{{ d.servico }}</span>{% if d.bairro %}<span class="block text-sm text-ink-soft">{{ d.bairro }}, Guarulhos - SP</span>{% endif %}</p>
         </div>
       </li>
       {%- endfor %}
     </ul>
-    <div class="mt-8 flex justify-center"><a href="https://wa.me/{{ site.whatsapp.number }}?text={{ 'Olá! Fiz um atendimento no estúdio e quero deixar meu depoimento.' | encode }}"
+    <div class="mt-10 flex justify-center"><a href="https://wa.me/{{ site.whatsapp.number }}?text={{ 'Olá! Fiz um atendimento no estúdio e quero deixar meu depoimento.' | encode }}"
          data-track="whatsapp" data-track-label="depoimento" target="_blank" rel="noopener" class="btn btn-lg btn-dark">Enviar meu depoimento</a></div>
     {%- else %}
     <div class="card mt-10 flex flex-col gap-6 p-7 sm:p-10 md:flex-row md:items-center md:justify-between">

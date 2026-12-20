@@ -7,6 +7,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  {%- if site.analytics.gtmId %}
+  {#- Tag do Google (GTM), o mais alto possível no <head> e com a URL do gtm.js escrita no HTML,
+      para a verificação do Google encontrar (spec analytics-02). Consent Mode v2: análise negada
+      até o aceite no banner de cookies (LGPD). #}
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("consent", "default", {
+      ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+      analytics_storage: localStorage.getItem("vc-consent") === "granted" ? "granted" : "denied",
+      wait_for_update: 500
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id={{ site.analytics.gtmId }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  {%- endif %}
   <title>{{ title }}</title>
   <meta name="description" content="{{ description }}">
   <link rel="canonical" href="{{ canonical }}">
@@ -50,22 +70,6 @@
   <link rel="stylesheet" href="/assets/css/main.css?v={{ site.buildId }}">
   {%- block head %}{% endblock %}
 
-  {%- if site.analytics.gtmId %}
-  <script>
-    // Consent Mode v2: nada de cookies de análise antes do aceite (LGPD)
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag("consent", "default", {
-      ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
-      analytics_storage: localStorage.getItem("vc-consent") === "granted" ? "granted" : "denied",
-      wait_for_update: 500
-    });
-    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});
-    var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!="dataLayer"?"&l="+l:"";
-    j.async=true;j.src="https://www.googletagmanager.com/gtm.js?id="+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,"script","dataLayer","{{ site.analytics.gtmId }}");
-  </script>
-  {%- endif %}
   <script type="application/ld+json">{% schema %}</script>
 </head>
 <body class="min-h-dvh pb-[calc(4.75rem+env(safe-area-inset-bottom))] lg:pb-0"
