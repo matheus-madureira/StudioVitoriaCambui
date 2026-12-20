@@ -47,10 +47,10 @@ URL: {{ site.url }}/atendimentos/
 Fotos e vídeos reais do estúdio, com filtro por serviço.
 
 {% for it in atendimentos %}- **{{ it.titulo }}**: {{ it.texto }}
-{% endfor %}{% for it in atendimentos | autorizados %}{% if loop.first %}
-### Depoimentos de clientes (publicados com autorização)
+{% endfor %}{% for d in depoimentos %}{% if loop.first %}
+### Avaliações recentes de clientes (publicadas com autorização)
 
-{% endif %}> "{{ it.depoimento.texto }}" — {{ it.depoimento.nome }}
+{% endif %}> "{{ d.texto }}" — {{ d.nome }}, {{ d.servico }}
 
 {% endfor %}
 ## Perguntas frequentes gerais

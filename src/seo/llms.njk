@@ -14,7 +14,7 @@ O estúdio é de {{ site.owner }}, lash, nail & brow designer. Atende com hora m
 {%- for s in services %}
 - [{{ s.title }}]({{ site.url }}/servicos/{{ s.slug }}/): {{ s.items | map("name") | join(", ") }}.
 {%- endfor %}
-- [Atendimentos realizados]({{ site.url }}/atendimentos/): fotos e vídeos reais dos atendimentos e do estúdio{% if atendimentos | autorizados | length %}, com depoimentos de clientes{% endif %}.
+- [Atendimentos realizados]({{ site.url }}/atendimentos/): fotos e vídeos reais dos atendimentos e do estúdio{% if depoimentos | length %}, com avaliações recentes de clientes{% endif %}.
 - [Sobre]({{ site.url }}/sobre/): quem é {{ site.owner }}, como funciona o estúdio e o que é cada atendimento.
 - [Localização]({{ site.url }}/localizacao/): endereço, mapa e rota de transporte público ou de carro no Google Maps a partir de qualquer endereço.
 - [Contato]({{ site.url }}/contato/): agendamento pelo WhatsApp e formulário de e-mail.
