@@ -1,4 +1,5 @@
-<footer class="bg-ink text-ivory/75">
+<footer class="footer-luxe text-ivory/75">
+  <img src="/assets/logo/monograma-marfim.svg" alt="" aria-hidden="true" width="420" height="420" loading="lazy" class="footer-luxe-mark">
   <div class="wrap grid gap-x-8 gap-y-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1.3fr] lg:py-20">
     <div>
       <img src="/assets/logo/logotipo-compacto-branco.svg" alt="{{ site.name }}" width="230" height="64" class="h-14 w-auto" loading="lazy">
@@ -31,14 +32,14 @@
       <h2 class="eyebrow mt-8 !text-ivory">Serviços</h2>
       <ul class="mt-4 space-y-1 text-[1.0125rem] md:text-[calc(1.0125rem+1px)]">
         {%- for s in services %}
-        <li><a href="/servicos/{{ s.slug }}/" class="hover:text-ivory">{{ s.name }}</a></li>
+        <li><a href="/servicos/{{ s.slug }}/" class="text-gold underline-offset-4 hover:underline">{{ s.name }}</a></li>
         {%- endfor %}
-        <li><a href="/atendimentos/" class="hover:text-ivory">Atendimentos realizados</a></li>
+        <li><a href="/atendimentos/" class="text-gold underline-offset-4 hover:underline">Atendimentos realizados</a></li>
       </ul>
     </div>
   </div>
   <div class="wrap flex flex-col gap-3 border-t border-ivory/10 py-6 text-xs tracking-[0.14em] text-gray uppercase sm:flex-row sm:justify-between">
     <p>Vitória Cambuí · Beauty Studio © {{ "" | year }} - Todos os direitos reservados.</p>
-    <p class="flex gap-5"><a href="/privacidade/" class="hover:text-ivory">Privacidade</a><button type="button" data-consent-open class="uppercase tracking-[0.14em] hover:text-ivory">Cookies</button></p>
+    <p class="flex gap-5"><a href="/privacidade/" class="text-gold underline-offset-4 hover:underline">Privacidade</a><button type="button" data-consent-open class="uppercase tracking-[0.14em] text-gold underline-offset-4 hover:underline">Cookies</button></p>
   </div>
 </footer>

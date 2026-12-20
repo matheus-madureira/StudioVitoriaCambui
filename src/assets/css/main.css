@@ -253,3 +253,43 @@
 .switch:checked { background: var(--color-pink); }
 .switch:checked::after { transform: translateX(1.125rem); }
 .switch:focus-visible { outline: 2px solid var(--color-pink); outline-offset: 2px; }
+
+/* Rodapé com fundo de luxo (spec rodape-luxo-01): o mesmo preto da marca, com um brilho
+   dourado bem suave, linhas finas em diagonal, grão de papel e o monograma ao fundo. */
+.footer-luxe {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--color-ink);
+  background-image:
+    radial-gradient(56rem 28rem at 88% -12%, rgb(195 160 99 / 0.16), transparent 62%),
+    radial-gradient(40rem 22rem at 0% 112%, rgb(243 204 190 / 0.09), transparent 60%);
+  box-shadow: inset 0 1px 0 rgb(195 160 99 / 0.35);
+}
+.footer-luxe::before,
+.footer-luxe::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.footer-luxe::before {
+  background-image: repeating-linear-gradient(135deg, rgb(195 160 99 / 0.07) 0 1px, transparent 1px 56px);
+  mask-image: radial-gradient(70% 90% at 85% 0%, #000, transparent 75%);
+}
+.footer-luxe::after {
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+.footer-luxe-mark {
+  position: absolute;
+  z-index: -1;
+  right: -4rem;
+  bottom: -6rem;
+  width: min(30rem, 70vw);
+  height: auto;
+  opacity: 0.045;
+  pointer-events: none;
+}
