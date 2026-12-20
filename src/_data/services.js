@@ -53,8 +53,8 @@ export default [
     headline: "Olhar realçado, no seu tempo.",
     metaDescription:
       "Extensão de cílios fio a fio, volume brasileiro e volume russo em Guarulhos (SP). Lash designer com hora marcada. Agende pelo WhatsApp.",
-    photo: "cilios-naturais-curvados",
-    photoAlt: "Olho com cílios naturais curvados e separados, atendimento do estúdio",
+    photo: "lash-lifting-cilios",
+    photoAlt: "Olho com cílios naturais curvados e separados depois do lash lifting, atendimento do estúdio",
     about: [
       "A extensão de cílios aplica fios sintéticos, leves, sobre os seus cílios naturais, um a um e sem tocar a pele. Você acorda com o olhar marcado e pode deixar o rímel de lado.",
       "Antes de aplicar, a gente avalia o formato do seu olho e a espessura dos seus fios para escolher a técnica: fio a fio, para um efeito natural, ou volume, para um olhar mais cheio. Você fica deitada, de olhos fechados, e como os cílios naturais se renovam, a manutenção repõe os fios que caíram.",
@@ -70,6 +70,7 @@ export default [
       { name: "Volume brasileiro", price: null, description: "Fios em formato de Y que dão mais volume com leveza. O queridinho de quem quer olhar marcado sem exagero." },
       { name: "Volume russo", price: null, description: "Leques de fios ultrafinos para um olhar cheio e dramático." },
       { name: "Manutenção", price: null, description: "Reposição dos fios que caíram no ciclo natural. Feita em até 21 dias da aplicação." },
+      { name: "Lash lifting", price: null, description: "Curvatura dos cílios naturais, que ficam mais levantados e separados, sem aplicar fios." },
     ],
     care: [
       "Não molhe os cílios nas primeiras 24 horas.",

@@ -21,11 +21,11 @@ export default [
     alt: "Unhas em francesinha branca com flor em relevo e strass",
   },
   {
-    foto: "cilios-naturais-antes-depois",
+    foto: "lash-lifting-antes-depois",
     servico: "cilios",
-    titulo: "Cílios naturais, antes e depois",
-    texto: "Os mesmos cílios da cliente, antes e depois: mais curvados e com o olhar mais aberto.",
-    alt: "Antes e depois de cílios naturais curvados, olho castanho",
+    titulo: "Lash lifting, antes e depois",
+    texto: "Os mesmos cílios naturais da cliente, antes e depois do lash lifting: mais curvados e com o olhar mais aberto.",
+    alt: "Antes e depois de lash lifting nos cílios naturais, olho castanho",
   },
   {
     foto: "laminacao-de-sobrancelhas",
@@ -56,11 +56,11 @@ export default [
     alt: "Sobrancelha em três etapas: antes, com henna e o resultado",
   },
   {
-    foto: "cilios-naturais-curvados",
+    foto: "lash-lifting-cilios",
     servico: "cilios",
-    titulo: "Curvatura dos cílios",
-    texto: "Cílios naturais curvados e separados, sem extensão.",
-    alt: "Olho com cílios naturais curvados e detalhe do antes",
+    titulo: "Lash lifting",
+    texto: "Cílios naturais curvados e separados com lash lifting, sem extensão.",
+    alt: "Olho com cílios naturais curvados depois do lash lifting e detalhe do antes",
   },
   {
     foto: "francesinha-rosa-flor",

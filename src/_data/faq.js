@@ -22,7 +22,7 @@ export default [
   },
   {
     q: "Quais serviços o estúdio oferece?",
-    a: "Unhas (manicure, pedicure, esmaltação em gel e alongamento em fibra), cílios (extensão fio a fio, volume brasileiro, volume russo e manutenção) e sobrancelhas (design com pinça ou linha, henna e laminação).",
+    a: "Unhas (manicure, pedicure, esmaltação em gel e alongamento em fibra), cílios (extensão fio a fio, volume brasileiro, volume russo, manutenção e lash lifting) e sobrancelhas (design com pinça ou linha, henna e laminação).",
   },
   {
     q: "Como funciona o cartão fidelidade?",

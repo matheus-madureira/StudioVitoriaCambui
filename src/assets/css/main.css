@@ -196,3 +196,60 @@
   }
   body { font-size: calc(1.125rem + 1px); }
 }
+
+/* Painel de cookies (spec melhorias-05): sobe de baixo, como um drawer, em todas as telas */
+.drawer {
+  position: fixed;
+  inset: auto 0 0 0;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 44rem;
+  max-height: min(88dvh, 44rem);
+  overflow-y: auto;
+  border: 0;
+  padding: 0;
+  border-radius: 1.75rem 1.75rem 0 0;
+  background: var(--color-white, #fff);
+  color: var(--color-ink);
+  box-shadow: 0 -24px 60px -20px rgb(36 31 33 / 0.45);
+  transform: translateY(var(--drag, 0px));
+}
+.drawer[open] { animation: drawer-in 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+.drawer.is-dragging { transition: none; }
+.drawer.is-closing { transform: translateY(100%); transition: transform 0.22s ease-in; }
+.drawer::backdrop { background: rgb(36 31 33 / 0.45); backdrop-filter: blur(2px); }
+@media (min-width: 40rem) {
+  .drawer { bottom: 1.5rem; border-radius: 1.75rem; width: calc(100% - 3rem); }
+}
+@keyframes drawer-in { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .drawer[open] { animation: none; }
+  .drawer.is-closing { transition: none; }
+}
+
+/* interruptor (checkbox com role="switch") */
+.switch {
+  appearance: none;
+  position: relative;
+  width: 2.75rem;
+  height: 1.625rem;
+  border-radius: 999px;
+  background: var(--color-gray);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(36 31 33 / 0.3);
+  transition: transform 0.2s;
+}
+.switch:checked { background: var(--color-pink); }
+.switch:checked::after { transform: translateX(1.125rem); }
+.switch:focus-visible { outline: 2px solid var(--color-pink); outline-offset: 2px; }
