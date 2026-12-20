@@ -12,9 +12,12 @@ heroLead: "Digite de onde você vai sair e escolha transporte público ou carro:
 ---
 {% include "partials/page-hero.njk" %}
 
-<section class="py-12 lg:py-20" aria-labelledby="rota-titulo">
-  <div class="wrap grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
-    <div>
+{#- Do tablet (md) para cima, o mapa ocupa toda a metade direita da seção, de ponta a ponta,
+    com o card de endereço e horários por cima; o formulário fica à esquerda. No celular,
+    a ordem continua formulário, mapa, card e botão (spec localizacao-01). #}
+<section class="relative py-12 md:min-h-[46rem] md:py-16 lg:py-20" aria-labelledby="rota-titulo">
+  <div class="wrap grid gap-10 md:grid-cols-2 md:gap-0">
+    <div class="md:pr-8 lg:pr-14">
       <div class="card p-6 sm:p-8">
         <h2 id="rota-titulo" class="text-4xl">Monte sua rota</h2>
         {#- Sem JavaScript, o formulário já abre o Google Maps em outra aba. Com JavaScript,
@@ -25,7 +28,7 @@ heroLead: "Digite de onde você vai sair e escolha transporte público ou carro:
           <div class="field">
             <label for="origem">De onde você vai sair?</label>
             <input id="origem" name="origin" class="input" required minlength="4" maxlength="200" autocomplete="street-address"
-                   placeholder="Rua e número, bairro ou estação">
+                   placeholder="CEP ou endereço completo">
             <button type="button" data-route-geo class="mt-1 inline-flex min-h-11 items-center gap-2 self-start text-sm font-medium underline decoration-ink/30 underline-offset-4 hover:decoration-pink">
               <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7.5"/></svg>
               Usar minha localização
@@ -33,7 +36,7 @@ heroLead: "Digite de onde você vai sair e escolha transporte público ou carro:
           </div>
           <fieldset class="field">
             <legend>Como você vai?</legend>
-            <div class="mt-1 grid gap-3 sm:grid-cols-2">
+            <div class="mt-1 grid gap-3 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
               <button type="submit" name="travelmode" value="transit" data-mode="transit" class="btn btn-lg btn-ghost">
                 <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14M8 18v3M16 18v3"/><circle cx="8.5" cy="14.5" r=".8"/><circle cx="15.5" cy="14.5" r=".8"/></svg>
                 Transporte público
@@ -51,12 +54,14 @@ heroLead: "Digite de onde você vai sair e escolha transporte público ou carro:
       <div data-route-status class="mt-6 hidden rounded-2xl bg-white px-5 py-4 text-sm" role="status" aria-live="polite"></div>
       {#- Tempo e distância ao lado do resumo (spec melhorias-03, R2): só aparecem quando a
           função /api/rotas responde com números do Google; sem a chave, o card segue como antes. #}
-      <div data-route-last class="mt-6 hidden rounded-2xl bg-peach-soft px-5 py-4 text-sm sm:flex sm:items-center sm:gap-6">
+      {#- O "hidden" fica num invólucro: no mesmo elemento, o display do flex/block por tela venceria e mostraria o card vazio. #}
+      <div data-route-last class="mt-6 hidden">
+      <div class="rounded-2xl bg-peach-soft px-5 py-4 text-sm sm:flex sm:items-center sm:gap-6 md:block xl:flex">
         <div class="min-w-0 flex-1">
           <p><span class="eyebrow block">Sua rota</span><span data-route-last-text class="mt-1 block text-base"></span></p>
           <a data-route-last-link href="#" target="_blank" rel="noopener" data-track="maps" data-track-label="rota-reabrir" class="prose-link mt-2 inline-block">Abrir de novo no Google Maps<span class="sr-only"> (abre em outra aba)</span></a>
         </div>
-        <div data-route-stats class="mt-4 hidden sm:mt-0 sm:w-64 sm:shrink-0" aria-live="polite">
+        <div data-route-stats class="mt-4 hidden sm:mt-0 sm:w-64 sm:shrink-0 md:mt-4 md:w-auto xl:mt-0 xl:w-64" aria-live="polite">
           <dl class="grid grid-cols-2 gap-2.5">
             <div class="rounded-xl bg-ivory px-3.5 py-3">
               <dt class="eyebrow block">Tempo</dt>
@@ -67,29 +72,31 @@ heroLead: "Digite de onde você vai sair e escolha transporte público ou carro:
               <dd data-route-km class="mt-1 font-serif text-2xl leading-none whitespace-nowrap"></dd>
             </div>
           </dl>
-          <p data-route-note class="mt-2 text-[0.8125rem] leading-snug text-ink-soft"></p>
+          <p data-route-note class="mt-2 text-[0.8125rem] md:text-[calc(0.8125rem+1px)] leading-snug text-ink-soft"></p>
         </div>
       </div>
+      </div>
       <div data-route-results class="mt-6 grid gap-4" aria-live="polite"></div>
+      <a href="{{ site.whatsapp.url }}" data-track="whatsapp" data-track-label="localizacao" target="_blank" rel="noopener" class="btn btn-lg btn-primary mt-6 hidden w-full md:flex">Já sabe como chegar? Agende seu horário</a>
     </div>
 
     <div class="flex flex-col gap-6">
-      <div class="overflow-hidden rounded-[2rem] bg-sand">
+      <div class="overflow-hidden rounded-[2rem] bg-sand md:absolute md:inset-y-0 md:right-0 md:w-1/2 md:rounded-none">
         <iframe data-route-map src="{{ site.maps.embed }}" title="Mapa do Vitória Cambuí beauty studio em Guarulhos"
-                class="aspect-square w-full border-0 lg:aspect-[4/3.6]" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                class="aspect-square w-full border-0 md:aspect-auto md:h-full" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
-      <div class="card grid gap-6 p-6 sm:grid-cols-2 sm:p-8">
+      <div class="card grid gap-6 p-6 sm:grid-cols-2 sm:p-8 md:absolute md:right-6 md:bottom-6 md:z-10 md:w-[calc(50%-3rem)] md:grid-cols-1 md:gap-4 md:p-6 lg:right-10 lg:bottom-10 lg:w-[min(36rem,calc(50%-5rem))] lg:p-8 xl:grid-cols-2 xl:gap-6">
         <div>
           <p class="eyebrow">Endereço</p>
           <address class="mt-3 not-italic">{{ site.address.street }}<br>{{ site.address.neighborhood }}, {{ site.address.city }} — {{ site.address.state }}<br>CEP {{ site.address.postalCode }}</address>
-          <a href="{{ site.maps.place }}" data-track="maps" data-track-label="localizacao-endereco" target="_blank" rel="noopener" class="prose-link mt-3 inline-block">Abrir no Google Maps</a>
+          <a href="{{ site.maps.place }}" data-maps-link data-track="maps" data-track-label="localizacao-endereco" target="_blank" rel="noopener" class="prose-link mt-3 inline-block">Abrir no Google Maps</a>
         </div>
         <div>
           <p class="eyebrow">Horários</p>
           {%- set hoursClass = "mt-3" %}{% include "partials/hours.njk" %}
         </div>
       </div>
-      <a href="{{ site.whatsapp.url }}" data-track="whatsapp" data-track-label="localizacao" target="_blank" rel="noopener" class="btn btn-lg btn-primary">Já sabe como chegar? Agende seu horário</a>
+      <a href="{{ site.whatsapp.url }}" data-track="whatsapp" data-track-label="localizacao" target="_blank" rel="noopener" class="btn btn-lg btn-primary md:hidden">Já sabe como chegar? Agende seu horário</a>
     </div>
   </div>
 </section>

@@ -160,7 +160,7 @@ export function buildSchema(ctx) {
       "@id": `${url}#tour`,
       name: "Tour pelo Vitória Cambuí beauty studio",
       description: "Um minuto pelo estúdio em Guarulhos: a bancada de unhas, a maca dos cílios e os detalhes do espaço.",
-      thumbnailUrl: abs("/assets/video/tour-estudio-poster.webp"),
+      thumbnailUrl: abs("/assets/video/tour-estudio-capa.webp"),
       contentUrl: abs("/assets/video/tour-estudio.mp4"),
       uploadDate: "2026-12-19",
       inLanguage: site.lang,

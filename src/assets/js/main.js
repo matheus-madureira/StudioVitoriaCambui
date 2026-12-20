@@ -5,6 +5,7 @@ import { initGallery, initVideos } from "./modules/media.js";
 import { initWhatsappForm, initEmailForm } from "./modules/forms.js";
 import { initRoutes } from "./modules/routes.js";
 import { initConsent } from "./modules/consent.js";
+import { initOrigem } from "./modules/origem.js";
 import { initStacks, initFilters } from "./modules/stack.js";
 import { initTracking } from "./modules/tracking.js";
 
@@ -18,6 +19,7 @@ initWhatsappForm();
 initEmailForm();
 initRoutes();
 initConsent();
+initOrigem();
 initStacks();
 initFilters();
 initTracking();

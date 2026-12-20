@@ -1,4 +1,5 @@
 import { track } from "./tracking.js";
+import { getOrigem, requestOrigem } from "./origem.js";
 
 const DESTINATION = "Rua Fluorita, 368 - Invernada, Guarulhos - SP, 07145-270";
 const ICONS = {
@@ -182,19 +183,31 @@ export function initRoutes() {
 
   input.addEventListener("input", () => { coords = ""; });
 
-  form.querySelector("[data-route-geo]")?.addEventListener("click", () => {
+  // "Usar minha localização": a posição também fica salva neste aparelho (spec melhorias-05)
+  form.querySelector("[data-route-geo]")?.addEventListener("click", async () => {
     if (!navigator.geolocation) return say("Seu navegador não permite usar a localização. Digite o endereço.");
     say("Buscando sua localização…");
-    navigator.geolocation.getCurrentPosition(
-      ({ coords: c }) => {
-        coords = `${c.latitude.toFixed(5)},${c.longitude.toFixed(5)}`;
-        input.value = HERE;
-        say("Pronto. Agora escolha transporte público ou carro.");
-      },
-      () => say("Não conseguimos acessar sua localização. Digite o endereço de partida."),
-      { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 },
-    );
+    try {
+      coords = await requestOrigem();
+      input.value = HERE;
+      say("Pronto. Agora escolha transporte público ou carro.");
+    } catch {
+      say("Não conseguimos acessar sua localização. Digite o endereço de partida.");
+    }
   });
+
+  // localização salva neste aparelho: já vem preenchida como ponto de partida
+  const prefill = () => {
+    const saved = getOrigem();
+    if (saved && (!input.value.trim() || input.value === HERE)) {
+      coords = saved;
+      input.value = HERE;
+    } else if (!saved && input.value === HERE) {
+      coords = "";
+      input.value = "";
+    }
+  };
+  document.addEventListener("origem:change", prefill);
 
   // restaura a última rota a partir da URL
   const params = new URLSearchParams(location.search);
@@ -209,5 +222,7 @@ export function initRoutes() {
     }
     show(savedOrigin, savedMode);
     summarize(savedOrigin);
+  } else {
+    prefill();
   }
 }
