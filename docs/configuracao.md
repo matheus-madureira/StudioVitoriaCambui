@@ -55,7 +55,7 @@ Referências oficiais: [detecção de formulários](https://docs.netlify.com/man
    | Variável | Escopo | Para quê |
    |---|---|---|
    | `GOOGLE_MAPS_API_KEY` | **Functions** (segredo) | rotas de ônibus, metrô e carro na página Localização |
-   | `GTM_ID` | Builds | Google Tag Manager (o GA4 vai dentro dele) |
+   | `GTM_ID` | Builds | Google Tag Manager (o GA4 vai dentro dele). Sem a variável, o site usa o contêiner GTM-5Q7NSDFH |
    | `MICROSOFT_CLARITY_PROJECT_ID` | Builds | Microsoft Clarity (o nome antigo `CLARITY_ID` também funciona) |
    | `GOOGLE_SITE_VERIFICATION` | Builds | só se verificar o Search Console por meta tag |
    | `BING_SITE_VERIFICATION` | Builds | só se verificar o Bing por meta tag |
