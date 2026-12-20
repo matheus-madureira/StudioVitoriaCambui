@@ -56,7 +56,7 @@ Referências oficiais: [detecção de formulários](https://docs.netlify.com/man
    |---|---|---|
    | `GOOGLE_MAPS_API_KEY` | **Functions** (segredo) | rotas de ônibus, metrô e carro na página Localização |
    | `GTM_ID` | Builds | Google Tag Manager (o GA4 vai dentro dele) |
-   | `CLARITY_ID` | Builds | Microsoft Clarity |
+   | `MICROSOFT_CLARITY_PROJECT_ID` | Builds | Microsoft Clarity (o nome antigo `CLARITY_ID` também funciona) |
    | `GOOGLE_SITE_VERIFICATION` | Builds | só se verificar o Search Console por meta tag |
    | `BING_SITE_VERIFICATION` | Builds | só se verificar o Bing por meta tag |
    | `GOOGLE_BUSINESS_URL`, `GOOGLE_REVIEWS_URL`, `INSTAGRAM_URL` | Builds | links no rodapé e no schema |
@@ -123,7 +123,7 @@ O site já carrega o **Consent Mode v2** (LGPD): nada é medido antes do aceite 
 ## 6. Microsoft Clarity (mapas de calor e gravações)
 
 1. Em <https://clarity.microsoft.com>, crie um projeto com a URL do site e copie o **ID do projeto**, que aparece em *Settings → Overview*.
-2. Grave o ID em `CLARITY_ID` no Netlify. O site só carrega o Clarity depois do aceite de cookies.
+2. Grave o ID em `MICROSOFT_CLARITY_PROJECT_ID` no Netlify. O site só carrega o Clarity depois do aceite de cookies.
 3. Em *Settings → Masking*, deixe **Strict**: os campos de formulário nunca são gravados.
 4. Opcional: em *Settings → Setup → Google Analytics integration*, conecte ao GA4.
 

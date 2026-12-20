@@ -91,26 +91,11 @@ export default [
     alt: "Pés com esmalte rosa, unha com glitter e strass",
   },
   {
-    foto: "sobrancelhas-design-resultado",
-    servico: "sobrancelhas",
-    titulo: "Sobrancelhas marcadas",
-    texto: "Design com acabamento definido, nas duas sobrancelhas.",
-    alt: "Antes e depois de sobrancelhas com design definido",
-  },
-  {
     foto: "unha-antes-depois",
     servico: "unhas",
     titulo: "Unha antes e depois",
     texto: "A mesma unha antes e depois do atendimento.",
     alt: "Antes e depois de uma unha, sem esmalte e com acabamento nude",
-  },
-  {
-    foto: "design-de-sobrancelhas-guarulhos",
-    servico: "sobrancelhas",
-    titulo: "Antes e depois",
-    texto: "Sobrancelhas da cliente antes e depois do design.",
-    alt: "Antes e depois de design de sobrancelhas, cliente deitada na maca",
-    largo: true,
   },
   {
     foto: "extensao-de-cilios-guarulhos",

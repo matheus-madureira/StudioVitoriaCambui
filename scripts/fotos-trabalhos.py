@@ -39,8 +39,6 @@ FOTOS = [
     ("cilios-naturais-antes-depois", "WhatsApp Image 2026-12-19 at 23.48.32.jpeg", True),
     ("unha-antes-depois", "WhatsApp Image 2026-12-19 at 23.48.33 (1).jpeg", True),
     ("pedicure-rosa-guarulhos", "WhatsApp Image 2026-12-19 at 23.48.33 (2).jpeg", True),
-    ("design-de-sobrancelhas-guarulhos", "WhatsApp Image 2026-12-19 at 23.48.33.jpeg", True),
-    ("sobrancelhas-design-resultado", "WhatsApp Image 2026-12-19 at 23.48.34 (1).jpeg", True),
     ("francesinha-rosa-flor", "WhatsApp Image 2026-12-19 at 23.48.34.jpeg", True),
     ("extensao-de-cilios-antes-depois", "WhatsApp Image 2026-12-19 at 23.48.35 (1).jpeg", False),
     ("francesinha-branca-flor", "WhatsApp Image 2026-12-19 at 23.48.35.jpeg", True),

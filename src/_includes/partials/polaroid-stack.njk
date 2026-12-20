@@ -10,7 +10,7 @@
         <figure class="polaroid">
           {% foto it.foto, it.alt, "(min-width: 768px) 24rem, 72vw", "aspect-[4/5] w-full object-cover" %}
           <figcaption class="flex items-end justify-between px-1.5 pt-3">
-            <span class="eyebrow !text-[0.7rem]">{{ servicoNome[it.servico] }}</span>
+            <span class="eyebrow !text-[0.7rem] md:text-[calc(0.7rem+1px)]">{{ servicoNome[it.servico] }}</span>
             <span class="font-serif text-2xl leading-none">{{ loop.index if loop.index >= 10 else "0" + loop.index }}</span>
           </figcaption>
         </figure>

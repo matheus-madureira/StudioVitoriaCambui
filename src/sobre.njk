@@ -59,14 +59,18 @@ heroLead: "Lash, nail & brow designer em Guarulhos. Um estúdio pensado para que
 
 <section class="bg-peach-soft py-16 lg:py-24" aria-labelledby="tour-titulo">
   <div class="wrap grid items-center gap-10 md:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-    <figure data-video class="notch-frame group relative mx-auto w-full max-w-sm overflow-hidden rounded-[2rem] bg-ink [--notch-bg:var(--color-peach-soft)]">
-      <span class="notch" aria-hidden="true"><span class="notch-empty"></span></span>
-      <video class="aspect-[9/16] w-full object-cover" poster="/assets/video/tour-estudio-poster.webp?v={{ site.buildId }}" muted loop playsinline preload="none" aria-label="Tour em vídeo pelo estúdio">
+    {#- O recorte fica fora da área com overflow-hidden: assim a borda arredondada do vídeo não
+        aparece como um fio escuro na curva do recorte (spec melhorias-04). #}
+    <figure data-video class="notch-frame group relative mx-auto w-full max-w-sm [--notch-bg:var(--color-peach-soft)]">
+      <div class="relative overflow-hidden rounded-[2rem] bg-ink">
+      <video class="aspect-[9/16] w-full object-cover" poster="/assets/video/tour-estudio-capa.webp?v={{ site.buildId }}" muted loop playsinline preload="none" aria-label="Tour em vídeo pelo estúdio">
         <source src="/assets/video/tour-estudio.mp4" type="video/mp4">
       </video>
       <button type="button" class="absolute inset-0 grid place-items-center" aria-label="Reproduzir o tour do estúdio">
         <span class="grid size-16 place-items-center rounded-full bg-ivory/90 text-ink shadow-lg transition group-data-[playing]:opacity-0"><svg class="ml-1 size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
       </button>
+      </div>
+      <span class="notch" aria-hidden="true"><span class="notch-empty"></span></span>
     </figure>
     <div>
       <p class="eyebrow">Tour</p>

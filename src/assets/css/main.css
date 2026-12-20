@@ -94,13 +94,13 @@
   .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10; }
 
   .eyebrow {
-    @apply font-sans text-[0.78rem] font-semibold tracking-[0.24em] text-ink-soft uppercase;
+    @apply font-sans text-[0.78rem] md:text-[calc(0.78rem+1px)] font-semibold tracking-[0.24em] text-ink-soft uppercase;
   }
 
   /* Botões no padrão de medidas do QuintoAndar (spec melhorias-01, R9):
      pílula, 48px compacto / 56px principal, 16px a 600, sem sombra. */
   .btn {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-4 py-2 text-[1rem]/[1.6] font-semibold
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-4 py-2 text-[1rem]/[1.6] md:text-[calc(1rem+1px)] font-semibold
       tracking-normal text-center text-balance transition duration-200 ease-in-out select-none motion-safe:active:scale-95;
   }
   .btn-lg { @apply min-h-14 px-6; }
@@ -182,3 +182,17 @@
 .no-js [data-stack-controls], .no-js [data-filters] { display: none; }
 /* sem JS, nada fica escondido */
 .no-js .reveal { opacity: 1; transform: none; }
+
+/* Textos 1px maiores no tablet e desktop, menos os títulos (spec melhorias-04).
+   Os tamanhos do Tailwind até text-xl são variáveis: aqui elas ganham 1px a partir
+   de 768px. Títulos usam text-2xl para cima e não mudam. */
+@media (min-width: 48rem) {
+  :root {
+    --text-xs: calc(0.75rem + 1px);
+    --text-sm: calc(0.875rem + 1px);
+    --text-base: calc(1rem + 1px);
+    --text-lg: calc(1.125rem + 1px);
+    --text-xl: calc(1.25rem + 1px);
+  }
+  body { font-size: calc(1.125rem + 1px); }
+}
