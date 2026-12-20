@@ -12,9 +12,15 @@
 - [x] T8. Textos menores +1 px (R10, critério 10).
 - [x] T9. Botão do primeiro bloco preto com rosa principal no mobile (R11, critério 11).
 - [x] T10. Foto antes dos indicadores no hero mobile e passada de contraste (R12, critério 12).
-- [ ] T11. QA visual na prévia do Netlify e registro abaixo (critério 13).
+- [x] T11. QA visual na prévia do Netlify e registro abaixo (critério 13).
 
 ## Registro de QA
 
 | Data | Commit | Viewport/comando | Resultado | Próxima ação |
 |---|---|---|---|---|
+| 2026-12-20 | `b61d151` | `npm run build` · `npm run check` | Aprovado: 16 arquivos, 10 páginas, 0 erros e 0 avisos. | — |
+| 2026-12-20 | prévia `deploy-preview-1` | 1280×720 | Aprovado: hero com botões de 56 px em semibold, sem sombra; rodapé com o e-mail numa linha e títulos em General Sans. | — |
+| 2026-12-20 | prévia `deploy-preview-1` | 1024×700 | Aprovado: rodapé em 4 colunas, e-mail quebra só antes do `@`; "Guarulhos — SP" ficou junto depois do ajuste deste commit. | — |
+| 2026-12-20 | prévia `deploy-preview-1` | 500×900 (menor largura do navegador de QA) | Aprovado: botão do hero preto com texto `#F3CCBE`, foto do estúdio no primeiro viewport, barra fixa rosa. | Supervisor: conferir 360, 390 e 430 px num navegador local. |
+| 2026-12-20 | prévia `deploy-preview-1` | `/localizacao/` | Aprovado: só transporte público e carro; "Carro" abriu o Google Maps em outra aba com a rota de carro; a URL ganhou `?de=…&modo=driving`; ao abrir `?de=…&modo=transit` o campo, o mapa com a rota e o bloco "Sua rota" voltaram. | — |
+| 2026-12-20 | prévia `deploy-preview-1` | galeria e contato | Aprovado: ordem vídeo, O espaço, Detalhes, Fidelidade; Contato sem "Ligar"; links do WhatsApp com "gostaria de realizar um agendamento." | — |
