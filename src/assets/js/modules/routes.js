@@ -1,5 +1,5 @@
 import { track } from "./tracking.js";
-import { getOrigem, requestOrigem } from "./origem.js";
+import { getOrigem, getEndereco, requestOrigem, resolveEndereco } from "./origem.js";
 
 const DESTINATION = "Rua Fluorita, 368 - Invernada, Guarulhos - SP, 07145-270";
 const ICONS = {
@@ -183,28 +183,48 @@ export function initRoutes() {
 
   input.addEventListener("input", () => { coords = ""; });
 
-  // "Usar minha localização": a posição também fica salva neste aparelho (spec melhorias-05)
+  // "Usar minha localização": a posição também fica salva neste aparelho (spec melhorias-05).
+  // Com a chave do Google no Netlify, o campo mostra o endereço, que a pessoa pode corrigir
+  // (número errado, por exemplo); sem a chave, fica "Minha localização atual".
   form.querySelector("[data-route-geo]")?.addEventListener("click", async () => {
     if (!navigator.geolocation) return say("Seu navegador não permite usar a localização. Digite o endereço.");
     say("Buscando sua localização…");
     try {
-      coords = await requestOrigem();
-      input.value = HERE;
-      say("Pronto. Agora escolha transporte público ou carro.");
+      const found = await requestOrigem();
+      const endereco = getEndereco() || (await resolveEndereco(found));
+      if (endereco) {
+        coords = "";
+        input.value = endereco;
+        say("Confira o endereço e corrija o número, se precisar. Depois escolha transporte público ou carro.");
+      } else {
+        coords = found;
+        input.value = HERE;
+        say("Pronto. Agora escolha transporte público ou carro.");
+      }
     } catch {
       say("Não conseguimos acessar sua localização. Digite o endereço de partida.");
     }
   });
 
-  // localização salva neste aparelho: já vem preenchida como ponto de partida
+  // localização salva neste aparelho: já vem preenchida como ponto de partida, de preferência
+  // como endereço editável. Só preenche se a pessoa ainda não digitou outra coisa.
+  let filled = "";
   const prefill = () => {
     const saved = getOrigem();
-    if (saved && (!input.value.trim() || input.value === HERE)) {
-      coords = saved;
-      input.value = HERE;
-    } else if (!saved && input.value === HERE) {
+    const endereco = getEndereco();
+    const untouched = !input.value.trim() || input.value === HERE || input.value === filled;
+    if (saved && untouched) {
+      if (endereco) {
+        coords = "";
+        input.value = filled = endereco;
+      } else {
+        coords = saved;
+        input.value = filled = HERE;
+        resolveEndereco(saved); // tenta o endereço; se vier, o evento origem:change preenche de novo
+      }
+    } else if (!saved && untouched && filled) {
       coords = "";
-      input.value = "";
+      input.value = filled = "";
     }
   };
   document.addEventListener("origem:change", prefill);
