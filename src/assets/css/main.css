@@ -146,6 +146,23 @@
   a.notch-btn:hover, .group:hover .notch-btn { @apply bg-pink text-white; }
   .notch-empty { @apply block size-12; }
 
+  /* Polaroids empilhadas (spec atendimentos-01): todas as fotos na mesma
+     célula da grade; data-pos 0 é a da frente, 1 e 2 aparecem atrás, 3+ somem. */
+  .polaroid { @apply rounded-[1.1rem] bg-ivory p-2.5 pb-3 text-ink shadow-[0_30px_60px_-30px_rgb(0_0_0/0.55)] sm:p-3; }
+  .polaroid picture, .polaroid video { @apply block overflow-hidden rounded-[0.7rem]; }
+  .filter-chip {
+    @apply inline-flex min-h-11 items-center rounded-full border border-ink/15 bg-white px-4 text-sm font-medium transition hover:border-ink
+      aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-ivory;
+  }
+  .stack { @apply grid; }
+  .stack-card { grid-area: 1 / 1; transition: transform 0.7s var(--ease-soft), opacity 0.5s var(--ease-soft); transform-origin: 50% 90%; }
+  .stack-card[data-pos="0"] { z-index: 4; transform: rotate(-3deg); }
+  .stack-card[data-pos="1"] { z-index: 3; transform: translate(5%, -2.5%) rotate(4deg); }
+  .stack-card[data-pos="2"] { z-index: 2; transform: translate(9%, -4%) rotate(9deg); }
+  .stack-card[data-pos="3"] { z-index: 1; transform: translate(9%, -4%) rotate(9deg); opacity: 0; pointer-events: none; }
+  .stack-dot { @apply h-0.5 max-w-8 flex-1 rounded-full bg-ivory/25 transition-colors duration-300; }
+  .stack-dot[data-active] { @apply bg-peach; }
+
   .card { @apply rounded-(--radius-card) bg-white shadow-[0_1px_0_rgb(36_31_33/0.04),0_20px_40px_-28px_rgb(36_31_33/0.35)]; }
 }
 
@@ -158,5 +175,10 @@
   html { scroll-behavior: auto; }
   .animate-marquee { animation: none; }
 }
+@media (prefers-reduced-motion: reduce) {
+  .stack-card { transition: none; }
+}
+/* sem JS: sem controles da pilha nem filtros (a primeira foto e a galeria ficam visíveis) */
+.no-js [data-stack-controls], .no-js [data-filters] { display: none; }
 /* sem JS, nada fica escondido */
 .no-js .reveal { opacity: 1; transform: none; }
