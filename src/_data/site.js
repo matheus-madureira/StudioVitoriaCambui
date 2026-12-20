@@ -74,7 +74,9 @@ export default {
   },
 
   analytics: {
-    gtmId: env("GTM_ID"),            // ex.: GTM-XXXXXXX (GA4 é configurado dentro do GTM)
+    // Google Tag Manager (o GA4 é configurado dentro do contêiner). O ID do contêiner é
+    // público (aparece no HTML); a variável GTM_ID no Netlify, se existir, tem prioridade.
+    gtmId: env("GTM_ID", "GTM-5Q7NSDFH"),
     // Microsoft Clarity: carrega só depois do aceite de cookies (consent.js)
     clarityId: env("MICROSOFT_CLARITY_PROJECT_ID", env("CLARITY_ID")),
   },
