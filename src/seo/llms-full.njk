@@ -40,6 +40,19 @@ URL: {{ site.url }}/servicos/{{ s.slug }}/
 {{ f.a }}
 
 {% endfor %}{% endfor %}
+## Atendimentos realizados
+
+URL: {{ site.url }}/atendimentos/
+
+Fotos e vídeos reais do estúdio, com filtro por serviço.
+
+{% for it in atendimentos %}- **{{ it.titulo }}**: {{ it.texto }}
+{% endfor %}{% for it in atendimentos | autorizados %}{% if loop.first %}
+### Depoimentos de clientes (publicados com autorização)
+
+{% endif %}> "{{ it.depoimento.texto }}" — {{ it.depoimento.nome }}
+
+{% endfor %}
 ## Perguntas frequentes gerais
 
 {% for f in faq %}**{{ f.q }}**

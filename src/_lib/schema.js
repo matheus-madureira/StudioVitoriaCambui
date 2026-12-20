@@ -137,6 +137,37 @@ export function buildSchema(ctx) {
     });
   }
 
+  // página de atendimentos: galeria de fotos e o vídeo do tour (spec atendimentos-01)
+  if (ctx.gallery && ctx.atendimentos?.length) {
+    graph.push({
+      "@type": "ItemList",
+      "@id": `${url}#galeria`,
+      name: "Atendimentos e bastidores do Vitória Cambuí beauty studio",
+      itemListElement: ctx.atendimentos.map((it, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "ImageObject",
+          contentUrl: abs(`/assets/img/estudio/${it.foto}-1200.webp`),
+          name: it.titulo,
+          caption: it.texto,
+          creator: { "@id": bizId },
+        },
+      })),
+    });
+    graph.push({
+      "@type": "VideoObject",
+      "@id": `${url}#tour`,
+      name: "Tour pelo Vitória Cambuí beauty studio",
+      description: "Um minuto pelo estúdio em Guarulhos: a bancada de unhas, a maca dos cílios e os detalhes do espaço.",
+      thumbnailUrl: abs("/assets/video/tour-estudio-poster.webp"),
+      contentUrl: abs("/assets/video/tour-estudio.mp4"),
+      uploadDate: "2026-12-19",
+      inLanguage: site.lang,
+      publisher: { "@id": bizId },
+    });
+  }
+
   const faqs = ctx.faqs || (ctx.faqSource && ctx[ctx.faqSource]) || ctx.service?.faq;
   if (faqs?.length) {
     graph.push({
