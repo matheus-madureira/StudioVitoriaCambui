@@ -1,6 +1,10 @@
 <section class="relative isolate overflow-hidden bg-pink text-ivory" aria-labelledby="cta-titulo">
-  <div class="absolute inset-0 -z-10 opacity-20 mix-blend-multiply grayscale" aria-hidden="true">
-    {% foto "vitoria-cambui-lash-nail-designer", "", "100vw", "h-full w-full object-cover" %}
+  {#- Fundo: grade com fotos dos atendimentos, esmaecida sobre o rosa (spec melhorias-04) #}
+  {%- set trabalhos = [] %}{% for it in atendimentos %}{% if it.servico != "estudio" %}{% set trabalhos = (trabalhos.push(it), trabalhos) %}{% endif %}{% endfor %}
+  <div class="absolute inset-0 -z-10 grid grid-cols-3 gap-2 opacity-25 mix-blend-multiply grayscale sm:grid-cols-4 lg:grid-cols-6" aria-hidden="true">
+    {%- for it in trabalhos.slice(0, 12) %}
+    <div class="overflow-hidden [&>picture]:block [&>picture]:h-full">{% foto it.foto, "", "(min-width: 1024px) 17vw, (min-width: 640px) 25vw, 33vw", "h-full w-full object-cover" %}</div>
+    {%- endfor %}
   </div>
   <div class="wrap flex flex-col items-center py-20 text-center lg:py-28">
     <p class="eyebrow !text-ivory/80">Agendamento</p>

@@ -3,14 +3,100 @@
 //
 // Para incluir um atendimento:
 //   1. coloque a foto original em assets-studio/ e gere as versões web com
-//      scripts/optimize-media.sh (nome-480/800/1200, .avif e .webp);
+//      scripts/fotos-trabalhos.py (fotos de trabalho, com marca d'água) ou
+//      scripts/optimize-media.sh (estúdio) — nome-480/800/1200, .avif e .webp;
 //   2. acrescente um item abaixo. Os primeiros itens aparecem na pilha de fotos.
 //
 // servico: "unhas" | "cilios" | "sobrancelhas" | "estudio" (filtro da página)
+// largo: true ocupa duas colunas na galeria (só para fotos horizontais);
 // depoimento: SÓ com autorização da cliente por escrito (ex.: no WhatsApp).
 //   depoimento: { texto: "…", nome: "Primeiro nome e inicial", autorizado: true }
 //   Sem `autorizado: true`, o depoimento não aparece no site.
 export default [
+  {
+    foto: "francesinha-branca-flor",
+    servico: "unhas",
+    titulo: "Francesinha com flor",
+    texto: "Francesinha branca com uma flor em relevo e pontos de brilho na unha de destaque.",
+    alt: "Unhas em francesinha branca com flor em relevo e strass",
+  },
+  {
+    foto: "lash-lifting-antes-depois",
+    servico: "cilios",
+    titulo: "Lash lifting, antes e depois",
+    texto: "Os mesmos cílios naturais da cliente, antes e depois do lash lifting: mais curvados e com o olhar mais aberto.",
+    alt: "Antes e depois de lash lifting nos cílios naturais, olho castanho",
+  },
+  {
+    foto: "laminacao-de-sobrancelhas",
+    servico: "sobrancelhas",
+    titulo: "Laminação de sobrancelhas",
+    texto: "Fios alinhados para cima, com a sobrancelha mais cheia e no lugar.",
+    alt: "Sobrancelhas com os fios alinhados para cima depois da laminação",
+  },
+  {
+    foto: "extensao-de-cilios-antes-depois",
+    servico: "cilios",
+    titulo: "Extensão de cílios, antes e depois",
+    texto: "Antes e depois da extensão: mais volume e comprimento, com acabamento leve.",
+    alt: "Antes e depois de extensão de cílios em olho verde",
+  },
+  {
+    foto: "unhas-degrade-detalhe-dourado",
+    servico: "unhas",
+    titulo: "Degradê com dourado",
+    texto: "Degradê do rosa ao branco, com flocos dourados em duas unhas.",
+    alt: "Unhas curtas em degradê rosa e branco com flocos dourados",
+  },
+  {
+    foto: "sobrancelhas-henna-etapas",
+    servico: "sobrancelhas",
+    titulo: "Design com henna",
+    texto: "As três etapas: a sobrancelha antes, a henna aplicada e o resultado.",
+    alt: "Sobrancelha em três etapas: antes, com henna e o resultado",
+  },
+  {
+    foto: "lash-lifting-cilios",
+    servico: "cilios",
+    titulo: "Lash lifting",
+    texto: "Cílios naturais curvados e separados com lash lifting, sem extensão.",
+    alt: "Olho com cílios naturais curvados depois do lash lifting e detalhe do antes",
+  },
+  {
+    foto: "francesinha-rosa-flor",
+    servico: "unhas",
+    titulo: "Francesinha rosa",
+    texto: "Unhas amendoadas com francesinha rosa e flores delicadas pintadas à mão.",
+    alt: "Unhas amendoadas com francesinha rosa e flores brancas",
+  },
+  {
+    foto: "design-de-sobrancelhas-antes-depois",
+    servico: "sobrancelhas",
+    titulo: "Design de sobrancelhas",
+    texto: "Antes e depois do design: o formato acompanha o rosto da cliente.",
+    alt: "Antes e depois de design de sobrancelhas",
+  },
+  {
+    foto: "extensao-de-cilios-resultado",
+    servico: "cilios",
+    titulo: "Olhar marcado",
+    texto: "Antes e depois de um olhar marcado, com fios leves e naturais.",
+    alt: "Antes e depois de extensão de cílios em olho castanho",
+  },
+  {
+    foto: "pedicure-rosa-guarulhos",
+    servico: "unhas",
+    titulo: "Pedicure rosa",
+    texto: "Pedicure em rosa com brilho e um contorno de strass na unha do dedão.",
+    alt: "Pés com esmalte rosa, unha com glitter e strass",
+  },
+  {
+    foto: "unha-antes-depois",
+    servico: "unhas",
+    titulo: "Unha antes e depois",
+    texto: "A mesma unha antes e depois do atendimento.",
+    alt: "Antes e depois de uma unha, sem esmalte e com acabamento nude",
+  },
   {
     foto: "extensao-de-cilios-guarulhos",
     servico: "cilios",
@@ -59,5 +145,6 @@ export default [
     titulo: "Nossa parede",
     texto: "O logo dourado do estúdio na parede de mármore, logo na entrada.",
     alt: "Parede de mármore com o logo dourado do estúdio",
+    largo: true,
   },
 ];

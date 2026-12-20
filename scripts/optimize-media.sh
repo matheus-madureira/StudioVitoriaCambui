@@ -9,6 +9,7 @@ OUT=src/assets/img/estudio
 mkdir -p "$OUT"
 
 # nome-seo  arquivo-original
+# (fotos dos trabalhos, com marca d'água, ficam em scripts/fotos-trabalhos.py)
 while read -r name file; do
   [ -z "$name" ] && continue
   w=$(magick identify -format "%w" "$SRC/$file")
@@ -19,7 +20,6 @@ while read -r name file; do
   done
 done <<'LIST'
 vitoria-cambui-lash-nail-designer  WhatsApp Image 2026-12-19 at 15.52.27 (1).jpeg
-extensao-de-cilios-guarulhos       WhatsApp Image 2026-12-19 at 15.52.27.jpeg
 cartao-fidelidade                  WhatsApp Image 2026-12-19 at 15.52.28 (1).jpeg
 parede-estudio-logo                WhatsApp Image 2026-12-19 at 15.52.28 (2).jpeg
 cartela-de-cores-esmaltes          WhatsApp Image 2026-12-19 at 15.52.28 (3).jpeg
@@ -31,7 +31,8 @@ LIST
 ffmpeg -y -loglevel error -i "$SRC/WhatsApp Video 2026-12-19 at 15.52.29.mp4" \
   -an -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart \
   src/assets/video/tour-estudio.mp4
-# capa em ~20,9 s: quadro da maca e da parede de esmaltes, escolhido pela dona (spec melhorias-03, R1)
-ffmpeg -y -loglevel error -ss 20.9 -i src/assets/video/tour-estudio.mp4 -frames:v 1 -q:v 3 "${TMPDIR:-/tmp}/poster.jpg"
-magick "${TMPDIR:-/tmp}/poster.jpg" -quality 75 src/assets/video/tour-estudio-poster.webp && rm "${TMPDIR:-/tmp}/poster.jpg"
+# capa em ~21,4 s: o quadro mais nítido da cena da maca e da parede de esmaltes, tirado do
+# vídeo original (não do recomprimido) e salvo com qualidade alta (spec melhorias-04)
+ffmpeg -y -loglevel error -ss 21.4 -i "$SRC/WhatsApp Video 2026-12-19 at 15.52.29.mp4" -frames:v 1 "${TMPDIR:-/tmp}/poster.png"
+magick "${TMPDIR:-/tmp}/poster.png" -quality 88 src/assets/video/tour-estudio-capa.webp && rm "${TMPDIR:-/tmp}/poster.png"
 echo "ok"

@@ -72,7 +72,7 @@ heroLead: "Digite de onde você vai sair e escolha transporte público ou carro:
               <dd data-route-km class="mt-1 font-serif text-2xl leading-none whitespace-nowrap"></dd>
             </div>
           </dl>
-          <p data-route-note class="mt-2 text-[0.8125rem] leading-snug text-ink-soft"></p>
+          <p data-route-note class="mt-2 text-[0.8125rem] md:text-[calc(0.8125rem+1px)] leading-snug text-ink-soft"></p>
         </div>
       </div>
       </div>
@@ -89,7 +89,7 @@ heroLead: "Digite de onde você vai sair e escolha transporte público ou carro:
         <div>
           <p class="eyebrow">Endereço</p>
           <address class="mt-3 not-italic">{{ site.address.street }}<br>{{ site.address.neighborhood }}, {{ site.address.city }} — {{ site.address.state }}<br>CEP {{ site.address.postalCode }}</address>
-          <a href="{{ site.maps.place }}" data-track="maps" data-track-label="localizacao-endereco" target="_blank" rel="noopener" class="prose-link mt-3 inline-block">Abrir no Google Maps</a>
+          <a href="{{ site.maps.place }}" data-maps-link data-track="maps" data-track-label="localizacao-endereco" target="_blank" rel="noopener" class="prose-link mt-3 inline-block">Abrir no Google Maps</a>
         </div>
         <div>
           <p class="eyebrow">Horários</p>

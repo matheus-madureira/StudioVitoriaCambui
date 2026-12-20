@@ -75,7 +75,8 @@ export default {
 
   analytics: {
     gtmId: env("GTM_ID"),            // ex.: GTM-XXXXXXX (GA4 é configurado dentro do GTM)
-    clarityId: env("CLARITY_ID"),    // ex.: abcd1234ef
+    // Microsoft Clarity: carrega só depois do aceite de cookies (consent.js)
+    clarityId: env("MICROSOFT_CLARITY_PROJECT_ID", env("CLARITY_ID")),
   },
   verification: {
     google: env("GOOGLE_SITE_VERIFICATION"),

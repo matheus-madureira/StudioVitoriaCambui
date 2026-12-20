@@ -1,4 +1,5 @@
 import { track } from "./tracking.js";
+import { getOrigem, getEndereco, requestOrigem, resolveEndereco } from "./origem.js";
 
 const DESTINATION = "Rua Fluorita, 368 - Invernada, Guarulhos - SP, 07145-270";
 const ICONS = {
@@ -182,19 +183,51 @@ export function initRoutes() {
 
   input.addEventListener("input", () => { coords = ""; });
 
-  form.querySelector("[data-route-geo]")?.addEventListener("click", () => {
+  // "Usar minha localização": a posição também fica salva neste aparelho (spec melhorias-05).
+  // Com a chave do Google no Netlify, o campo mostra o endereço, que a pessoa pode corrigir
+  // (número errado, por exemplo); sem a chave, fica "Minha localização atual".
+  form.querySelector("[data-route-geo]")?.addEventListener("click", async () => {
     if (!navigator.geolocation) return say("Seu navegador não permite usar a localização. Digite o endereço.");
     say("Buscando sua localização…");
-    navigator.geolocation.getCurrentPosition(
-      ({ coords: c }) => {
-        coords = `${c.latitude.toFixed(5)},${c.longitude.toFixed(5)}`;
+    try {
+      const found = await requestOrigem();
+      const endereco = getEndereco() || (await resolveEndereco(found));
+      if (endereco) {
+        coords = "";
+        input.value = endereco;
+        say("Confira o endereço e corrija o número, se precisar. Depois escolha transporte público ou carro.");
+      } else {
+        coords = found;
         input.value = HERE;
         say("Pronto. Agora escolha transporte público ou carro.");
-      },
-      () => say("Não conseguimos acessar sua localização. Digite o endereço de partida."),
-      { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 },
-    );
+      }
+    } catch {
+      say("Não conseguimos acessar sua localização. Digite o endereço de partida.");
+    }
   });
+
+  // localização salva neste aparelho: já vem preenchida como ponto de partida, de preferência
+  // como endereço editável. Só preenche se a pessoa ainda não digitou outra coisa.
+  let filled = "";
+  const prefill = () => {
+    const saved = getOrigem();
+    const endereco = getEndereco();
+    const untouched = !input.value.trim() || input.value === HERE || input.value === filled;
+    if (saved && untouched) {
+      if (endereco) {
+        coords = "";
+        input.value = filled = endereco;
+      } else {
+        coords = saved;
+        input.value = filled = HERE;
+        resolveEndereco(saved); // tenta o endereço; se vier, o evento origem:change preenche de novo
+      }
+    } else if (!saved && untouched && filled) {
+      coords = "";
+      input.value = filled = "";
+    }
+  };
+  document.addEventListener("origem:change", prefill);
 
   // restaura a última rota a partir da URL
   const params = new URLSearchParams(location.search);
@@ -209,5 +242,7 @@ export function initRoutes() {
     }
     show(savedOrigin, savedMode);
     summarize(savedOrigin);
+  } else {
+    prefill();
   }
 }
