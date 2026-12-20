@@ -24,7 +24,7 @@
       <ul class="mt-4 space-y-2 text-[1.0125rem]">
         <li><a href="{{ site.whatsapp.url }}" data-track="whatsapp" data-track-label="footer-numero" target="_blank" rel="noopener" class="text-gold hover:text-ivory">WhatsApp {{ site.phone.display }}</a></li>
         <li><a href="mailto:{{ site.email }}" data-track="email" data-track-label="footer" class="text-gold hover:text-ivory">{{ site.email | replace("@", "<wbr>@") | safe }}</a></li>
-        <li><a href="{{ site.social.youtube }}" target="_blank" rel="noopener me" class="text-gold hover:text-ivory">YouTube</a></li>
+        <li><a href="{{ site.social.youtube }}" target="_blank" rel="noopener me" class="text-gold hover:text-ivory">Lives no YouTube</a></li>
         {%- if site.social.instagram %}
         <li><a href="{{ site.social.instagram }}" target="_blank" rel="noopener me" class="text-gold hover:text-ivory">Instagram</a></li>{% endif %}
       </ul>
@@ -37,7 +37,7 @@
     </div>
   </div>
   <div class="wrap flex flex-col gap-3 border-t border-ivory/10 py-6 text-xs tracking-[0.14em] text-gray uppercase sm:flex-row sm:justify-between">
-    <p>© {{ "" | year }} {{ site.name }}</p>
+    <p class="normal-case tracking-normal text-[0.8125rem]">Vitória Cambuí · Beauty Studio © {{ "" | year }} - Todos os direitos reservados.</p>
     <p class="flex gap-5"><a href="/privacidade/" class="hover:text-ivory">Privacidade</a><button type="button" data-consent-open class="uppercase tracking-[0.14em] hover:text-ivory">Cookies</button></p>
   </div>
 </footer>
