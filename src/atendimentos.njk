@@ -56,9 +56,9 @@ heroLead: "Fotos e vídeos reais do estúdio: os atendimentos, os detalhes e o e
       <li data-servico="estudio" class="sm:col-span-2 md:row-span-2">
         <figure data-video class="group flex h-full flex-col">
           <div class="relative overflow-hidden rounded-2xl bg-sand md:min-h-0 md:flex-1">
-            <video class="aspect-square w-full object-cover sm:aspect-[2.08/1] md:aspect-auto md:h-full md:absolute md:inset-0" poster="/assets/video/tour-estudio-capa.webp?v={{ site.buildId }}" muted loop playsinline preload="none"
+            <video class="aspect-square w-full object-cover sm:aspect-[2.08/1] md:aspect-auto md:h-full md:absolute md:inset-0" poster="{{ '/assets/video/tour-estudio-capa.webp' | v }}" muted loop playsinline preload="none"
                    aria-label="Tour em vídeo pelo Vitória Cambuí beauty studio">
-              <source src="/assets/video/tour-estudio.mp4" type="video/mp4">
+              <source src="{{ '/assets/video/tour-estudio.mp4' | v }}" type="video/mp4">
             </video>
             <button type="button" class="absolute inset-0 grid place-items-center" aria-label="Reproduzir o tour do estúdio">
               <span class="grid size-16 place-items-center rounded-full bg-ivory/90 text-ink shadow-lg transition group-data-[playing]:opacity-0"><svg class="ml-1 size-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>

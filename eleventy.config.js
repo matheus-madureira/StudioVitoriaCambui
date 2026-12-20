@@ -3,6 +3,30 @@
 // centralizados em src/_data/ — mude lá e todo o site acompanha.
 
 import { buildSchema } from "./src/_lib/schema.js";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+
+// Versão de cada foto, vídeo e logo pelo conteúdo do arquivo (spec cache-01): o endereço
+// ganha ?v=<hash> e muda só quando o arquivo muda. Assim o navegador nunca mostra uma
+// imagem antiga depois de um deploy, e as que não mudaram continuam no cache.
+const assetSources = [
+  ["/assets/logo/", "brand/web/img/"],
+  ["/assets/", "src/assets/"],
+];
+const assetHashes = new Map();
+function versioned(url) {
+  if (!assetHashes.has(url)) {
+    const [prefix, dir] = assetSources.find(([prefix]) => url.startsWith(prefix)) ?? [];
+    let hash = "";
+    try {
+      if (prefix) hash = createHash("md5").update(readFileSync(dir + url.slice(prefix.length))).digest("hex").slice(0, 10);
+    } catch {
+      // arquivo fora de src/ ou brand/: fica sem versão
+    }
+    assetHashes.set(url, hash ? `${url}?v=${hash}` : url);
+  }
+  return assetHashes.get(url);
+}
 
 export default function (eleventyConfig) {
   // Ícones, manifest e imagem de compartilhamento vêm direto do kit da marca
@@ -28,6 +52,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addWatchTarget("src/assets/css/");
 
   // ----- filtros
+  // "/assets/logo/x.svg" → "/assets/logo/x.svg?v=<hash do conteúdo>"
+  eleventyConfig.addFilter("v", versioned);
   eleventyConfig.addFilter("absUrl", (path, base) => new URL(path, base).href);
   eleventyConfig.addFilter("json", (value) => JSON.stringify(value));
   eleventyConfig.addFilter("map", (items, key) => items.map((item) => item[key]));
@@ -43,11 +69,11 @@ export default function (eleventyConfig) {
   // <picture> responsivo AVIF + WebP para as fotos do estúdio
   eleventyConfig.addShortcode("foto", (name, alt, sizes = "100vw", cls = "", eager = false) => {
     const widths = [480, 800, 1200];
-    const set = (ext) => widths.map((w) => `/assets/img/estudio/${name}-${w}.${ext} ${w}w`).join(", ");
+    const set = (ext) => widths.map((w) => `${versioned(`/assets/img/estudio/${name}-${w}.${ext}`)} ${w}w`).join(", ");
     const loading = eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
     return `<picture>
       <source type="image/avif" srcset="${set("avif")}" sizes="${sizes}">
-      <img src="/assets/img/estudio/${name}-800.webp" srcset="${set("webp")}" sizes="${sizes}"
+      <img src="${versioned(`/assets/img/estudio/${name}-800.webp`)}" srcset="${set("webp")}" sizes="${sizes}"
            alt="${alt}" class="${cls}" ${loading} decoding="async" width="800" height="1400">
     </picture>`;
   });
