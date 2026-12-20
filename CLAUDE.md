@@ -21,7 +21,7 @@ O conteúdo do site e a comunicação com o usuário são em **português do Bra
 - `site.hours = []` e `site.geo = null` ficam assim até a confirmação. Preenchidos, o site e o schema passam a exibi-los sozinhos.
 - O WhatsApp é o canal principal e vem primeiro; o e-mail (contato@studiovitoriacambui.com.br) vem depois.
 - IDs e chaves só em variáveis de ambiente do Netlify (veja `.env.example`); nunca no código.
-- Ouro `#C3A063` só em links. Paleta e logos em `brand/` (guia: `brand/guia-da-marca.html`). Não edite nem gere fotos do estúdio.
+- Links: verde `#2F4234` em fundo claro e ouro `#C3A063` só em fundo escuro (rodapé). Paleta e logos em `brand/` (guia: `brand/guia-da-marca.html`). Não edite nem gere fotos do estúdio.
 
 ## Comandos
 

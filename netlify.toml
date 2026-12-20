@@ -1,6 +1,9 @@
 # Build do site estático (Eleventy + Tailwind) e funções em netlify/functions
 [build]
-  command = "npm run build"
+  # Build sempre sem cache (regra do Matheus para produção, 2026-12-20): `npm ci` apaga
+  # o node_modules que o Netlify restaura do cache e instala tudo de novo pelo lockfile;
+  # o Eleventy e o Tailwind já geram o dist/ do zero a cada build.
+  command = "npm ci --no-audit --no-fund && npm run build"
   publish = "dist"
 
 [build.environment]
@@ -54,6 +57,10 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "geolocation=(self), camera=(), microphone=(), payment=(), usb=()"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    # Formulários só enviam para o próprio site (e a rota para o Google Maps); sem <base>
+    # nem plugins injetados; o site não abre dentro de outro (spec seguranca-forms-01, R6).
+    # Não limita scripts: GTM, Clarity e o mapa do Google continuam funcionando.
+    Content-Security-Policy = "form-action 'self' https://www.google.com; base-uri 'self'; object-src 'none'; frame-ancestors 'self'"
 
 # ---------------------------------------------------------------- cache (spec melhorias-03, R6)
 # Páginas HTML: ficam no padrão do Netlify (o CDN guarda e troca a cada deploy; o

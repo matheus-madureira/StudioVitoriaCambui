@@ -79,7 +79,7 @@ pageType: WebPage
     <p class="eyebrow">Veja também</p>
     <ul class="mt-6 grid gap-4 sm:grid-cols-2">
       {%- for s in services %}{% if s.slug != service.slug %}
-      <li><a href="/servicos/{{ s.slug }}/" class="card notch-frame group flex min-h-32 items-end overflow-hidden p-6 pr-20">
+      <li><a href="/servicos/{{ s.slug }}/" class="card notch-frame group flex min-h-32 items-end p-6 pr-20">
         <span><span class="eyebrow block !text-pink">{{ s.eyebrow }}</span><span class="font-serif text-3xl">{{ s.name }}</span></span>
         <span class="notch" aria-hidden="true"><span class="notch-btn">{% include "partials/notch-arrow.njk" %}</span></span>
       </a></li>

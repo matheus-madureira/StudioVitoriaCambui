@@ -3,7 +3,7 @@
 {%- set servicoNome = { "unhas": "Unhas", "cilios": "Cílios", "sobrancelhas": "Sobrancelhas", "estudio": "Estúdio" } -%}
 {%- set total = stackItems | length -%}
 <div data-stack role="region" aria-roledescription="carrossel" aria-label="{{ stackLabel }}" class="grid items-center gap-14 md:grid-cols-[0.85fr_1.15fr] lg:gap-24">
-  <div class="mx-auto w-full max-w-[17.5rem] pt-6 pr-6 sm:max-w-xs md:max-w-sm" data-stack-area>
+  <div class="mx-auto w-full max-w-[min(17.5rem,calc(100vw-5.5rem))] pt-6 pr-6 sm:max-w-xs md:max-w-sm" data-stack-area>
     <ul class="stack" role="list">
       {%- for it in stackItems %}
       <li class="stack-card" data-stack-card data-pos="{{ loop.index0 if loop.index0 < 3 else 3 }}"{% if not loop.first %} aria-hidden="true"{% endif %}>

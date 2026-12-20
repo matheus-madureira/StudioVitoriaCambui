@@ -9,6 +9,8 @@ const env = (name, fallback = "") => process.env[name]?.trim() || fallback;
 
 const phoneDigits = "5511973901212";
 const whatsappText = "Olá! Vim pelo site e gostaria de realizar um agendamento.";
+// botão verde do rodapé (pedido do Matheus, 2026-12-20)
+const whatsappInfoText = "Vim pelo site e gostaria de mais informações.";
 
 export default {
   url: env("SITE_URL", "https://studiovitoriacambui.com.br"),
@@ -31,6 +33,7 @@ export default {
     number: phoneDigits,
     text: whatsappText,
     url: `https://wa.me/${phoneDigits}?text=${encodeURIComponent(whatsappText)}`,
+    infoUrl: `https://wa.me/${phoneDigits}?text=${encodeURIComponent(whatsappInfoText)}`,
   },
   // e-mail público de contato e parcerias (link mailto visível sem JavaScript)
   email: "contato@studiovitoriacambui.com.br",

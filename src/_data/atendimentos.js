@@ -142,7 +142,7 @@ export default [
   {
     foto: "parede-estudio-logo",
     servico: "estudio",
-    titulo: "Nossa parede",
+    titulo: "Nossa marca",
     texto: "O logo dourado do estúdio na parede de mármore, logo na entrada.",
     alt: "Parede de mármore com o logo dourado do estúdio",
     largo: true,

@@ -94,9 +94,10 @@
   p { text-wrap: pretty; }
   ::selection { @apply bg-pink text-white; }
   :focus-visible { @apply outline-2 outline-offset-2 outline-pink; }
-  /* links de texto em ouro (decisão da marca) */
+  /* links de texto em fundo claro: verde da marca (pedido do Matheus, 2026-12-20;
+     contraste 11:1 no branco). O ouro fica só nos links sobre fundo escuro (rodapé). */
   .prose-link, main p a:not([class]) {
-    @apply text-gold underline decoration-gold/40 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink;
+    @apply text-green underline decoration-green/40 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink;
   }
 }
 
@@ -129,6 +130,10 @@
 
   .field { @apply flex flex-col gap-1.5; }
   .field label, .field legend { @apply text-sm font-medium text-ink; }
+  /* erro de cada campo (spec seguranca-forms-01, R4): vinho sobre o fundo claro */
+  .field-error { @apply text-sm font-medium text-pink-deep; }
+  .input[aria-invalid="true"] { @apply border-pink-deep ring-2 ring-pink-deep/15; }
+  fieldset[aria-describedby]:has([aria-invalid="true"]) .chip span { @apply border-pink-deep; }
   .input {
     @apply min-h-12 w-full rounded-2xl border border-ink/15 bg-white px-4 py-3 text-base text-ink
       placeholder:text-gray transition focus:border-pink focus:ring-4 focus:ring-pink/15 focus:outline-none;
@@ -142,8 +147,11 @@
   /* Moldura com canto recortado (spec melhorias-02, R3): o recorte no canto
      superior direito usa a cor do fundo da seção em --notch-bg. */
   .notch-frame { @apply relative; --notch-bg: var(--color-ivory); --notch-r: 1.25rem; }
+  /* O recorte passa 1px para fora da moldura (e a moldura não corta com overflow):
+     assim a borda suavizada do card não aparece como uma linha fina em volta do
+     recorte em telas de alta densidade (spec seguranca-forms-01, R8). */
   .notch {
-    @apply absolute top-0 right-0 z-[2] rounded-bl-[1.6rem] pb-2 pl-2;
+    @apply absolute -top-px -right-px z-[2] rounded-bl-[1.6rem] pt-px pr-px pb-2 pl-2;
     background: var(--notch-bg);
   }
   .notch::before, .notch::after {
