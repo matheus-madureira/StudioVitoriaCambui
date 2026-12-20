@@ -36,7 +36,7 @@ heroLead: "Digite de onde você vai sair e escolha transporte público ou carro:
           </div>
           <fieldset class="field">
             <legend>Como você vai?</legend>
-            <div class="mt-1 grid gap-3 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+            <div class="mt-1 grid gap-3 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
               <button type="submit" name="travelmode" value="transit" data-mode="transit" class="btn btn-lg btn-ghost">
                 <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14M8 18v3M16 18v3"/><circle cx="8.5" cy="14.5" r=".8"/><circle cx="15.5" cy="14.5" r=".8"/></svg>
                 Transporte público
@@ -85,7 +85,7 @@ heroLead: "Digite de onde você vai sair e escolha transporte público ou carro:
         <iframe data-route-map src="{{ site.maps.embed }}" title="Mapa do Vitória Cambuí beauty studio em Guarulhos"
                 class="aspect-square w-full border-0 md:aspect-auto md:h-full" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
-      <div class="card grid gap-6 p-6 sm:grid-cols-2 sm:p-8 md:absolute md:right-6 md:bottom-6 md:z-10 md:w-[calc(50%-3rem)] md:grid-cols-1 md:gap-4 md:p-6 lg:right-10 lg:bottom-10 lg:w-[min(36rem,calc(50%-5rem))] lg:grid-cols-2 lg:gap-6 lg:p-8">
+      <div class="card grid gap-6 p-6 sm:grid-cols-2 sm:p-8 md:absolute md:right-6 md:bottom-6 md:z-10 md:w-[calc(50%-3rem)] md:grid-cols-1 md:gap-4 md:p-6 lg:right-10 lg:bottom-10 lg:w-[min(36rem,calc(50%-5rem))] lg:p-8 xl:grid-cols-2 xl:gap-6">
         <div>
           <p class="eyebrow">Endereço</p>
           <address class="mt-3 not-italic">{{ site.address.street }}<br>{{ site.address.neighborhood }}, {{ site.address.city }} — {{ site.address.state }}<br>CEP {{ site.address.postalCode }}</address>
