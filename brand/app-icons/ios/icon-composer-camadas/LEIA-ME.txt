@@ -1,0 +1,2 @@
+Icon Composer (Xcode 26): crie um novo ícone, defina o fundo como cor sólida #F3CCBE (modo claro) e #241F21 (modo escuro) e arraste 01-monograma.svg como camada.
+Ative o efeito Liquid Glass na camada se quiser o brilho do sistema.
