@@ -23,7 +23,7 @@ Base: `master` em `bb8527e` (melhorias-01) + commit `78f6103` do PR #2. A revis�
 
 ## Dados que dependem de confirmação da proprietária
 
-- [ ] Esmaltação em gel e alongamento em fibra continuam listados em `services.js`, no FAQ e no letreiro. O Matheus disse que unhas são manicure e pedicure: confirmar se os dois itens saem.
+- [x] Esmaltação em gel e alongamento em fibra continuam listados em `services.js`, no FAQ e no letreiro. Resposta do Matheus (2026-12-20): manter como está.
 
 ## Critérios de aceite
 
