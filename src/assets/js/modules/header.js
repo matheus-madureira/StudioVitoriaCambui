@@ -24,5 +24,5 @@ export function initHeader() {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !menu.hidden) { setOpen(false); button.focus(); }
   });
-  matchMedia("(min-width: 1024px)").addEventListener("change", (e) => e.matches && setOpen(false));
+  matchMedia("(min-width: 1280px)").addEventListener("change", (e) => e.matches && setOpen(false));
 }

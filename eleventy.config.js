@@ -37,6 +37,8 @@ export default function (eleventyConfig) {
   // "09:00" → "9h", "19:30" → "19h30"
   eleventyConfig.addFilter("hora", (t) => t.replace(/^0/, "").replace(":00", "h").replace(":", "h"));
   eleventyConfig.addFilter("find", (list, key, value) => list.find((item) => item[key] === value));
+  // depoimentos que a cliente autorizou publicar (src/_data/atendimentos.js)
+  eleventyConfig.addFilter("autorizados", (list) => list.filter((item) => item.depoimento?.autorizado === true));
 
   // <picture> responsivo AVIF + WebP para as fotos do estúdio
   eleventyConfig.addShortcode("foto", (name, alt, sizes = "100vw", cls = "", eager = false) => {

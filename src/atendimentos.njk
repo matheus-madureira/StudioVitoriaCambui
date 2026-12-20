@@ -1,0 +1,107 @@
+---
+layout: layouts/base.njk
+permalink: /atendimentos/
+title: "Atendimentos Realizados em Guarulhos | Vitória Cambuí"
+description: "Fotos e vídeos reais do Vitória Cambuí beauty studio em Guarulhos (SP): atendimentos de unhas, cílios e sobrancelhas, o espaço e os detalhes do estúdio."
+pageType: CollectionPage
+gallery: true
+image: /assets/img/estudio/extensao-de-cilios-guarulhos-1200.webp
+breadcrumbs:
+  - { name: "Atendimentos", url: "/atendimentos/" }
+heroEyebrow: "Atendimentos"
+heroTitle: "Atendimentos <em class='text-pink'>realizados</em>."
+heroLead: "Fotos e vídeos reais do estúdio: os atendimentos, os detalhes e o espaço onde tudo acontece."
+---
+{%- set servicoNome = { "unhas": "Unhas", "cilios": "Cílios", "sobrancelhas": "Sobrancelhas", "estudio": "Estúdio" } -%}
+{%- set depoimentos = atendimentos | autorizados -%}
+{% include "partials/page-hero.njk" %}
+
+{# ============================================================ DESTAQUES (pilha) #}
+<section class="overflow-hidden bg-green py-16 text-ivory lg:py-24" aria-labelledby="destaques-titulo">
+  <div class="wrap">
+    <div class="flex flex-col gap-4 border-b border-ivory/15 pb-10 md:flex-row md:items-end md:justify-between lg:pb-14">
+      <h2 id="destaques-titulo" class="text-5xl lg:text-7xl">Em <em>destaque</em>.</h2>
+      <p class="max-w-sm text-ivory/75">Use as setas ou arraste a foto para o lado.</p>
+    </div>
+    <div class="mt-12 lg:mt-16">
+      {%- set stackItems = atendimentos %}{% set stackLabel = "Atendimentos em destaque" %}
+      {% include "partials/polaroid-stack.njk" %}
+    </div>
+  </div>
+</section>
+
+{# ============================================================ GALERIA #}
+<section class="py-16 lg:py-24" aria-labelledby="galeria-titulo">
+  <div class="wrap">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <p class="eyebrow">Galeria</p>
+        <h2 id="galeria-titulo" class="mt-4 text-5xl lg:text-7xl">Fotos e <em class="text-pink">vídeos</em>.</h2>
+      </div>
+      <div data-filters class="flex flex-wrap gap-2" role="group" aria-label="Filtrar a galeria">
+        <button type="button" data-filter="todos" aria-pressed="true" class="filter-chip">Todos</button>
+        {%- for key in ["unhas", "cilios", "sobrancelhas", "estudio"] %}
+        {%- if atendimentos | find("servico", key) %}
+        <button type="button" data-filter="{{ key }}" aria-pressed="false" class="filter-chip">{{ servicoNome[key] }}</button>
+        {%- endif %}
+        {%- endfor %}
+      </div>
+    </div>
+    <p data-filter-status class="sr-only" role="status"></p>
+
+    <ul class="mt-10 columns-2 gap-3 sm:gap-5 lg:mt-14 lg:columns-3 lg:gap-6" role="list">
+      <li data-servico="estudio" class="mb-3 break-inside-avoid sm:mb-5 lg:mb-6">
+        <figure data-video class="polaroid group relative bg-white">
+          <video class="aspect-[9/16] w-full object-cover" poster="/assets/video/tour-estudio-poster.webp?v={{ site.buildId }}" muted loop playsinline preload="none"
+                 aria-label="Tour em vídeo pelo Vitória Cambuí beauty studio">
+            <source src="/assets/video/tour-estudio.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="absolute inset-x-0 top-0 bottom-12 grid place-items-center" aria-label="Reproduzir o tour do estúdio">
+            <span class="grid size-14 place-items-center rounded-full bg-ivory/90 text-ink shadow-lg transition group-data-[playing]:opacity-0"><svg class="ml-1 size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          </button>
+          <figcaption class="flex items-baseline justify-between gap-3 px-1 pt-3">
+            <span class="font-serif text-xl leading-tight sm:text-2xl">Tour do estúdio</span>
+            <span class="eyebrow !text-[0.7rem]">Vídeo</span>
+          </figcaption>
+        </figure>
+      </li>
+      {%- for it in atendimentos %}
+      <li data-servico="{{ it.servico }}" class="mb-3 break-inside-avoid sm:mb-5 lg:mb-6">
+        <figure class="polaroid bg-white">
+          {% foto it.foto, it.alt, "(min-width: 1024px) 30vw, 46vw", "w-full h-auto object-cover" %}
+          <figcaption class="px-1 pt-3">
+            <span class="flex items-baseline justify-between gap-3"><span class="font-serif text-xl leading-tight sm:text-2xl">{{ it.titulo }}</span><span class="eyebrow shrink-0 !text-[0.7rem]">{{ servicoNome[it.servico] }}</span></span>
+            <span class="mt-1 hidden text-sm text-ink-soft sm:block">{{ it.texto }}</span>
+          </figcaption>
+        </figure>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+{# ============================================================ DEPOIMENTOS #}
+<section class="bg-peach-soft py-16 lg:py-24" aria-labelledby="depoimentos-titulo">
+  <div class="wrap">
+    <p class="eyebrow">Depoimentos</p>
+    <h2 id="depoimentos-titulo" class="mt-4 text-5xl lg:text-7xl">O que as clientes <em class="text-pink">dizem</em>.</h2>
+    {%- if depoimentos | length %}
+    <ul class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3" role="list">
+      {%- for it in depoimentos %}
+      <li class="card p-7">
+        <blockquote class="font-serif text-2xl leading-snug">“{{ it.depoimento.texto }}”</blockquote>
+        <p class="mt-5"><span class="font-medium">{{ it.depoimento.nome }}</span> <span class="text-ink-soft">· {{ servicoNome[it.servico] }}</span></p>
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- else %}
+    <div class="card mt-10 flex flex-col gap-6 p-7 sm:p-10 md:flex-row md:items-center md:justify-between">
+      <p class="max-w-xl text-lg text-ink-soft">Os depoimentos das clientes vão aparecer aqui, sempre com autorização de cada uma. Já fez um atendimento no estúdio? Conta pra gente como foi.</p>
+      <a href="https://wa.me/{{ site.whatsapp.number }}?text={{ 'Olá! Fiz um atendimento no estúdio e quero deixar meu depoimento.' | encode }}"
+         data-track="whatsapp" data-track-label="depoimento" target="_blank" rel="noopener" class="btn btn-lg btn-dark shrink-0">Enviar meu depoimento</a>
+    </div>
+    {%- endif %}
+  </div>
+</section>
+
+{% include "partials/cta-band.njk" %}

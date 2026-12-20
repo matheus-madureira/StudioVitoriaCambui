@@ -1,0 +1,51 @@
+{#- Pilha de polaroids com texto ao lado (spec atendimentos-01).
+    Variáveis: stackItems (lista de atendimentos), stackLabel (nome acessível). -#}
+{%- set servicoNome = { "unhas": "Unhas", "cilios": "Cílios", "sobrancelhas": "Sobrancelhas", "estudio": "Estúdio" } -%}
+{%- set total = stackItems | length -%}
+<div data-stack role="region" aria-roledescription="carrossel" aria-label="{{ stackLabel }}" class="grid items-center gap-14 md:grid-cols-[0.85fr_1.15fr] lg:gap-24">
+  <div class="mx-auto w-full max-w-[17.5rem] pt-6 pr-6 sm:max-w-xs md:max-w-sm" data-stack-area>
+    <ul class="stack" role="list">
+      {%- for it in stackItems %}
+      <li class="stack-card" data-stack-card data-pos="{{ loop.index0 if loop.index0 < 3 else 3 }}"{% if not loop.first %} aria-hidden="true"{% endif %}>
+        <figure class="polaroid">
+          {% foto it.foto, it.alt, "(min-width: 768px) 24rem, 72vw", "aspect-[4/5] w-full object-cover" %}
+          <figcaption class="flex items-end justify-between px-1.5 pt-3">
+            <span class="eyebrow !text-[0.7rem]">{{ servicoNome[it.servico] }}</span>
+            <span class="font-serif text-2xl leading-none">{{ loop.index if loop.index >= 10 else "0" + loop.index }}</span>
+          </figcaption>
+        </figure>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+
+  <div>
+    <div aria-live="polite">
+      {%- for it in stackItems %}
+      <div data-stack-text{% if not loop.first %} hidden{% endif %}>
+        {%- if it.depoimento and it.depoimento.autorizado %}
+        <blockquote class="font-serif text-[2rem] leading-[1.12] sm:text-4xl lg:text-5xl">“{{ it.depoimento.texto }}”</blockquote>
+        <p class="mt-6 flex items-baseline gap-3"><span class="font-serif text-2xl text-peach">{{ it.depoimento.nome }}</span><span class="eyebrow !text-ivory/70">{{ servicoNome[it.servico] }}</span></p>
+        {%- else %}
+        <p class="eyebrow !text-peach">{{ servicoNome[it.servico] }}</p>
+        <p class="mt-4 font-serif text-[2.5rem] leading-[1.02] sm:text-5xl lg:text-6xl">{{ it.titulo }}</p>
+        <p class="mt-5 max-w-md text-lg text-ivory/80">{{ it.texto }}</p>
+        {%- endif %}
+      </div>
+      {%- endfor %}
+    </div>
+
+    <div data-stack-controls class="mt-10 flex items-center gap-3 border-t border-ivory/15 pt-8 sm:gap-4">
+      <button type="button" data-stack-prev class="grid size-12 shrink-0 place-items-center rounded-full border border-ivory/30 transition hover:border-ivory hover:bg-ivory hover:text-ink" aria-label="Foto anterior">
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      </button>
+      <button type="button" data-stack-next class="grid size-12 shrink-0 place-items-center rounded-full border border-ivory/30 transition hover:border-ivory hover:bg-ivory hover:text-ink" aria-label="Próxima foto">
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <div class="flex min-w-0 flex-1 gap-1.5 px-1" aria-hidden="true">
+        {%- for it in stackItems %}<span class="stack-dot" data-stack-dot{% if loop.first %} data-active{% endif %}></span>{% endfor %}
+      </div>
+      <p class="shrink-0 font-serif text-2xl" aria-hidden="true"><span data-stack-count>01</span><span class="font-sans text-sm text-ivory/60"> / {{ total if total >= 10 else "0" + total }}</span></p>
+    </div>
+  </div>
+</div>
