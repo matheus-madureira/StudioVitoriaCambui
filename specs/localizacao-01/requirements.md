@@ -15,6 +15,9 @@ Pedido do Matheus (2026-12-20): na página Localização, do tablet para cima, o
 - R6. **Rodapé.** O texto "Vitória Cambuí · Beauty Studio © <ano> - Todos os direitos reservados." fica em maiúsculas, com o mesmo tamanho, peso e espaçamento de "Privacidade" e "Cookies", à direita na mesma linha.
 - R7. **Home, Cartão fidelidade.** O mesmo arranjo do mapa: do tablet para cima, a foto dos cartões ocupa toda a metade esquerda da seção, de cima a baixo e até a borda, sem arredondamento; o texto fica à direita. No celular, nada muda.
 - R8. **Sobre, topo.** Só o bloco "Sobre / Prazer, Vitória Cambuí." ganha o fundo verde do estúdio (`#2F4234`, o mesmo da seção de atendimentos); textos escuros viram brancos (ivory) e "Vitória Cambuí" continua rosa. O resto da página não muda. Observação: o rosa `#C93C7C` sobre esse verde tem contraste de ~2,3:1, abaixo do mínimo de 3:1 para títulos grandes; mantido por pedido do Matheus.
+- R8a. **Sobre, nome.** "Vitória Cambuí" no topo verde passa para o rosa-claro da marca (`#F3CCBE`, peach), a pedido do Matheus, para ter contraste no verde.
+- R9. **Home, "Onde estamos".** O mesmo arranjo da Localização: do tablet para cima, o mapa ocupa toda a metade direita da seção, de ponta a ponta; texto e botões à esquerda. No celular, nada muda.
+- R10. **Atendimentos, galeria.** Cards no estilo de anúncio do Airbnb: foto quadrada com cantos arredondados (sem moldura de polaroid), título à esquerda e serviço à direita na mesma linha, descrição curta embaixo (até 2 linhas), em grade de 1 a 4 colunas. O vídeo ganha uma descrição curta e "Vídeo · 1 min".
 - R5. No celular (abaixo de 768 px), a ordem e o visual continuam os de hoje.
 
 ## Critérios de aceite

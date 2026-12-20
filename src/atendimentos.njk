@@ -49,29 +49,35 @@ heroLead: "Fotos e vídeos reais do estúdio: os atendimentos, os detalhes e o e
     </div>
     <p data-filter-status class="sr-only" role="status"></p>
 
-    <ul class="mt-10 columns-2 gap-3 sm:gap-5 lg:mt-14 lg:columns-3 lg:gap-6" role="list">
-      <li data-servico="estudio" class="mb-3 break-inside-avoid sm:mb-5 lg:mb-6">
-        <figure data-video class="polaroid group relative bg-white">
-          <video class="aspect-[9/16] w-full object-cover" poster="/assets/video/tour-estudio-poster.webp?v={{ site.buildId }}" muted loop playsinline preload="none"
-                 aria-label="Tour em vídeo pelo Vitória Cambuí beauty studio">
-            <source src="/assets/video/tour-estudio.mp4" type="video/mp4">
-          </video>
-          <button type="button" class="absolute inset-x-0 top-0 bottom-12 grid place-items-center" aria-label="Reproduzir o tour do estúdio">
-            <span class="grid size-14 place-items-center rounded-full bg-ivory/90 text-ink shadow-lg transition group-data-[playing]:opacity-0"><svg class="ml-1 size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-          </button>
-          <figcaption class="flex items-baseline justify-between gap-3 px-1 pt-3">
-            <span class="font-serif text-xl leading-tight sm:text-2xl">Tour do estúdio</span>
-            <span class="eyebrow !text-[0.7rem]">Vídeo</span>
+    {#- Cards no estilo de anúncio (spec localizacao-01, R10): foto quadrada com cantos
+        arredondados, título à esquerda e o serviço à direita na mesma linha, descrição curta embaixo. #}
+    <ul class="mt-10 grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-12 xl:grid-cols-4" role="list">
+      <li data-servico="estudio">
+        <figure data-video class="group">
+          <div class="relative overflow-hidden rounded-2xl bg-sand">
+            <video class="aspect-square w-full object-cover" poster="/assets/video/tour-estudio-poster.webp?v={{ site.buildId }}" muted loop playsinline preload="none"
+                   aria-label="Tour em vídeo pelo Vitória Cambuí beauty studio">
+              <source src="/assets/video/tour-estudio.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="absolute inset-0 grid place-items-center" aria-label="Reproduzir o tour do estúdio">
+              <span class="grid size-14 place-items-center rounded-full bg-ivory/90 text-ink shadow-lg transition group-data-[playing]:opacity-0"><svg class="ml-1 size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+          </div>
+          <figcaption class="mt-3">
+            <span class="flex items-baseline justify-between gap-3"><span class="text-[1.0625rem] font-semibold leading-snug">Tour do estúdio</span><span class="shrink-0 text-sm text-ink-soft">Vídeo · 1 min</span></span>
+            <span class="mt-1 block text-[0.9375rem] leading-snug text-ink-soft">Um minuto pelo estúdio: a bancada de unhas, a maca e os detalhes do espaço.</span>
           </figcaption>
         </figure>
       </li>
       {%- for it in atendimentos %}
-      <li data-servico="{{ it.servico }}" class="mb-3 break-inside-avoid sm:mb-5 lg:mb-6">
-        <figure class="polaroid bg-white">
-          {% foto it.foto, it.alt, "(min-width: 1024px) 30vw, 46vw", "w-full h-auto object-cover" %}
-          <figcaption class="px-1 pt-3">
-            <span class="flex items-baseline justify-between gap-3"><span class="font-serif text-xl leading-tight sm:text-2xl">{{ it.titulo }}</span><span class="eyebrow shrink-0 !text-[0.7rem]">{{ servicoNome[it.servico] }}</span></span>
-            <span class="mt-1 hidden text-sm text-ink-soft sm:block">{{ it.texto }}</span>
+      <li data-servico="{{ it.servico }}">
+        <figure>
+          <div class="overflow-hidden rounded-2xl bg-sand [&>picture]:block">
+            {% foto it.foto, it.alt, "(min-width: 1280px) 22vw, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw", "aspect-square w-full object-cover" %}
+          </div>
+          <figcaption class="mt-3">
+            <span class="flex items-baseline justify-between gap-3"><span class="text-[1.0625rem] font-semibold leading-snug">{{ it.titulo }}</span><span class="shrink-0 text-sm text-ink-soft">{{ servicoNome[it.servico] }}</span></span>
+            <span class="mt-1 line-clamp-2 block text-[0.9375rem] leading-snug text-ink-soft">{{ it.texto }}</span>
           </figcaption>
         </figure>
       </li>

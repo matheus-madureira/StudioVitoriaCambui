@@ -240,20 +240,22 @@ faqSource: faq
 </section>
 
 {# ============================================================ LOCALIZAÇÃO #}
-<section class="bg-sand py-20 lg:py-28" aria-labelledby="local-titulo">
-  <div class="wrap grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
-    <div class="reveal">
+{#- Do tablet (md) para cima, o mapa ocupa toda a metade direita da seção, de ponta a ponta,
+    como na página Localização; no celular, nada muda (spec localizacao-01, R9). #}
+<section class="relative bg-sand py-20 md:min-h-[36rem] lg:min-h-[40rem] lg:py-28" aria-labelledby="local-titulo">
+  <div class="wrap grid gap-10 md:grid-cols-2 md:items-center md:gap-0">
+    <div class="reveal md:pr-10 lg:pr-16">
       <p class="eyebrow">Onde estamos</p>
       <h2 id="local-titulo" class="mt-4 text-5xl lg:text-7xl">Em {{ site.address.city }}, <em>pertinho de você</em>.</h2>
       <address class="mt-6 text-lg not-italic text-ink-soft">{{ site.address.street }} · {{ site.address.neighborhood }}<br>{{ site.address.city }} — {{ site.address.state }} · CEP {{ site.address.postalCode }}</address>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row md:flex-col xl:flex-row">
         <a href="/localizacao/" class="btn btn-lg btn-dark">Ver ônibus, metrô e carro</a>
         <a href="{{ site.maps.place }}" data-track="maps" data-track-label="home" target="_blank" rel="noopener" class="btn btn-lg btn-ghost">Abrir no Google Maps</a>
       </div>
     </div>
-    <div class="reveal overflow-hidden rounded-[2rem] bg-ivory">
+    <div class="reveal overflow-hidden rounded-[2rem] bg-ivory md:absolute md:inset-y-0 md:right-0 md:w-1/2 md:rounded-none">
       <iframe src="{{ site.maps.embed }}" title="Mapa com a localização do Vitória Cambuí beauty studio em Guarulhos"
-              class="aspect-[4/3] w-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+              class="aspect-[4/3] w-full border-0 md:aspect-auto md:h-full" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
     </div>
   </div>
 </section>
