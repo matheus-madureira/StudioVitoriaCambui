@@ -20,40 +20,42 @@
 {%- endif %}
 
 
+{#- Do tablet (md) para cima, o painel fica compacto: letras, espaços e botões menores, para
+    caber inteiro na tela sem rolagem. No celular, nada muda (spec tablet-01, R1). #}
 <dialog data-cookie-drawer aria-labelledby="cookies-titulo" class="drawer">
-  <div data-drawer-handle class="mx-auto mt-3 h-1.5 w-12 cursor-grab touch-none rounded-full bg-ink/15" aria-hidden="true"></div>
-  <div class="px-6 pt-5 pb-2 sm:px-8">
+  <div data-drawer-handle class="mx-auto mt-3 h-1.5 w-12 cursor-grab touch-none rounded-full bg-ink/15 md:mt-2.5 md:h-1 md:w-10" aria-hidden="true"></div>
+  <div class="px-6 pt-5 pb-2 sm:px-8 md:px-7 md:pt-3 md:pb-1">
     <div class="flex items-start justify-between gap-4">
       <div>
-        <h2 id="cookies-titulo" class="font-sans text-xl font-semibold tracking-normal">Sua privacidade importa</h2>
-        <p class="mt-2 max-w-lg text-sm text-ink-soft">Escolha o que o site pode guardar no seu aparelho. Você pode mudar isso quando quiser. <a href="/privacidade/" class="prose-link">Política de privacidade</a></p>
+        <h2 id="cookies-titulo" class="font-sans text-xl font-semibold tracking-normal md:text-lg">Sua privacidade importa</h2>
+        <p class="mt-2 max-w-lg text-sm text-ink-soft md:mt-1 md:max-w-none md:text-xs">Escolha o que o site pode guardar no seu aparelho. Você pode mudar isso quando quiser. <a href="/privacidade/" class="prose-link">Política de privacidade</a></p>
       </div>
-      <button type="button" data-drawer-close class="relative grid size-10 shrink-0 place-items-center rounded-full bg-sand transition hover:bg-ink hover:text-ivory" aria-label="Fechar">
+      <button type="button" data-drawer-close class="relative grid size-10 shrink-0 md:size-8 place-items-center rounded-full bg-sand transition hover:bg-ink hover:text-ivory" aria-label="Fechar">
         <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </div>
   </div>
-  <ul class="grid gap-3 px-6 py-4 sm:px-8" role="list">
-    <li class="rounded-2xl bg-ivory p-4">
-      <p class="flex items-center justify-between gap-4"><span class="font-medium">Essenciais</span><span class="shrink-0 rounded-full bg-sand px-3 py-1 text-xs font-medium">Sempre ativos</span></p>
-      <p class="mt-1 text-sm text-ink-soft">Guardam as suas escolhas de cookies e de localização. Sem eles, o site não lembra o que você decidiu.</p>
+  <ul class="grid gap-3 px-6 py-4 sm:px-8 md:gap-2 md:px-7 md:py-3" role="list">
+    <li class="rounded-2xl bg-ivory p-4 md:rounded-xl md:px-4 md:py-2.5">
+      <p class="flex items-center justify-between gap-4"><span class="font-medium md:text-sm">Essenciais</span><span class="shrink-0 rounded-full bg-sand px-3 py-1 text-xs font-medium md:py-0.5">Sempre ativos</span></p>
+      <p class="mt-1 text-sm text-ink-soft md:mt-0.5 md:text-xs">Guardam as suas escolhas de cookies e de localização. Sem eles, o site não lembra o que você decidiu.</p>
     </li>
     {%- if hasAnalytics %}
-    <li class="rounded-2xl bg-ivory p-4">
-      <p class="flex items-center justify-between gap-4"><label for="cookies-analise" class="font-medium">Análise</label><input id="cookies-analise" data-consent-toggle type="checkbox" role="switch" aria-describedby="cookies-analise-desc" class="switch shrink-0"></p>
-      <p id="cookies-analise-desc" class="mt-1 text-sm text-ink-soft">Google Analytics e Microsoft Clarity mostram, de forma agregada, como o site é usado.</p>
+    <li class="rounded-2xl bg-ivory p-4 md:rounded-xl md:px-4 md:py-2.5">
+      <p class="flex items-center justify-between gap-4"><label for="cookies-analise" class="font-medium md:text-sm">Análise</label><input id="cookies-analise" data-consent-toggle type="checkbox" role="switch" aria-describedby="cookies-analise-desc" class="switch shrink-0"></p>
+      <p id="cookies-analise-desc" class="mt-1 text-sm text-ink-soft md:mt-0.5 md:text-xs">Google Analytics e Microsoft Clarity mostram, de forma agregada, como o site é usado.</p>
     </li>
     {%- endif %}
-    <li class="rounded-2xl bg-ivory p-4">
-      <p class="flex items-center justify-between gap-4"><span class="font-medium">Sua localização</span>
+    <li class="rounded-2xl bg-ivory p-4 md:rounded-xl md:px-4 md:py-2.5">
+      <p class="flex items-center justify-between gap-4"><span class="font-medium md:text-sm">Sua localização</span>
         <span class="flex shrink-0 gap-2">
-          <button type="button" data-origem-use class="btn min-h-10 bg-sand px-4 text-ink hover:bg-ink hover:text-ivory">Usar localização</button>
-          <button type="button" data-origem-clear hidden class="btn min-h-10 bg-sand px-4 text-ink hover:bg-ink hover:text-ivory">Apagar</button>
+          <button type="button" data-origem-use class="btn min-h-10 bg-sand px-4 text-ink hover:bg-ink hover:text-ivory md:min-h-8 md:px-3.5 md:py-1 md:text-sm">Usar localização</button>
+          <button type="button" data-origem-clear hidden class="btn min-h-10 bg-sand px-4 text-ink hover:bg-ink hover:text-ivory md:min-h-8 md:px-3.5 md:py-1 md:text-sm">Apagar</button>
         </span></p>
-      <p data-origem-text class="mt-1 text-sm text-ink-soft">Nenhuma localização salva.</p>
+      <p data-origem-text class="mt-1 text-sm text-ink-soft md:mt-0.5 md:text-xs">Nenhuma localização salva.</p>
     </li>
   </ul>
-  <div class="flex flex-col-reverse gap-2 px-6 pt-2 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:flex-row sm:justify-end sm:px-8">
+  <div class="flex flex-col-reverse gap-2 px-6 pt-2 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:flex-row sm:justify-end sm:px-8 md:px-7 md:pt-1 md:pb-5 md:[&>.btn]:min-h-10 md:[&>.btn]:text-[0.9375rem]">
     {%- if hasAnalytics %}
     <button type="button" data-consent-choice="denied" class="btn btn-ghost">Recusar tudo</button>
     <button type="button" data-consent-save class="btn btn-dark">Salvar escolhas</button>
