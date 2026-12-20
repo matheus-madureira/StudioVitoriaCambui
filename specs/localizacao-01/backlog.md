@@ -15,7 +15,9 @@
 | 12 | Atendimentos: galeria em bento grid (md+), uma coluna no celular | feito |
 | 13 | Contato: sem rolagem lateral entre 360 e 430 px (QA do Codex) | feito |
 | 14 | Pilha de fotos: arrastar com o mouse no desktop (QA do Codex) | feito |
-| 15 | Revisar a frase "É ela quem faz cada atendimento" em `src/_data/atendimentos.js` | aguardando o Matheus |
+| 15 | Frase "É ela quem faz cada atendimento": confirmada pelo Matheus, mantida | feito |
+| 16 | Tirar "pequeno" da home e do Sobre | feito |
+| 17 | Cartão fidelidade: texto à esquerda, foto à direita (md+) | feito |
 | 5 | Rodapé: direitos em maiúsculas, no estilo de Privacidade e Cookies | feito |
 
 ## QA
@@ -31,3 +33,4 @@
 | 2026-12-20 | prévia `deploy-preview-6` | 1440 e 768 px, `/atendimentos/` | Aprovado: bento grid sem buracos (vídeo 2×2, fotos quadradas, última foto em duas colunas); foto da parede enquadrada em 40% da altura para mostrar o nome do logo |
 | 2026-12-20 | build local (Chromium headless) | 5 páginas × 10 larguras (360 a 1440 px) | Antes: `/contato/` com 435 px em 360, 390 e 430. Depois: 50 de 50 sem rolagem lateral |
 | 2026-12-20 | build local (Chromium headless) | 390 e 1440 px, `/atendimentos/` | Aprovado: setas (com volta do 01 ao 07), teclado ← →, toque, arrasto com mouse (após o ajuste), arrasto curto ignorado, filtros Cílios (1), Unhas (1), Estúdio (6) e Todos (8) com `aria-pressed` e aviso; sem JavaScript: controles e filtros ocultos, 1ª foto da pilha e as 8 peças da galeria visíveis, sem erros no console. Observação: no filtro Estúdio, no desktop, sobram 2 células vazias ao lado da foto larga |
+| 2026-12-20 | build local (Chromium headless) | 1440, 768 e 390 px, home | Aprovado: cartão fidelidade com texto à esquerda e foto em altura total à direita no tablet e desktop; celular igual |
