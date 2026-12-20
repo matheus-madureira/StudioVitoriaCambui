@@ -13,3 +13,7 @@
 
 | Data | Onde | Tela | Resultado |
 |------|------|------|-----------|
+| 2026-12-20 | prévia `deploy-preview-5` | 1440×813, `/localizacao/` | Aprovado com rotas de exemplo (commit temporário, já revertido): Tempo e Distância ao lado do resumo; trocar para transporte público troca os números sem nova busca; mapa com "Rua Graciliano Ramos, 50" agora acha a rua em Guarulhos |
+| 2026-12-20 | prévia `deploy-preview-5` | 500×900, `/localizacao/` | Aprovado: card empilhado, números legíveis |
+| 2026-12-20 | prévia `deploy-preview-5` | 1440×813, `/contato/` | Aprovado: ícone de @ do mesmo tamanho do WhatsApp; ícone do WhatsApp visível no botão; sublinhado no hover dos links de Contato do rodapé |
+| 2026-12-20 | prévia `deploy-preview-5` | 500×900, `/sobre/` | Aprovado: pôster do vídeo é o quadro da maca e da parede de esmaltes |
