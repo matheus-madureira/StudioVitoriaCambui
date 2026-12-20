@@ -45,6 +45,8 @@ function setup(root) {
     if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
   });
   area?.addEventListener("pointercancel", () => { startX = null; });
+  // no mouse, o arrasto nativo da imagem cancelava o gesto (pointercancel)
+  area?.addEventListener("dragstart", (e) => e.preventDefault());
   if (area) area.style.touchAction = "pan-y";
 
   render();

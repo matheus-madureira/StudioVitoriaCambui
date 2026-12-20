@@ -14,7 +14,7 @@ heroLead: "O jeito mais rápido é pelo WhatsApp: escolha o serviço e o melhor 
 
 {# ============================================================ WHATSAPP (prioridade) #}
 <section class="py-14 lg:py-20" aria-labelledby="whats-titulo">
-  <div class="wrap grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+  <div class="wrap grid grid-cols-1 gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
     <div class="card p-6 sm:p-8 lg:p-10">
       <p class="eyebrow !text-pink">Resposta mais rápida</p>
       <h2 id="whats-titulo" class="mt-3 text-4xl lg:text-5xl">Agendar pelo WhatsApp</h2>
@@ -71,14 +71,14 @@ heroLead: "O jeito mais rápido é pelo WhatsApp: escolha o serviço e o melhor 
     </div>
 
     <aside class="flex flex-col gap-4" aria-label="Outros canais">
-      <a href="{{ site.whatsapp.url }}" data-track="whatsapp" data-track-label="contato-card" target="_blank" rel="noopener" class="card notch-frame group flex items-center gap-4 overflow-hidden p-6 pr-20">
+      <a href="{{ site.whatsapp.url }}" data-track="whatsapp" data-track-label="contato-card" target="_blank" rel="noopener" class="card notch-frame group flex items-center gap-3 overflow-hidden p-5 pr-16 sm:gap-4 sm:p-6 sm:pr-20">
         <span class="grid size-12 shrink-0 place-items-center rounded-full bg-peach"><svg class="size-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></span>
         <span><span class="eyebrow block">WhatsApp</span><span class="text-lg font-medium">{{ site.phone.display }}</span></span>
         <span class="notch" aria-hidden="true"><span class="notch-btn">{% include "partials/notch-arrow.njk" %}</span></span>
       </a>
-      <a href="mailto:{{ site.email }}" data-track="email" data-track-label="card-contato" class="card notch-frame group flex items-center gap-4 overflow-hidden p-6 pr-20">
+      <a href="mailto:{{ site.email }}" data-track="email" data-track-label="card-contato" class="card notch-frame group flex items-center gap-3 overflow-hidden p-5 pr-16 sm:gap-4 sm:p-6 sm:pr-20">
         <span class="grid size-12 shrink-0 place-items-center rounded-full bg-peach"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg></span>
-        <span class="min-w-0"><span class="eyebrow block">E-mail · parcerias e contato profissional</span><span class="block font-medium">{{ site.email | replace("@", "<wbr>@") | safe }}</span></span>
+        <span class="min-w-0"><span class="eyebrow block">E-mail · parcerias e contato profissional</span><span class="block text-[0.9375rem] font-medium [overflow-wrap:anywhere] sm:text-base">{{ site.email | replace("@", "<wbr>@") | replace(".com", "<wbr>.com") | safe }}</span></span>
         <span class="notch" aria-hidden="true"><span class="notch-btn">{% include "partials/notch-arrow.njk" %}</span></span>
       </a>
       <div class="card p-6">
@@ -94,7 +94,7 @@ heroLead: "O jeito mais rápido é pelo WhatsApp: escolha o serviço e o melhor 
 
 {# ============================================================ E-MAIL (Netlify Forms) #}
 <section id="email" class="bg-peach-soft py-14 lg:py-20" aria-labelledby="email-titulo">
-  <div class="wrap grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+  <div class="wrap grid grid-cols-1 gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
     <div>
       <p class="eyebrow">Por e-mail</p>
       <h2 id="email-titulo" class="mt-3 text-4xl lg:text-6xl">Prefere escrever <em>com calma</em>?</h2>
