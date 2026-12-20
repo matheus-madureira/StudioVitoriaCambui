@@ -17,6 +17,9 @@ const USER_AGENT = "StudioVitoriaCambui-site/1.0 (+https://studiovitoriacambui.c
 
 export default async (req: Request) => {
   if (!sameSite(req)) return json({ error: "origem_invalida" }, 403);
+  // corpo pequeno e em JSON: um endereço ou duas coordenadas não passam de 4 KB
+  if (Number(req.headers.get("content-length") || 0) > 4096) return json({ error: "requisicao_grande" }, 413);
+  if (!(req.headers.get("content-type") || "").includes("application/json")) return json({ error: "formato_invalido" }, 415);
 
   let body: { lat?: unknown; lng?: unknown };
   try {

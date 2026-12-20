@@ -55,8 +55,11 @@ export function initWhatsappForm() {
 
     const url = `https://wa.me/${form.dataset.number}?text=${encodeURIComponent(lines.join("\n"))}`;
     track("agendamento_whatsapp", { local: "formulario-contato", servicos: dados.servicos.join(", ") });
-    const opened = window.open(url, "_blank", "noopener");
-    if (!opened) window.location.href = url;
+    // com "noopener" o window.open sempre devolve null e a página atual também mudaria:
+    // abre a aba e corta o vínculo à mão; se o navegador bloquear, segue na mesma aba
+    const aba = window.open(url, "_blank");
+    if (aba) aba.opener = null;
+    else window.location.href = url;
   });
 }
 

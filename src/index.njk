@@ -21,7 +21,7 @@ faqSource: faq
         Um estúdio só para você desacelerar: atendimento com hora marcada, conversa antes de começar e capricho em cada etapa.
       </p>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-        <a href="{{ site.whatsapp.url }}" data-track="whatsapp" data-track-label="hero" target="_blank" rel="noopener" class="btn btn-lg btn-primary btn-hero">Agendar pelo WhatsApp</a>
+        <a href="{{ site.whatsapp.url }}" data-track="whatsapp" data-track-label="hero" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-primary btn-hero">Agendar pelo WhatsApp</a>
         <a href="#servicos" class="btn btn-lg btn-ghost">Ver serviços</a>
       </div>
     </div>
@@ -92,7 +92,7 @@ faqSource: faq
           <div class="mt-auto flex items-center justify-between gap-3 pt-6">
             <a href="/servicos/{{ s.slug }}/" class="inline-flex min-h-11 items-center text-sm font-medium underline decoration-ink/30 underline-offset-4 hover:decoration-pink">Saiba mais</a>
             <a href="https://wa.me/{{ site.whatsapp.number }}?text={{ ('Olá! Vim pelo site e gostaria de agendar ' + (s.name | lower) + '.') | encode }}"
-               data-track="whatsapp" data-track-label="servico-{{ s.slug }}" target="_blank" rel="noopener" class="btn btn-dark">Agendar</a>
+               data-track="whatsapp" data-track-label="servico-{{ s.slug }}" target="_blank" rel="noopener noreferrer" class="btn btn-dark">Agendar</a>
           </div>
         </div>
       </article>
@@ -240,7 +240,7 @@ faqSource: faq
     </ol>
     <div class="reveal mt-12 flex flex-col gap-3 sm:flex-row">
       <a href="/contato/" class="btn btn-lg btn-primary">Montar meu pedido de horário</a>
-      <a href="{{ site.whatsapp.url }}" data-track="whatsapp" data-track-label="passos" target="_blank" rel="noopener" class="btn btn-lg btn-ghost">Falar direto no WhatsApp</a>
+      <a href="{{ site.whatsapp.url }}" data-track="whatsapp" data-track-label="passos" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-ghost">Falar direto no WhatsApp</a>
     </div>
   </div>
 </section>
@@ -256,7 +256,7 @@ faqSource: faq
       <address class="mt-6 text-lg not-italic text-ink-soft">{{ site.address.street }} · {{ site.address.neighborhood }}<br>{{ site.address.city }} — {{ site.address.state }} · CEP {{ site.address.postalCode }}</address>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row md:flex-col xl:flex-row">
         <a href="/localizacao/" class="btn btn-lg btn-dark">Ver ônibus, metrô e carro</a>
-        <a href="{{ site.maps.place }}" data-maps-link data-track="maps" data-track-label="home" target="_blank" rel="noopener" class="btn btn-lg btn-ghost">Abrir no Google Maps</a>
+        <a href="{{ site.maps.place }}" data-maps-link data-track="maps" data-track-label="home" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-ghost">Abrir no Google Maps</a>
       </div>
     </div>
     <div class="reveal overflow-hidden rounded-[2rem] bg-ivory md:absolute md:inset-y-0 md:right-0 md:w-1/2 md:rounded-none">

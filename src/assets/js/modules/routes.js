@@ -1,5 +1,6 @@
 import { track } from "./tracking.js";
 import { getOrigem, getEndereco, getFonte, requestOrigem, resolveEndereco } from "./origem.js";
+import { formatarCep, validarOrigem } from "./validacao.js";
 
 const DESTINATION = "Rua Fluorita, 368 - Invernada, Guarulhos - SP, 07145-270";
 const ICONS = {
@@ -15,6 +16,10 @@ const icon = (name) =>
 
 const esc = (text = "") =>
   String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+// Dados que vêm do Google entram no HTML só como número ou cor no formato #rgb/#rrggbb
+const num = (n) => (Number.isFinite(Number(n)) ? Math.round(Number(n)) : 0);
+const cor = (c, padrao) => (/^#[0-9a-f]{3,8}$/i.test(String(c || "")) ? c : padrao);
 
 // Modos oferecidos na página (spec melhorias-01, R3): o valor é o "travelmode" do Google Maps.
 const MODES = {
@@ -127,11 +132,11 @@ export function initRoutes() {
     const cards = [];
     transit.forEach((route, i) => {
       const steps = route.steps.map((s) => s.type === "walk"
-        ? `<li class="flex items-center gap-3 text-sm text-ink-soft"><span class="grid size-9 shrink-0 place-items-center rounded-full bg-sand">${icon("walk")}</span>Caminhe ${s.minutes} min${s.meters ? ` (${s.meters >= 1000 ? (s.meters / 1000).toFixed(1).replace(".", ",") + " km" : s.meters + " m"})` : ""}</li>`
+        ? `<li class="flex items-center gap-3 text-sm text-ink-soft"><span class="grid size-9 shrink-0 place-items-center rounded-full bg-sand">${icon("walk")}</span>Caminhe ${num(s.minutes)} min${num(s.meters) ? ` (${num(s.meters) >= 1000 ? (num(s.meters) / 1000).toFixed(1).replace(".", ",") + " km" : num(s.meters) + " m"})` : ""}</li>`
         : `<li class="flex items-start gap-3">
-             <span class="grid size-9 shrink-0 place-items-center rounded-full" style="background:${esc(s.color || "#241F21")};color:${esc(s.textColor || "#fff")}">${icon(s.vehicle)}</span>
+             <span class="grid size-9 shrink-0 place-items-center rounded-full" style="background:${cor(s.color, "#241F21")};color:${cor(s.textColor, "#fff")}">${icon(s.vehicle)}</span>
              <span class="text-sm"><strong class="font-semibold">${esc(s.vehicleName)} ${esc(s.line || "")}</strong>${s.headsign ? ` · sentido ${esc(s.headsign)}` : ""}<br>
-             <span class="text-ink-soft">Embarque: ${esc(s.from || "")}${s.departure ? ` (${esc(s.departure)})` : ""}<br>Desça em: ${esc(s.to || "")}${s.stops ? ` · ${s.stops} paradas` : ""}</span></span>
+             <span class="text-ink-soft">Embarque: ${esc(s.from || "")}${s.departure ? ` (${esc(s.departure)})` : ""}<br>Desça em: ${esc(s.to || "")}${num(s.stops) ? ` · ${num(s.stops)} paradas` : ""}</span></span>
            </li>`).join("");
       cards.push(`<article class="card p-5 sm:p-6">
         <header class="flex items-baseline justify-between gap-4">
@@ -159,13 +164,20 @@ export function initRoutes() {
 
   form.addEventListener("submit", (event) => {
     const mode = event.submitter?.dataset.mode || "transit";
-    const origin = currentOrigin();
-    if (origin.length < 4) {
-      event.preventDefault();
-      say("Digite um endereço, bairro ou estação para abrir a rota.");
-      input.focus();
-      return;
+    // CEP ou endereço digitado: confere antes de abrir a rota (spec seguranca-forms-01, R16)
+    if (!(coords && input.value === HERE)) {
+      const { valor, erro } = validarOrigem(input.value);
+      if (erro) {
+        event.preventDefault();
+        input.setAttribute("aria-invalid", "true");
+        say(erro);
+        input.focus();
+        return;
+      }
+      input.value = valor;
     }
+    input.removeAttribute("aria-invalid");
+    const origin = currentOrigin();
     say("");
     save(origin, mode);
     show(origin, mode);
@@ -175,13 +187,20 @@ export function initRoutes() {
     // com a localização do aparelho, a origem são coordenadas: abre o link montado aqui
     if (origin !== input.value.trim()) {
       event.preventDefault();
-      const opened = window.open(mapsUrl(origin, mode), "_blank", "noopener");
-      if (!opened) location.href = mapsUrl(origin, mode);
+      const aba = window.open(mapsUrl(origin, mode), "_blank");
+      if (aba) aba.opener = null;
+      else location.href = mapsUrl(origin, mode);
     }
     // senão, o próprio formulário abre o Google Maps em outra aba (target=_blank)
   });
 
-  input.addEventListener("input", () => { coords = ""; });
+  input.addEventListener("input", () => {
+    coords = "";
+    input.removeAttribute("aria-invalid");
+    // começou com número: é CEP, então ganha a máscara 00000-000
+    const formatado = formatarCep(input.value);
+    if (formatado !== input.value) input.value = formatado;
+  });
 
   // "Usar minha localização": a posição também fica salva neste aparelho (spec melhorias-05).
   // O campo recebe o endereço dessa posição (rua, número, bairro), que a pessoa pode corrigir

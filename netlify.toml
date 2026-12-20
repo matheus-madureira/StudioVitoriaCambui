@@ -60,7 +60,10 @@
     # Formulários só enviam para o próprio site (e a rota para o Google Maps); sem <base>
     # nem plugins injetados; o site não abre dentro de outro (spec seguranca-forms-01, R6).
     # Não limita scripts: GTM, Clarity e o mapa do Google continuam funcionando.
-    Content-Security-Policy = "form-action 'self' https://www.google.com; base-uri 'self'; object-src 'none'; frame-ancestors 'self'"
+    # frame-src: só o mapa do Google e o GTM (sem JavaScript) abrem dentro do site.
+    Content-Security-Policy = "form-action 'self' https://www.google.com; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; frame-src https://www.google.com https://maps.google.com https://www.googletagmanager.com; upgrade-insecure-requests"
+    Cross-Origin-Opener-Policy = "same-origin"
+    X-Permitted-Cross-Domain-Policies = "none"
 
 # ---------------------------------------------------------------- cache (spec melhorias-03, R6)
 # Páginas HTML: ficam no padrão do Netlify (o CDN guarda e troca a cada deploy; o

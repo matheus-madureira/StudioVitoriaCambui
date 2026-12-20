@@ -16,6 +16,7 @@ export const LIMITES = Object.freeze({
   telefone: { max: 20 },
   mensagem: { min: 10, max: 2000 },
   observacao: { max: 500 },
+  origem: { min: 4, max: 200 }, // endereço de partida na página Localização
   corpo: 16 * 1024, // tamanho máximo do envio inteiro, em bytes
 });
 
@@ -238,4 +239,34 @@ export function validarAgendamento(entradas, servicosValidos) {
   else dados.mensagem = obs.valor;
 
   return { ok: Object.keys(erros).length === 0, dados, erros };
+}
+
+// Ponto de partida da página Localização. Se a pessoa digita números, é um CEP
+// (8 dígitos, máscara 00000-000); com letras, é um endereço (4 a 200 caracteres,
+// em uma linha, sem sinais de código). O valor só vai para o Google codificado na URL.
+const CEP_PARCIAL = /^\d[\d.\s-]*$/;
+
+/** Máscara enquanto digita, só quando o campo tem cara de CEP. */
+export function formatarCep(bruto) {
+  const texto = String(bruto ?? "");
+  if (!CEP_PARCIAL.test(texto.trim())) return texto;
+  const d = texto.replace(/\D/g, "").slice(0, 8);
+  return d.length > 5 ? `${d.slice(0, 5)}-${d.slice(5)}` : d;
+}
+
+export function validarOrigem(bruto) {
+  if (QUEBRA.test(String(bruto ?? ""))) return { erro: "Digite o endereço em uma linha só." };
+  const valor = limparLinha(bruto);
+  if (!valor) return { erro: "Digite um CEP, endereço, bairro ou estação para abrir a rota." };
+  if (CEP_PARCIAL.test(valor)) {
+    const d = valor.replace(/\D/g, "");
+    if (d.length !== 8 || /^0{5}/.test(d)) return { erro: "O CEP tem 8 números. Ex.: 07145-270" };
+    return { valor: `${d.slice(0, 5)}-${d.slice(5)}`, cep: true };
+  }
+  if (tamanho(valor) < LIMITES.origem.min) return { erro: "Digite um pouco mais do endereço: rua e número, bairro ou estação." };
+  if (tamanho(valor) > LIMITES.origem.max) return { erro: `O endereço pode ter até ${LIMITES.origem.max} caracteres.` };
+  if (/[<>{}[\]\\`$=;|]/.test(valor) || !/\p{L}/u.test(valor)) {
+    return { erro: "Use só letras, números e a pontuação normal de endereço." };
+  }
+  return { valor };
 }

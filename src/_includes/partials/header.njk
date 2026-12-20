@@ -32,7 +32,7 @@
         </ul>
       </nav>
       <a href="{{ site.whatsapp.url }}" data-track="whatsapp" data-track-label="header"
-         class="btn btn-primary hidden sm:inline-flex" target="_blank" rel="noopener">
+         class="btn btn-primary hidden sm:inline-flex" target="_blank" rel="noopener noreferrer">
         Agendar horário
       </a>
       <button type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-mobile"
@@ -65,7 +65,7 @@
         {%- endfor %}
       </ul>
       <div class="mt-auto pt-10">
-        <a href="{{ site.whatsapp.url }}" data-track="whatsapp" data-track-label="menu" target="_blank" rel="noopener" class="btn btn-lg btn-primary w-full">Agendar pelo WhatsApp</a>
+        <a href="{{ site.whatsapp.url }}" data-track="whatsapp" data-track-label="menu" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-primary w-full">Agendar pelo WhatsApp</a>
         <p class="mt-4 text-center text-sm text-ink-soft">{{ site.address.street }} · {{ site.address.city }}</p>
       </div>
     </nav>

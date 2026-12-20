@@ -3,6 +3,7 @@
 // GOOGLE_MAPS_API_KEY do Netlify (escopo: Functions). Sem a chave, responde
 // 503 e a página cai para os links do Google Maps, que funcionam sem API.
 import type { Config, Context } from "@netlify/functions";
+import { validarOrigem } from "../../src/assets/js/modules/validacao.js";
 
 const DESTINATION = "Rua Fluorita, 368 - Invernada, Guarulhos - SP, 07145-270";
 const ENDPOINT = "https://routes.googleapis.com/directions/v2:computeRoutes";
@@ -32,6 +33,9 @@ export default async (req: Request, context: Context) => {
   if (!key) return json({ error: "indisponivel", fallback: true }, 503);
 
   if (!sameSite(req)) return json({ error: "origem_invalida" }, 403);
+  // corpo pequeno e em JSON: um endereço ou duas coordenadas não passam de 4 KB
+  if (Number(req.headers.get("content-length") || 0) > 4096) return json({ error: "requisicao_grande" }, 413);
+  if (!(req.headers.get("content-type") || "").includes("application/json")) return json({ error: "formato_invalido" }, 415);
 
   let body: { origem?: unknown; lat?: unknown; lng?: unknown };
   try {
@@ -105,9 +109,10 @@ function parseOrigin(body: { origem?: unknown; lat?: unknown; lng?: unknown }): 
   if (Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180) {
     return { location: { latLng: { latitude: lat, longitude: lng } } };
   }
-  if (typeof body.origem !== "string") return null;
-  const address = body.origem.replace(/\s+/g, " ").trim().slice(0, 200);
-  if (address.length < 4) return null;
+  if (typeof body.origem !== "string" || body.origem.length > 1000) return null;
+  // mesmas regras do navegador: CEP com 8 dígitos ou endereço de 4 a 200 caracteres
+  const { valor: address, erro } = validarOrigem(body.origem);
+  if (erro || !address) return null;
   // ajuda o Google a resolver endereços curtos ("Rua X, 10") na região certa
   const withRegion = /guarulhos|s[aã]o paulo|\bsp\b|\d{5}-?\d{3}/i.test(address)
     ? address

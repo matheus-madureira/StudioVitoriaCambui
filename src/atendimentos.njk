@@ -107,12 +107,12 @@ heroLead: "Fotos e vídeos reais do estúdio: os atendimentos, os detalhes e o e
       {%- endfor %}
     </ul>
     <div class="mt-10 flex justify-center"><a href="https://wa.me/{{ site.whatsapp.number }}?text={{ 'Olá! Fiz um atendimento no estúdio e quero deixar meu depoimento.' | encode }}"
-         data-track="whatsapp" data-track-label="depoimento" target="_blank" rel="noopener" class="btn btn-lg btn-dark">Enviar meu depoimento</a></div>
+         data-track="whatsapp" data-track-label="depoimento" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-dark">Enviar meu depoimento</a></div>
     {%- else %}
     <div class="card mt-10 flex flex-col gap-6 p-7 sm:p-10 md:flex-row md:items-center md:justify-between">
       <p class="max-w-xl text-lg text-ink-soft">Os depoimentos das clientes vão aparecer aqui, sempre com autorização de cada uma. Já fez um atendimento no estúdio? Conta pra gente como foi.</p>
       <a href="https://wa.me/{{ site.whatsapp.number }}?text={{ 'Olá! Fiz um atendimento no estúdio e quero deixar meu depoimento.' | encode }}"
-         data-track="whatsapp" data-track-label="depoimento" target="_blank" rel="noopener" class="btn btn-lg btn-dark shrink-0">Enviar meu depoimento</a>
+         data-track="whatsapp" data-track-label="depoimento" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-dark shrink-0">Enviar meu depoimento</a>
     </div>
     {%- endif %}
   </div>
