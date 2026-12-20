@@ -1,18 +1,21 @@
 // POST /api/endereco — transforma a localização do aparelho (lat, lng) num endereço
 // legível ("Rua X, 123 - Bairro, Guarulhos - SP") para preencher o campo de partida
 // da página Localização, onde a pessoa pode corrigir o número ou a rua
-// (spec rodape-luxo-01, R3). Usa a Geocoding API do Google com a mesma chave da
-// /api/rotas: GOOGLE_MAPS_API_KEY no Netlify (escopo: Functions), com a Geocoding API
-// ativada no projeto do Google Cloud. Sem a chave, responde 503 e a página mantém
-// "Minha localização atual", que já funciona com o Google Maps.
-// Nada é guardado aqui: a função só repassa as coordenadas ao Google e devolve o texto.
+// (spec rodape-luxo-01, R3; spec ajustes-01, R1).
+// 1) Com GOOGLE_MAPS_API_KEY no Netlify (escopo: Functions) e a Geocoding API ativada,
+//    usa o Google, que acerta melhor o número da casa.
+// 2) Sem a chave, ou se o Google falhar, usa o Nominatim do OpenStreetMap (sem chave;
+//    política de uso: identificar o site no User-Agent e no máximo 1 consulta por segundo,
+//    o que o rateLimit abaixo e o uso real do site respeitam). A resposta traz
+//    fonte: "osm" para a página mostrar o crédito ao OpenStreetMap.
+// Nada é guardado aqui: a função só repassa as coordenadas e devolve o texto.
 import type { Config } from "@netlify/functions";
 
-const ENDPOINT = "https://maps.googleapis.com/maps/api/geocode/json";
+const GOOGLE = "https://maps.googleapis.com/maps/api/geocode/json";
+const OSM = "https://nominatim.openstreetmap.org/reverse";
+const USER_AGENT = "StudioVitoriaCambui-site/1.0 (+https://studiovitoriacambui.com.br)";
 
 export default async (req: Request) => {
-  const key = Netlify.env.get("GOOGLE_MAPS_API_KEY");
-  if (!key) return json({ error: "indisponivel", fallback: true }, 503);
   if (!sameSite(req)) return json({ error: "origem_invalida" }, 403);
 
   let body: { lat?: unknown; lng?: unknown };
@@ -27,7 +30,18 @@ export default async (req: Request) => {
     return json({ error: "coordenadas_invalidas" }, 422);
   }
 
-  const url = new URL(ENDPOINT);
+  const key = Netlify.env.get("GOOGLE_MAPS_API_KEY");
+  if (key) {
+    const endereco = await fromGoogle(lat, lng, key);
+    if (endereco) return json({ endereco, fonte: "google" });
+  }
+  const endereco = await fromOsm(lat, lng);
+  if (endereco) return json({ endereco, fonte: "osm" });
+  return json({ error: "sem_endereco" }, 404);
+};
+
+async function fromGoogle(lat: number, lng: number, key: string) {
+  const url = new URL(GOOGLE);
   url.search = new URLSearchParams({
     latlng: `${lat.toFixed(5)},${lng.toFixed(5)}`,
     language: "pt-BR",
@@ -35,17 +49,62 @@ export default async (req: Request) => {
     result_type: "street_address|premise|route",
     key,
   }).toString();
-
   try {
-    const res = await fetch(url);
+    const res = await fetch(url, { signal: AbortSignal.timeout(6000) });
     const data = await res.json();
     const result = data.results?.[0];
-    if (data.status !== "OK" || !result) return json({ error: "sem_endereco" }, 404);
-    return json({ endereco: format(result.address_components ?? []) || result.formatted_address });
+    if (data.status !== "OK" || !result) {
+      console.log(`endereco: Google respondeu ${data.status}`);
+      return "";
+    }
+    return format(result.address_components ?? []) || result.formatted_address || "";
   } catch {
-    return json({ error: "falha" }, 502);
+    console.log("endereco: falha ao consultar o Google");
+    return "";
   }
-};
+}
+
+type OsmAddress = Record<string, string | undefined>;
+
+async function fromOsm(lat: number, lng: number, fetcher: typeof fetch = fetch) {
+  const url = new URL(OSM);
+  url.search = new URLSearchParams({
+    format: "jsonv2",
+    lat: lat.toFixed(5),
+    lon: lng.toFixed(5),
+    zoom: "18",
+    addressdetails: "1",
+    "accept-language": "pt-BR",
+  }).toString();
+  try {
+    const res = await fetcher(url, {
+      headers: { "User-Agent": USER_AGENT, Referer: "https://studiovitoriacambui.com.br/localizacao/" },
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!res.ok) {
+      console.log(`endereco: OpenStreetMap respondeu ${res.status}`);
+      return "";
+    }
+    const data = await res.json();
+    return formatOsm(data?.address ?? {});
+  } catch {
+    console.log("endereco: falha ao consultar o OpenStreetMap");
+    return "";
+  }
+}
+
+// mesmo formato do Google: "Rua X, 123 - Bairro, Cidade - UF"
+function formatOsm(a: OsmAddress) {
+  const rua = a.road || a.pedestrian || a.footway || a.residential || "";
+  if (!rua) return "";
+  const numero = (a.house_number || "").split(/[;,]/)[0].trim();
+  const bairro = a.suburb || a.neighbourhood || a.quarter || a.city_district || "";
+  const cidade = a.city || a.town || a.municipality || a.village || "";
+  const uf = (a["ISO3166-2-lvl4"] || "").split("-")[1] || "";
+  const linha = [numero ? `${rua}, ${numero}` : rua, bairro].filter(Boolean).join(" - ");
+  const local = [cidade, uf].filter(Boolean).join(" - ");
+  return local ? `${linha}, ${local}` : linha;
+}
 
 type Component = { long_name: string; short_name: string; types: string[] };
 

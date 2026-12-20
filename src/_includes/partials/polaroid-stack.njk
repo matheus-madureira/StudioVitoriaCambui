@@ -20,7 +20,7 @@
   </div>
 
   <div>
-    <div aria-live="polite">
+    <div data-stack-live aria-live="polite">
       {%- for it in stackItems %}
       <div data-stack-text{% if not loop.first %} hidden{% endif %}>
         {%- if it.depoimento and it.depoimento.autorizado %}
