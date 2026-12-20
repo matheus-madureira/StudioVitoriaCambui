@@ -6,6 +6,7 @@
 | 2 | Card de endereço e horários sobre o mapa | feito |
 | 3 | Botão de agendar abaixo do formulário (md+) | feito |
 | 4 | Placeholder "CEP ou endereço completo" | feito |
+| 6 | Correção: o card "Sua rota" aparecia vazio do tablet para cima antes de qualquer busca (o `sm:flex` vencia o `hidden`, desde melhorias-03); o `hidden` foi para um invólucro | feito |
 | 5 | Rodapé: direitos em maiúsculas, no estilo de Privacidade e Cookies | feito |
 
 ## QA

@@ -54,7 +54,9 @@ heroLead: "Digite de onde você vai sair e escolha transporte público ou carro:
       <div data-route-status class="mt-6 hidden rounded-2xl bg-white px-5 py-4 text-sm" role="status" aria-live="polite"></div>
       {#- Tempo e distância ao lado do resumo (spec melhorias-03, R2): só aparecem quando a
           função /api/rotas responde com números do Google; sem a chave, o card segue como antes. #}
-      <div data-route-last class="mt-6 hidden rounded-2xl bg-peach-soft px-5 py-4 text-sm sm:flex sm:items-center sm:gap-6 md:block xl:flex">
+      {#- O "hidden" fica num invólucro: no mesmo elemento, o display do flex/block por tela venceria e mostraria o card vazio. #}
+      <div data-route-last class="mt-6 hidden">
+      <div class="rounded-2xl bg-peach-soft px-5 py-4 text-sm sm:flex sm:items-center sm:gap-6 md:block xl:flex">
         <div class="min-w-0 flex-1">
           <p><span class="eyebrow block">Sua rota</span><span data-route-last-text class="mt-1 block text-base"></span></p>
           <a data-route-last-link href="#" target="_blank" rel="noopener" data-track="maps" data-track-label="rota-reabrir" class="prose-link mt-2 inline-block">Abrir de novo no Google Maps<span class="sr-only"> (abre em outra aba)</span></a>
@@ -72,6 +74,7 @@ heroLead: "Digite de onde você vai sair e escolha transporte público ou carro:
           </dl>
           <p data-route-note class="mt-2 text-[0.8125rem] leading-snug text-ink-soft"></p>
         </div>
+      </div>
       </div>
       <div data-route-results class="mt-6 grid gap-4" aria-live="polite"></div>
       <a href="{{ site.whatsapp.url }}" data-track="whatsapp" data-track-label="localizacao" target="_blank" rel="noopener" class="btn btn-lg btn-primary mt-6 hidden w-full md:flex">Já sabe como chegar? Agende seu horário</a>
