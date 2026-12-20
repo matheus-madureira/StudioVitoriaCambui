@@ -38,7 +38,7 @@ As tarefas ficam organizadas por dependência. Atualize o estado e registre a ev
 
 ## Revisão do preview — 2026-12-19
 
-Preview de QA: `https://6b272015959a5ddf093dd7dc--studiovitoriacambui.netlify.app/` (deploy `6b272015959a5ddf093dd7dc`). O domínio principal não foi publicado.
+Preview de QA atual: `https://6b2722862cc026e69deafb05--studiovitoriacambui.netlify.app/` (deploy `6b2722862cc026e69deafb05`). O domínio principal não foi publicado.
 
 - **Build:** `npm run build` aprovado; Eleventy gera 16 arquivos/páginas e Tailwind conclui a folha CSS.
 - **Links:** `npm run check` aprovado; 10 páginas, sem erros ou avisos no verificador local.
@@ -51,6 +51,14 @@ Preview de QA: `https://6b272015959a5ddf093dd7dc--studiovitoriacambui.netlify.ap
 - **E-mail:** existe um formulário Netlify para dúvidas, eventos e parcerias. Envio real não foi feito; detecção de formulários e notificação para o e-mail do estúdio ainda precisam de configuração/validação no painel Netlify.
 - **Interações não verificadas:** a ferramenta de browser expirou ao tentar abrir o menu e percorrer o formulário; não registrar menu, submissão ou recebimento de formulário como aprovados.
 
+## Revisão do preview com dados confirmados — 2026-12-19
+
+- **Draft atual:** `https://6b2722862cc026e69deafb05--studiovitoriacambui.netlify.app/` (`6b2722862cc026e69deafb05`); a prévia anterior continua sem efeito no domínio principal.
+- **Mobile 390×844:** primeiro viewport novamente revisado; título, WhatsApp, serviço/localização e visual do estúdio aparecem sem horários ou coordenadas provisórios.
+- **Contato:** a página expõe `contato@studiovitoriacambui.com.br` com `mailto:` e mantém o formulário Netlify; o recebimento do formulário continua pendente de configuração e teste no painel.
+- **Dados locais:** o build usa endereço para mapa e omite coordenadas e opening hours do schema enquanto não forem confirmados. A área atendida foi reduzida para Guarulhos; bairros adicionais aguardam confirmação.
+- **Fidelidade:** conferido na foto real do cartão; a cada nove atendimentos do mesmo serviço, o décimo é grátis para unhas, cílios e sobrancelhas.
+
 ## Registro de QA
 
 | Data | URL/commit | Viewport | Resultado | Próxima ação |
@@ -59,6 +67,7 @@ Preview de QA: `https://6b272015959a5ddf093dd7dc--studiovitoriacambui.netlify.ap
 | 2026-12-19 | Draft `6b272015959a5ddf093dd7dc` | 390×844 | Primeiro viewport aprovado após corrigir o fallback de animação; CTA aparece, foto começa abaixo do texto. | Antecipar levemente a foto e validar menu/formulário em interação. |
 | 2026-12-19 | Draft `6b272015959a5ddf093dd7dc` | 768×1024 | Primeiro viewport aprovado; hierarquia legível e imagem presente. | Fazer passada completa de rolagem e interações. |
 | 2026-12-19 | Draft `6b272015959a5ddf093dd7dc` | 1440×900 | Primeiro viewport aprovado; sistema de marca e proporções editoriais coerentes. | Fazer passada completa de rolagem e interações. |
+| 2026-12-19 | Draft `6b2722862cc026e69deafb05` | 390×844 | Primeiro viewport aprovado após ocultar horário e coordenada provisórios; e-mail direto visível na rota de contato. | Confirmar dados do negócio; verificar formulário/notificações e interações em browser. |
 
 ## Entrega Claude Code: alinhamento à spec — 2026-12-19
 
