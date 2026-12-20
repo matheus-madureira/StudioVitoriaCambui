@@ -189,6 +189,14 @@
   .stack-dot { @apply h-0.5 max-w-8 flex-1 rounded-full bg-ivory/25 transition-colors duration-300; }
   .stack-dot[data-active] { @apply bg-peach; }
 
+  /* barra fixa do celular/tablet: topo arredondado com uma curva no meio (máscara CSS) */
+  .bar-curva {
+    border-radius: 1.75rem 1.75rem 0 0;
+    --dip: radial-gradient(circle 2.25rem at 50% -0.75rem, transparent calc(100% - 0.5px), #000 100%);
+    -webkit-mask: var(--dip);
+    mask: var(--dip);
+  }
+  @media (min-width: 640px) { .bar-curva { --dip: radial-gradient(circle 2.75rem at 50% -1rem, transparent calc(100% - 0.5px), #000 100%); } }
   /* voltar ao topo: entra e sai com opacidade e um leve deslize, só CSS */
   .to-top {
     opacity: 0; transform: translateY(0.75rem); pointer-events: none;

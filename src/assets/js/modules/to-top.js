@@ -54,7 +54,8 @@ export function initToTop() {
     window.scrollTo({ top: 0, behavior: reduce.matches ? "auto" : "smooth" });
     mostrar(false);
     // o foco vai para o começo da página (teclado e leitor de tela)
-    document.querySelector("[data-header] a")?.focus({ preventScroll: true });
+    // (o link do logo: os links do menu do desktop ficam ocultos no celular)
+    document.querySelector('[data-header] a[href="/"]')?.focus({ preventScroll: true });
   });
 
   mostrar(false);
