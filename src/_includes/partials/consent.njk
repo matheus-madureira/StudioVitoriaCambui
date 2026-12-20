@@ -1,6 +1,6 @@
 {#- Cookies e localização (spec melhorias-05): aviso em pílula ao entrar, painel de
-    preferências que sobe de baixo (link Cookies do rodapé) e o convite para usar a
-    localização nas rotas. Tudo fica salvo só no aparelho da pessoa. -#}
+    preferências que sobe de baixo (link Cookies do rodapé). A localização é pedida
+    pelo próprio navegador (origem.js). Tudo fica salvo só no aparelho da pessoa. -#}
 {%- set hasAnalytics = site.analytics.gtmId or site.analytics.clarityId %}
 {%- set cookieIcon %}<svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><path d="M8.5 8.5v.01M16 15.5v.01M12 12v.01M11 17v.01M7 14v.01"/></svg>{% endset %}
 
@@ -19,17 +19,6 @@
 </section>
 {%- endif %}
 
-<section data-geo-prompt hidden aria-label="Usar sua localização"
-  class="fixed inset-x-3 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-50 mx-auto flex max-w-2xl flex-col gap-3 rounded-[1.75rem] bg-white p-4 shadow-[0_24px_60px_-20px_rgb(36_31_33/0.45)] sm:flex-row sm:items-center sm:rounded-full sm:py-3 sm:pr-3 sm:pl-5 lg:bottom-6">
-  <p class="flex flex-1 items-center gap-3 text-sm text-ink">
-    <span class="grid size-10 shrink-0 place-items-center rounded-full bg-peach"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-    <span><span class="block">Usar sua localização para calcular a rota até o estúdio?</span><span data-geo-status class="block text-ink-soft" aria-live="polite"></span></span>
-  </p>
-  <div class="flex items-center gap-2">
-    <button type="button" data-geo-later class="btn flex-1 bg-sand text-ink hover:bg-ink hover:text-ivory sm:flex-none">Agora não</button>
-    <button type="button" data-geo-allow class="btn btn-primary flex-1 sm:flex-none">Usar localização</button>
-  </div>
-</section>
 
 <dialog data-cookie-drawer aria-labelledby="cookies-titulo" class="drawer">
   <div data-drawer-handle class="mx-auto mt-3 h-1.5 w-12 cursor-grab touch-none rounded-full bg-ink/15" aria-hidden="true"></div>

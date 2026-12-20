@@ -94,46 +94,26 @@ function updateMapLinks() {
   });
 }
 
-// Convite discreto, na primeira visita, depois do aviso de cookies (nunca os dois juntos).
-// O pedido do navegador só aparece quando a pessoa toca em "Usar localização".
+// Primeira visita: o próprio navegador pede a localização (pedido do Matheus: sem
+// componente nosso, para não somar ao aviso de cookies). Pergunta uma vez só; se o
+// navegador já tiver negado, não insiste.
 export function initOrigem() {
   updateMapLinks();
   document.addEventListener("origem:change", updateMapLinks);
 
-  const prompt = document.querySelector("[data-geo-prompt]");
-  if (!prompt || !navigator.geolocation || getOrigem() || read(ASKED)) return;
-
-  const close = () => {
+  if (!navigator.geolocation || getOrigem() || read(ASKED)) return;
+  const ask = () => {
     write(ASKED, "1");
-    prompt.hidden = true;
+    requestOrigem().catch(() => { /* negou ou não foi possível: o campo de Localização continua livre */ });
   };
-  const status = prompt.querySelector("[data-geo-status]");
-
-  const show = async () => {
+  const start = async () => {
     if (navigator.permissions) {
       try {
-        const state = (await navigator.permissions.query({ name: "geolocation" })).state;
-        if (state === "denied") return; // já negou no navegador: não insiste
+        if ((await navigator.permissions.query({ name: "geolocation" })).state === "denied") return write(ASKED, "1");
       } catch { /* navegador sem a API de permissões */ }
     }
-    if (!document.querySelector("[data-consent]:not([hidden])")) prompt.hidden = false;
+    setTimeout(ask, 1200);
   };
-
-  prompt.querySelector("[data-geo-later]")?.addEventListener("click", close);
-  document.addEventListener("origem:change", () => { if (getOrigem()) close(); });
-  prompt.querySelector("[data-geo-allow]")?.addEventListener("click", async () => {
-    if (status) status.textContent = "Buscando sua localização…";
-    try {
-      await requestOrigem();
-      close();
-    } catch {
-      if (status) status.textContent = "Não foi possível usar sua localização. Você pode digitar o endereço na página Localização.";
-      write(ASKED, "1");
-      setTimeout(() => { prompt.hidden = true; }, 3500);
-    }
-  });
-
-  // aparece depois que a pessoa responde ao aviso de cookies, ou logo, se ele não estiver na tela
-  document.addEventListener("consent:done", () => setTimeout(show, 600), { once: true });
-  setTimeout(show, 1500);
+  if (document.readyState === "complete") start();
+  else addEventListener("load", start, { once: true });
 }
