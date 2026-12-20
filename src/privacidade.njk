@@ -1,0 +1,35 @@
+---
+layout: layouts/base.njk
+permalink: /privacidade/
+title: "Política de Privacidade | Vitória Cambuí beauty studio"
+description: "Como o site do Vitória Cambuí beauty studio trata seus dados pessoais, cookies e formulários, conforme a LGPD."
+breadcrumbs:
+  - { name: "Privacidade", url: "/privacidade/" }
+heroEyebrow: "LGPD"
+heroTitle: "Política de <em class='text-pink'>privacidade</em>"
+eleventyComputed:
+  heroLead: "Atualizada em {{ site.buildDate | isoDate }}. Explicamos de forma direta quais dados o site usa, para quê e como você exerce seus direitos."
+---
+{% include "partials/page-hero.njk" %}
+<article class="wrap max-w-3xl py-14 lg:py-20 [&_h2]:mt-12 [&_h2]:text-4xl [&_p]:mt-4 [&_p]:text-ink-soft [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_ul]:text-ink-soft">
+  <h2>Quem cuida dos seus dados</h2>
+  <p>{{ site.legalName }}, de {{ site.owner }}, com endereço na {{ site.address.full }}, é a controladora dos dados pessoais tratados neste site.</p>
+
+  <h2>Que dados usamos</h2>
+  <ul>
+    <li><strong>Formulário de WhatsApp:</strong> o nome, os serviços e o horário que você escolhe só montam a mensagem no seu aparelho. Nada é enviado ao nosso site; a conversa acontece no WhatsApp.</li>
+    <li><strong>Formulário de e-mail:</strong> nome, e-mail, telefone (opcional) e mensagem, para responder o seu contato. O envio é processado pela Netlify, empresa que hospeda o site.</li>
+    <li><strong>Rotas na página Localização:</strong> o endereço de partida ou a sua localização (se você permitir) é enviado ao Google Maps apenas para calcular o trajeto. Não guardamos esse dado.</li>
+    <li><strong>Cookies de análise:</strong> com o seu aceite, usamos Google Analytics e Microsoft Clarity para entender, de forma agregada, como o site é usado. Sem o aceite, esses cookies não são gravados.</li>
+  </ul>
+
+  <h2>Por quanto tempo</h2>
+  <p>Mensagens de contato ficam guardadas pelo tempo necessário para o atendimento e são apagadas em até 12 meses. Dados de análise seguem os prazos de retenção configurados nas ferramentas (até 14 meses).</p>
+
+  <h2>Com quem compartilhamos</h2>
+  <p>Somente com os fornecedores que fazem o site funcionar: Netlify (hospedagem e formulários), Google (mapas e análise), Microsoft (Clarity) e Meta (WhatsApp, quando você decide iniciar a conversa). Não vendemos dados.</p>
+
+  <h2>Seus direitos</h2>
+  <p>Pela LGPD (Lei 13.709/2018), você pode pedir acesso, correção, exclusão dos seus dados ou revogar o consentimento a qualquer momento. Basta escrever para <a href="mailto:{{ site.email }}" class="prose-link">{{ site.email }}</a>.</p>
+  <p><button type="button" data-consent-open class="prose-link">Rever minhas escolhas de cookies</button></p>
+</article>

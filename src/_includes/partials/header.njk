@@ -1,0 +1,62 @@
+{%- set nav = [
+  { name: "Serviços", url: "/#servicos" },
+  { name: "Sobre", url: "/sobre/" },
+  { name: "Localização", url: "/localizacao/" },
+  { name: "Contato", url: "/contato/" }
+] -%}
+<header data-header class="sticky top-0 z-50 border-b border-transparent bg-ivory/90 backdrop-blur-xl transition-[border-color,box-shadow] duration-300 data-[stuck]:border-line data-[stuck]:shadow-[0_10px_30px_-26px_rgb(36_31_33/0.6)]">
+  <div class="wrap flex h-[4.25rem] items-center justify-between gap-4 lg:grid lg:h-20 lg:grid-cols-[1fr_auto_1fr]">
+    <nav aria-label="Principal" class="hidden lg:block">
+      <ul class="flex items-center gap-7">
+        {%- for item in nav %}
+        <li><a href="{{ item.url }}" class="relative py-2 text-[0.8rem] font-medium tracking-[0.16em] text-ink-soft uppercase transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-pink after:transition-transform after:duration-500 hover:text-ink hover:after:scale-x-100 aria-[current=page]:text-ink aria-[current=page]:after:scale-x-100"
+               {%- if page.url == item.url %} aria-current="page"{% endif %}>{{ item.name }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+
+    <a href="/" class="shrink-0 lg:justify-self-center" aria-label="{{ site.name }}, página inicial">
+      <img src="/assets/logo/assinatura-horizontal-principal.svg" alt="{{ site.name }}"
+           width="327" height="56" class="h-10 w-auto sm:h-11 lg:h-12">
+    </a>
+
+    <div class="flex items-center justify-end gap-3">
+      <a href="{{ site.whatsapp.url }}" data-track="whatsapp" data-track-label="header"
+         class="btn btn-primary hidden !min-h-11 !px-5 sm:inline-flex" target="_blank" rel="noopener">
+        Agendar horário
+      </a>
+      <button type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-mobile"
+              class="grid size-12 place-items-center rounded-full border border-line lg:hidden">
+        <span class="sr-only">Abrir menu</span>
+        <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path data-menu-icon="open" stroke-linecap="round" d="M4 8h16M4 16h16"/>
+          <path data-menu-icon="close" stroke-linecap="round" d="M6 6l12 12M18 6L6 18" class="hidden"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+{#- fora do <header>: o backdrop-filter do header viraria o "containing block" do painel fixed #}
+<div id="menu-mobile" data-menu hidden
+       class="fixed inset-x-0 top-[4.25rem] bottom-0 z-[45] overflow-y-auto bg-ivory lg:hidden">
+    <nav aria-label="Menu" class="wrap flex min-h-full flex-col pt-6 pb-[calc(2rem+env(safe-area-inset-bottom))]">
+      <ul class="divide-y divide-line border-y border-line">
+        <li><a href="/" class="flex items-baseline justify-between py-4 font-serif text-4xl italic">Início <span class="font-sans text-xs not-italic tracking-[0.2em] text-gray">01</span></a></li>
+        {%- for item in nav %}
+        <li><a href="{{ item.url }}" class="flex items-baseline justify-between py-4 font-serif text-4xl italic"
+               {%- if page.url == item.url %} aria-current="page"{% endif %}>{{ item.name }} <span class="font-sans text-xs not-italic tracking-[0.2em] text-gray">0{{ loop.index + 1 }}</span></a></li>
+        {%- endfor %}
+      </ul>
+      <p class="eyebrow mt-8">Serviços</p>
+      <ul class="mt-3 flex flex-wrap gap-2">
+        {%- for s in services %}
+        <li><a href="/servicos/{{ s.slug }}/" class="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-4 text-sm">{{ s.name }}</a></li>
+        {%- endfor %}
+      </ul>
+      <div class="mt-auto pt-10">
+        <a href="{{ site.whatsapp.url }}" data-track="whatsapp" data-track-label="menu" target="_blank" rel="noopener" class="btn btn-primary w-full">Agendar pelo WhatsApp</a>
+        <p class="mt-4 text-center text-sm text-ink-soft">{{ site.address.street }} · {{ site.address.city }}</p>
+      </div>
+    </nav>
+  </div>

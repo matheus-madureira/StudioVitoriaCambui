@@ -1,0 +1,10 @@
+{%- if site.analytics.gtmId or site.analytics.clarityId %}
+<section data-consent hidden aria-label="Aviso de cookies"
+  class="fixed inset-x-3 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-md rounded-3xl bg-white p-5 shadow-[0_24px_60px_-20px_rgb(36_31_33/0.45)] lg:bottom-6 lg:left-6 lg:mx-0">
+  <p class="text-sm text-ink-soft">Usamos cookies de análise para entender como o site é usado e melhorar seu agendamento. <a href="/privacidade/" class="prose-link">Saiba mais</a>.</p>
+  <div class="mt-4 flex gap-2">
+    <button type="button" data-consent-choice="denied" class="btn btn-ghost !min-h-11 flex-1">Recusar</button>
+    <button type="button" data-consent-choice="granted" class="btn btn-dark !min-h-11 flex-1">Aceitar</button>
+  </div>
+</section>
+{%- endif %}

@@ -1,0 +1,49 @@
+---
+permalink: /llms-full.txt
+eleventyExcludeFromCollections: true
+---
+# {{ site.name }} — conteúdo completo
+
+{{ site.description }}
+
+- Profissional: {{ site.owner }}, lash, nail & brow designer
+- Endereço: {{ site.address.full }}
+{% if site.geo %}- Coordenadas: {{ site.geo.lat }}, {{ site.geo.lng }}
+{% endif %}- WhatsApp/telefone: {{ site.phone.display }} — {{ site.url }}/contato/
+- Horário: {% for h in site.hours %}{{ h.label }} {{ h.opens }}–{{ h.closes }}; {% else %}{{ site.hoursNote }}{% endfor %}{{ site.closedLabel }}
+- Atendimento: com hora marcada
+- Fidelidade: {{ site.loyalty }}
+- Site: {{ site.url }}/
+
+{% for s in services %}
+## {{ s.title }}
+
+URL: {{ site.url }}/servicos/{{ s.slug }}/
+
+{{ s.summary }}
+
+{% for p in s.intro %}{{ p }}
+
+{% endfor %}### Procedimentos
+
+{% for item in s.items %}- **{{ item.name }}**{% if item.price %} (a partir de R$ {{ item.price }}){% endif %}: {{ item.description }}
+{% endfor %}
+### Cuidados depois do procedimento
+
+{% for c in s.care %}- {{ c }}
+{% endfor %}
+### Perguntas frequentes
+
+{% for f in s.faq %}**{{ f.q }}**
+{{ f.a }}
+
+{% endfor %}{% endfor %}
+## Perguntas frequentes gerais
+
+{% for f in faq %}**{{ f.q }}**
+{{ f.a }}
+
+{% endfor %}
+## Como chegar
+
+Na página {{ site.url }}/localizacao/ a pessoa digita o endereço de partida (ou usa a localização do celular) e o site mostra rotas de transporte público (ônibus, metrô e trem) e de carro calculadas pelo Google Maps, além de links para abrir a rota no aplicativo.

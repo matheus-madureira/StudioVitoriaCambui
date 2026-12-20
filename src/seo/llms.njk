@@ -1,0 +1,37 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# {{ site.name }}
+
+> {{ site.description }} Endereço: {{ site.address.full }}. Agendamento pelo WhatsApp {{ site.phone.display }} (https://wa.me/{{ site.whatsapp.number }}).
+
+O estúdio é de {{ site.owner }}, lash, nail & brow designer. Atende com hora marcada. {{ site.loyalty }}
+
+## Páginas principais
+
+- [Início]({{ site.url }}/): serviços, cartão fidelidade, galeria, como agendar e perguntas frequentes.
+{%- for s in services %}
+- [{{ s.title }}]({{ site.url }}/servicos/{{ s.slug }}/): {{ s.items | map("name") | join(", ") }}.
+{%- endfor %}
+- [Sobre]({{ site.url }}/sobre/): quem é {{ site.owner }} e como funciona o estúdio.
+- [Localização]({{ site.url }}/localizacao/): endereço, mapa e rotas de ônibus, metrô, trem e carro a partir de qualquer endereço.
+- [Contato]({{ site.url }}/contato/): agendamento pelo WhatsApp e formulário de e-mail.
+
+## Informações rápidas
+
+- Endereço: {{ site.address.full }}
+- WhatsApp e telefone: {{ site.phone.display }}
+{%- for h in site.hours %}
+- {{ h.label }}: {{ h.opens }} às {{ h.closes }}
+{%- else %}
+- Horários: {{ site.hoursNote }}
+{%- endfor %}
+{%- if site.closedLabel %}
+- {{ site.closedLabel }}{% endif %}
+- Google Maps: {{ site.maps.place }}
+
+## Outras páginas
+
+- [Política de privacidade]({{ site.url }}/privacidade/)
+- [llms-full.txt]({{ site.url }}/llms-full.txt): o conteúdo completo do site em um só arquivo.

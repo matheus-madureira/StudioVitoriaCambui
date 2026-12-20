@@ -1,0 +1,11 @@
+{#- Horários confirmados (site.hours) ou o aviso de hora marcada. Variável opcional: hoursClass -#}
+{%- if site.hours.length %}
+<ul class="space-y-1 {{ hoursClass }}">
+  {%- for h in site.hours %}
+  <li>{{ h.label }} · {{ h.opens | hora }} às {{ h.closes | hora }}</li>
+  {%- endfor %}
+  {%- if site.closedLabel %}<li class="opacity-70">{{ site.closedLabel }}</li>{% endif %}
+</ul>
+{%- else %}
+<p class="{{ hoursClass }}">{{ site.hoursNote }}</p>
+{%- endif %}

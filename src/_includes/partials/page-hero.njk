@@ -1,0 +1,10 @@
+{# variáveis: heroEyebrow, heroTitle (HTML), heroLead #}
+<section class="border-b border-line">
+  <div class="wrap pt-6 pb-12 lg:pt-10 lg:pb-16">
+    {% include "partials/breadcrumbs.njk" %}
+    <p class="eyebrow mt-10 flex items-center gap-3 lg:mt-14"><span class="h-px w-8 bg-pink"></span>{{ heroEyebrow }}</p>
+    <h1 class="mt-5 max-w-4xl text-5xl sm:text-6xl lg:text-8xl">{{ heroTitle | safe }}</h1>
+    {%- if heroLead %}
+    <p class="mt-6 max-w-2xl text-lg text-ink-soft">{{ heroLead }}</p>{% endif %}
+  </div>
+</section>

@@ -1,2 +1,17 @@
 # Local Netlify folder
 .netlify
+
+# build e dependências
+node_modules/
+dist/
+
+# Python (kit da marca)
+__pycache__/
+*.pyc
+.venv/
+
+# ambiente local
+.env
+.env.*
+!.env.example
+.DS_Store

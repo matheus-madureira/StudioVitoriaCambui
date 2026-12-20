@@ -1,0 +1,43 @@
+<footer class="bg-ink text-ivory/75">
+  <div class="wrap grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:py-20">
+    <div>
+      <img src="/assets/logo/logotipo-compacto-negativo.svg" alt="{{ site.name }}" width="230" height="64" class="h-14 w-auto" loading="lazy">
+      <p class="mt-6 max-w-xs text-[0.95rem]">Unhas, cílios e sobrancelhas com hora marcada, em {{ site.address.city }} — {{ site.address.state }}.</p>
+      <a href="{{ site.whatsapp.url }}" data-track="whatsapp" data-track-label="footer" target="_blank" rel="noopener" class="btn btn-primary mt-7">Agendar pelo WhatsApp</a>
+    </div>
+
+    <div>
+      <h2 class="eyebrow !text-ivory">Onde estamos</h2>
+      <address class="mt-4 text-[0.95rem] not-italic">
+        {{ site.address.street }}<br>{{ site.address.neighborhood }}, {{ site.address.city }} — {{ site.address.state }}<br>CEP {{ site.address.postalCode }}
+      </address>
+      <a href="/localizacao/" class="mt-3 inline-block text-gold underline-offset-4 hover:text-ivory hover:underline">Como chegar →</a>
+    </div>
+
+    <div>
+      <h2 class="eyebrow !text-ivory">Horários</h2>
+      {%- set hoursClass = "mt-4 text-[0.95rem]" %}{% include "partials/hours.njk" %}
+    </div>
+
+    <div>
+      <h2 class="eyebrow !text-ivory">Contato</h2>
+      <ul class="mt-4 space-y-2 text-[0.95rem]">
+        <li><a href="{{ site.whatsapp.url }}" data-track="whatsapp" data-track-label="footer-numero" target="_blank" rel="noopener" class="text-gold hover:text-ivory">WhatsApp {{ site.phone.display }}</a></li>
+        <li><a href="mailto:{{ site.email }}" data-track="email" data-track-label="footer" class="break-all text-gold hover:text-ivory">{{ site.email }}</a></li>
+        <li><a href="{{ site.social.youtube }}" target="_blank" rel="noopener me" class="text-gold hover:text-ivory">YouTube</a></li>
+        {%- if site.social.instagram %}
+        <li><a href="{{ site.social.instagram }}" target="_blank" rel="noopener me" class="text-gold hover:text-ivory">Instagram</a></li>{% endif %}
+      </ul>
+      <h2 class="eyebrow mt-8 !text-ivory">Serviços</h2>
+      <ul class="mt-4 space-y-1 text-[0.95rem]">
+        {%- for s in services %}
+        <li><a href="/servicos/{{ s.slug }}/" class="hover:text-ivory">{{ s.name }}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap flex flex-col gap-3 border-t border-ivory/10 py-6 text-xs tracking-[0.14em] text-gray uppercase sm:flex-row sm:justify-between">
+    <p>© {{ "" | year }} {{ site.name }}</p>
+    <p class="flex gap-5"><a href="/privacidade/" class="hover:text-ivory">Privacidade</a><button type="button" data-consent-open class="uppercase tracking-[0.14em] hover:text-ivory">Cookies</button></p>
+  </div>
+</footer>

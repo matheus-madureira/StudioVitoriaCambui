@@ -1,0 +1,24 @@
+{
+  "name": "studio-vitoria-cambui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site do Vitória Cambuí beauty studio — unhas, cílios e sobrancelhas em Guarulhos, SP.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm-run-all --parallel dev:*",
+    "dev:site": "eleventy --serve --quiet",
+    "dev:css": "tailwindcss -i src/assets/css/main.css -o dist/assets/css/main.css --watch",
+    "build": "eleventy && tailwindcss -i src/assets/css/main.css -o dist/assets/css/main.css --minify",
+    "check": "node scripts/check-links.mjs"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@netlify/functions": "^7.1.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "npm-run-all2": "^9.1.0",
+    "tailwindcss": "^4.3.5"
+  }
+}

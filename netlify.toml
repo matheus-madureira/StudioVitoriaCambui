@@ -1,0 +1,96 @@
+# Build do site estático (Eleventy + Tailwind) e funções em netlify/functions
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+
+# ---------------------------------------------------------------- links curtos
+# Use em bio do Instagram, cartão de visita, QR code: se o número mudar,
+# troca só aqui (e em src/_data/site.js).
+[[redirects]]
+  from = "/agendar"
+  to = "https://wa.me/5511973901212?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20no%20Vit%C3%B3ria%20Cambu%C3%AD."
+  status = 302
+
+[[redirects]]
+  from = "/whatsapp"
+  to = "/agendar"
+  status = 302
+
+[[redirects]]
+  from = "/mapa"
+  to = "https://www.google.com/maps/search/?api=1&query=Rua%20Fluorita%2C%20368%20-%20Invernada%2C%20Guarulhos%20-%20SP%2C%2007145-270"
+  status = 302
+
+# rotas alternativas que as pessoas costumam digitar
+[[redirects]]
+  from = "/contatos"
+  to = "/contato/"
+  status = 301
+[[redirects]]
+  from = "/localizacao-e-rotas"
+  to = "/localizacao/"
+  status = 301
+[[redirects]]
+  from = "/como-chegar"
+  to = "/localizacao/"
+  status = 301
+[[redirects]]
+  from = "/servicos"
+  to = "/#servicos"
+  status = 301
+
+# ---------------------------------------------------------------- headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(self), camera=(), microphone=(), payment=(), usb=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/assets/video/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/assets/logo/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/*.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+
+[[headers]]
+  for = "/.well-known/security.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Content-Type = "application/xml; charset=utf-8"
+
+[[headers]]
+  for = "/contato/obrigado/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@source "../../**/*.{njk,html,md,js}";
+
+/* ------------------------------------------------------------ fontes locais */
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/assets/fonts/InstrumentSerif-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/assets/fonts/InstrumentSerif-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans-Variable.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ------------------------------------------------------------ marca */
+@theme {
+  --color-ivory: #fbf7f1;
+  --color-sand: #efe4da;
+  --color-peach: #f3ccbe;
+  --color-peach-soft: #f9e6de;
+  --color-rose: #f4dce6;
+  --color-ink: #241f21;
+  --color-ink-soft: #4a4346;
+  --color-pink: #c93c7c;
+  --color-pink-deep: #a92e66;
+  --color-gold: #c3a063;
+  --color-green: #2f4234;
+  --color-gray: #9c9b98;
+  --color-line: rgb(36 31 33 / 0.12);
+
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: "General Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-card: 1.5rem;
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --animate-marquee: marquee 38s linear infinite;
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    @apply bg-ivory font-sans text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, .font-display {
+    @apply font-serif font-normal;
+    letter-spacing: -0.01em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { @apply bg-pink text-white; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-pink; }
+  /* links de texto em ouro (decisão da marca) */
+  .prose-link, main p a:not([class]) {
+    @apply text-gold underline decoration-gold/40 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink;
+  }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10; }
+
+  .eyebrow {
+    @apply text-[0.72rem] font-semibold tracking-[0.24em] text-ink-soft uppercase;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-6 text-[0.95rem] font-medium
+      tracking-wide text-center text-balance transition duration-300 ease-(--ease-soft) select-none;
+  }
+  .btn-primary { @apply bg-pink text-white shadow-[0_10px_30px_-12px_rgb(201_60_124/0.7)] hover:bg-ink; }
+  .btn-dark { @apply bg-ink text-ivory hover:bg-pink; }
+  .btn-ghost { @apply border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-ivory; }
+  .btn-light { @apply border border-ivory/50 text-ivory hover:bg-ivory hover:text-ink; }
+
+  .field { @apply flex flex-col gap-1.5; }
+  .field label, .field legend { @apply text-sm font-medium text-ink; }
+  .input {
+    @apply min-h-12 w-full rounded-2xl border border-ink/15 bg-white px-4 py-3 text-base text-ink
+      placeholder:text-gray transition focus:border-pink focus:ring-4 focus:ring-pink/15 focus:outline-none;
+  }
+  .chip input:checked + span { @apply border-ink bg-ink text-ivory; }
+  .chip span {
+    @apply inline-flex min-h-11 cursor-pointer items-center rounded-full border border-ink/15 bg-white px-4 text-sm transition hover:border-ink;
+  }
+  .chip input:focus-visible + span { @apply outline-2 outline-offset-2 outline-pink; }
+
+  .card { @apply rounded-(--radius-card) bg-white shadow-[0_1px_0_rgb(36_31_33/0.04),0_20px_40px_-28px_rgb(36_31_33/0.35)]; }
+}
+
+/* entrada suave dos blocos */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.9s var(--ease-soft), transform 0.9s var(--ease-soft); }
+  .reveal.is-in { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-marquee { animation: none; }
+}
+/* sem JS, nada fica escondido */
+.no-js .reveal { opacity: 1; transform: none; }

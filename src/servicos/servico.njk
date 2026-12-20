@@ -1,0 +1,91 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: services
+  size: 1
+  alias: service
+  addAllPagesToCollections: true
+permalink: "/servicos/{{ service.slug }}/"
+pageType: WebPage
+---
+{%- set waText = "Olá! Vim pelo site e gostaria de agendar " + (service.name | lower) + "." -%}
+<section class="border-b border-line">
+  <div class="wrap grid items-center gap-10 pt-6 pb-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:pt-10 lg:pb-20">
+    <div>
+      {% include "partials/breadcrumbs.njk" %}
+      <p class="eyebrow mt-10 flex items-center gap-3 lg:mt-14"><span class="h-px w-8 bg-pink"></span>{{ heroEyebrow }}</p>
+      <h1 class="mt-5 text-5xl sm:text-6xl lg:text-7xl">{{ service.h1 }}</h1>
+      <p class="mt-5 font-serif text-3xl text-pink italic">{{ service.headline }}</p>
+      {%- for p in service.intro %}
+      <p class="mt-5 max-w-xl text-lg text-ink-soft">{{ p }}</p>
+      {%- endfor %}
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href="https://wa.me/{{ site.whatsapp.number }}?text={{ waText | encode }}" data-track="whatsapp" data-track-label="pagina-{{ service.slug }}" target="_blank" rel="noopener" class="btn btn-primary">Agendar {{ service.name | lower }}</a>
+        <a href="#procedimentos" class="btn btn-ghost">Ver procedimentos</a>
+      </div>
+    </div>
+    <div class="overflow-hidden rounded-[2rem] bg-peach">
+      {% foto service.photo, service.photoAlt, "(min-width: 1024px) 40vw, 92vw", "aspect-[4/5] w-full object-cover", true %}
+    </div>
+  </div>
+</section>
+
+<section id="procedimentos" class="py-16 lg:py-24" aria-labelledby="proc-titulo">
+  <div class="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+    <div>
+      <p class="eyebrow">Procedimentos</p>
+      <h2 id="proc-titulo" class="mt-4 text-5xl lg:text-6xl">O que você pode <em class="text-pink">fazer aqui</em>.</h2>
+      <p class="mt-5 max-w-sm text-ink-soft">Valores e disponibilidade pelo WhatsApp.{% if service.slug in site.loyaltyServices %} Lembre: {{ site.loyalty | lower }}{% endif %}</p>
+    </div>
+    <ul class="divide-y divide-line border-y border-line">
+      {%- for item in service.items %}
+      <li class="grid gap-2 py-6 sm:grid-cols-[1fr_auto] sm:gap-8">
+        <div>
+          <h3 class="text-3xl">{{ item.name }}</h3>
+          <p class="mt-2 text-ink-soft">{{ item.description }}</p>
+        </div>
+        <a href="https://wa.me/{{ site.whatsapp.number }}?text={{ ('Olá! Vim pelo site e gostaria de agendar ' + item.name + '.') | encode }}"
+           data-track="whatsapp" data-track-label="item-{{ service.slug }}" target="_blank" rel="noopener"
+           class="self-center text-sm font-medium whitespace-nowrap underline decoration-ink/30 underline-offset-4 hover:decoration-pink">
+          {% if item.price %}a partir de R$ {{ item.price }}{% else %}Consultar valor{% endif %} →</a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="bg-peach-soft py-16 lg:py-24" aria-labelledby="cuidados-titulo">
+  <div class="wrap grid gap-10 lg:grid-cols-2 lg:gap-20">
+    <div>
+      <p class="eyebrow">Depois do procedimento</p>
+      <h2 id="cuidados-titulo" class="mt-4 text-5xl">Cuidados <em>em casa</em></h2>
+      <ol class="mt-8 grid gap-4">
+        {%- for c in service.care %}
+        <li class="flex gap-4 rounded-2xl bg-ivory p-5"><span class="font-serif text-3xl text-pink italic">{{ loop.index }}</span><span class="pt-1.5">{{ c }}</span></li>
+        {%- endfor %}
+      </ol>
+    </div>
+    <div>
+      <p class="eyebrow">Dúvidas</p>
+      <h2 class="mt-4 mb-8 text-5xl">Perguntas <em class="text-pink">frequentes</em></h2>
+      {%- set faqs = service.faq %}
+      {% include "partials/faq-list.njk" %}
+    </div>
+  </div>
+</section>
+
+<section class="py-16 lg:py-20" aria-label="Outros serviços">
+  <div class="wrap">
+    <p class="eyebrow">Veja também</p>
+    <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+      {%- for s in services %}{% if s.slug != service.slug %}
+      <li><a href="/servicos/{{ s.slug }}/" class="card group flex items-center justify-between gap-6 p-6">
+        <span><span class="eyebrow block !text-pink">{{ s.eyebrow }}</span><span class="font-serif text-3xl">{{ s.name }}</span></span>
+        <span class="grid size-11 place-items-center rounded-full border border-line transition group-hover:bg-ink group-hover:text-ivory" aria-hidden="true">→</span>
+      </a></li>
+      {%- endif %}{% endfor %}
+    </ul>
+  </div>
+</section>
+
+{% include "partials/cta-band.njk" %}

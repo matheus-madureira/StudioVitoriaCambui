@@ -1,0 +1,17 @@
+---
+layout: layouts/base.njk
+permalink: /404.html
+title: "Página não encontrada | Vitória Cambuí beauty studio"
+description: "A página que você procurou não existe."
+robots: "noindex, follow"
+sitemap: false
+---
+<section class="wrap flex min-h-[60dvh] flex-col items-start justify-center py-20">
+  <p class="eyebrow">Erro 404</p>
+  <h1 class="mt-5 text-6xl lg:text-8xl">Essa página <em class="text-pink">não existe</em>.</h1>
+  <p class="mt-6 max-w-lg text-lg text-ink-soft">Talvez o link tenha mudado. Que tal voltar ao início ou já garantir o seu horário?</p>
+  <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+    <a href="/" class="btn btn-dark">Ir para o início</a>
+    <a href="{{ site.whatsapp.url }}" data-track="whatsapp" data-track-label="404" target="_blank" rel="noopener" class="btn btn-primary">Agendar pelo WhatsApp</a>
+  </div>
+</section>

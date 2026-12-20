@@ -1,0 +1,84 @@
+{%- set canonical = page.url | absUrl(site.url) -%}
+{%- set ogImage = (image or "/og-image.jpg") | absUrl(site.url) -%}
+<!doctype html>
+<html lang="{{ site.lang }}" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  <link rel="canonical" href="{{ canonical }}">
+  <meta name="robots" content="{{ robots or 'index, follow, max-image-preview:large, max-snippet:-1' }}">
+  <meta name="author" content="{{ site.owner }}">
+  <meta name="geo.region" content="BR-SP">
+  <meta name="geo.placename" content="{{ site.address.city }}">
+  {%- if site.geo %}
+  <meta name="geo.position" content="{{ site.geo.lat }};{{ site.geo.lng }}">
+  <meta name="ICBM" content="{{ site.geo.lat }}, {{ site.geo.lng }}">{% endif %}
+  {%- if site.verification.google %}
+  <meta name="google-site-verification" content="{{ site.verification.google }}">{% endif %}
+  {%- if site.verification.bing %}
+  <meta name="msvalidate.01" content="{{ site.verification.bing }}">{% endif %}
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="{{ site.locale }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ ogTitle or title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ ogImage }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ site.name }}">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#FBF7F1">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="preload" href="/assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/GeneralSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css?v={{ site.buildId }}">
+  {%- block head %}{% endblock %}
+
+  {%- if site.analytics.gtmId %}
+  <script>
+    // Consent Mode v2: nada de cookies de análise antes do aceite (LGPD)
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("consent", "default", {
+      ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+      analytics_storage: localStorage.getItem("vc-consent") === "granted" ? "granted" : "denied",
+      wait_for_update: 500
+    });
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});
+    var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!="dataLayer"?"&l="+l:"";
+    j.async=true;j.src="https://www.googletagmanager.com/gtm.js?id="+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,"script","dataLayer","{{ site.analytics.gtmId }}");
+  </script>
+  {%- endif %}
+  <script type="application/ld+json">{% schema %}</script>
+</head>
+<body class="min-h-dvh pb-[calc(4.75rem+env(safe-area-inset-bottom))] lg:pb-0"
+      data-clarity-id="{{ site.analytics.clarityId }}">
+  {%- if site.analytics.gtmId %}
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ site.analytics.gtmId }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  {%- endif %}
+  <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-ivory">Pular para o conteúdo</a>
+
+  {% include "partials/header.njk" %}
+
+  <main id="conteudo">
+    {{ content | safe }}
+  </main>
+
+  {% include "partials/footer.njk" %}
+  {% include "partials/mobile-cta.njk" %}
+  {% include "partials/consent.njk" %}
+
+  <script type="module" src="/assets/js/main.js?v={{ site.buildId }}"></script>
+</body>
+</html>
