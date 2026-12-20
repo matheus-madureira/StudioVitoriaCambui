@@ -22,11 +22,11 @@
     <div>
       <h2 class="eyebrow !text-ivory">Contato</h2>
       <ul class="mt-4 space-y-2 text-[1.0125rem]">
-        <li><a href="{{ site.whatsapp.url }}" data-track="whatsapp" data-track-label="footer-numero" target="_blank" rel="noopener" class="text-gold hover:text-ivory">WhatsApp {{ site.phone.display }}</a></li>
-        <li><a href="mailto:{{ site.email }}" data-track="email" data-track-label="footer" class="text-gold hover:text-ivory">{{ site.email | replace("@", "<wbr>@") | safe }}</a></li>
-        <li><a href="{{ site.social.youtube }}" target="_blank" rel="noopener me" class="text-gold hover:text-ivory">Lives no YouTube</a></li>
+        <li><a href="{{ site.whatsapp.url }}" data-track="whatsapp" data-track-label="footer-numero" target="_blank" rel="noopener" class="text-gold underline-offset-4 hover:text-ivory hover:underline">WhatsApp {{ site.phone.display }}</a></li>
+        <li><a href="mailto:{{ site.email }}" data-track="email" data-track-label="footer" class="text-gold underline-offset-4 hover:text-ivory hover:underline">{{ site.email | replace("@", "<wbr>@") | safe }}</a></li>
+        <li><a href="{{ site.social.youtube }}" target="_blank" rel="noopener me" class="text-gold underline-offset-4 hover:text-ivory hover:underline">Cursos no YouTube</a></li>
         {%- if site.social.instagram %}
-        <li><a href="{{ site.social.instagram }}" target="_blank" rel="noopener me" class="text-gold hover:text-ivory">Instagram</a></li>{% endif %}
+        <li><a href="{{ site.social.instagram }}" target="_blank" rel="noopener me" class="text-gold underline-offset-4 hover:text-ivory hover:underline">Instagram</a></li>{% endif %}
       </ul>
       <h2 class="eyebrow mt-8 !text-ivory">Serviços</h2>
       <ul class="mt-4 space-y-1 text-[1.0125rem]">
