@@ -24,7 +24,7 @@ heroLead: "Fotos e vídeos reais do estúdio: os atendimentos, os detalhes e o e
       <p class="max-w-sm text-ivory/75">Use as setas ou arraste a foto para o lado.</p>
     </div>
     <div class="mt-12 lg:mt-16">
-      {%- set stackItems = atendimentos %}{% set stackLabel = "Atendimentos em destaque" %}
+      {%- set stackItems = atendimentos.slice(0, 7) %}{% set stackLabel = "Atendimentos em destaque" %}
       {% include "partials/polaroid-stack.njk" %}
     </div>
   </div>
@@ -72,7 +72,7 @@ heroLead: "Fotos e vídeos reais do estúdio: os atendimentos, os detalhes e o e
         </figure>
       </li>
       {%- for it in atendimentos %}
-      {%- set largo = loop.last %}
+      {%- set largo = it.largo %}
       <li data-servico="{{ it.servico }}"{% if largo %} class="sm:col-span-2"{% endif %}>
         <figure>
           <div class="overflow-hidden rounded-2xl bg-sand [&>picture]:block">

@@ -9,6 +9,7 @@ OUT=src/assets/img/estudio
 mkdir -p "$OUT"
 
 # nome-seo  arquivo-original
+# (fotos dos trabalhos, com marca d'água, ficam em scripts/fotos-trabalhos.py)
 while read -r name file; do
   [ -z "$name" ] && continue
   w=$(magick identify -format "%w" "$SRC/$file")
@@ -19,7 +20,6 @@ while read -r name file; do
   done
 done <<'LIST'
 vitoria-cambui-lash-nail-designer  WhatsApp Image 2026-12-19 at 15.52.27 (1).jpeg
-extensao-de-cilios-guarulhos       WhatsApp Image 2026-12-19 at 15.52.27.jpeg
 cartao-fidelidade                  WhatsApp Image 2026-12-19 at 15.52.28 (1).jpeg
 parede-estudio-logo                WhatsApp Image 2026-12-19 at 15.52.28 (2).jpeg
 cartela-de-cores-esmaltes          WhatsApp Image 2026-12-19 at 15.52.28 (3).jpeg
