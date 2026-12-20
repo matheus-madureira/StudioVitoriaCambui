@@ -37,6 +37,11 @@ export default {
   },
   // e-mail público de contato e parcerias (link mailto visível sem JavaScript)
   email: "contato@studiovitoriacambui.com.br",
+  // links de e-mail do site já abrem com o assunto (pedido do Matheus, 2026-12-20)
+  emailSubject: "Gostaria de mais informações dos atendimentos",
+  get emailUrl() {
+    return `mailto:${this.email}?subject=${encodeURIComponent(this.emailSubject)}`;
+  },
 
   address: {
     street: "Rua Fluorita, 368",

@@ -78,7 +78,7 @@ heroLead: "O jeito mais rápido é pelo WhatsApp: escolha o serviço e o melhor 
         <span><span class="eyebrow block">WhatsApp</span><span class="text-lg font-medium">{{ site.phone.display }}</span></span>
         <span class="notch" aria-hidden="true"><span class="notch-btn bg-ivory text-pink group-hover:bg-pink group-hover:text-white">{% include "partials/notch-arrow.njk" %}</span></span>
       </a>
-      <a href="mailto:{{ site.email }}" data-track="email" data-track-label="card-contato" class="card notch-frame [--notch-bg:var(--color-ink)] group flex flex-col items-start gap-4 p-5 sm:flex-row sm:items-center sm:p-6 sm:pr-20">
+      <a href="{{ site.emailUrl }}" data-track="email" data-track-label="card-contato" class="card notch-frame [--notch-bg:var(--color-ink)] group flex flex-col items-start gap-4 p-5 sm:flex-row sm:items-center sm:p-6 sm:pr-20">
         <span class="grid size-12 shrink-0 place-items-center rounded-full bg-peach"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg></span>
         <span class="min-w-0"><span class="eyebrow block">E-mail</span><span class="block text-[0.9375rem] font-medium [overflow-wrap:anywhere] sm:text-base">{{ site.email | replace("@", "<wbr>@") | safe }}</span><span class="mt-1 block text-sm text-ink-soft">Parcerias e contato profissional</span></span>
         <span class="notch" aria-hidden="true"><span class="notch-btn bg-ivory text-pink group-hover:bg-pink group-hover:text-white">{% include "partials/notch-arrow.njk" %}</span></span>

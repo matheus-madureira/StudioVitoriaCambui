@@ -38,3 +38,8 @@ Pedidos do Matheus em 20/12/2026, todos no mesmo deploy.
 - R14. Botão "voltar ao topo" só no celular, seguindo o NN/g (página com mais de 4 telas, aparece depois de 1,5 tela ao rolar para cima ou no fim, canto inferior direito, com texto "Topo", 44 px de altura, respeita "reduzir movimento", some com o aviso de cookies aberto).
 - R15. Barra fixa do celular e do tablet no formato curvo (topo arredondado com curva no meio, sem botão central): Agendar em rosa à esquerda, Localização à direita.
 - R15 (refeita). A barra curva foi recusada pelo Matheus. Nova barra: cápsula escura flutuante com fundo desfocado, Agendar horário em rosa ocupando o espaço e Localização à direita (só ícone abaixo de 380 px).
+- R16. Localização: CEP (8 dígitos, máscara 00000-000) ou endereço (4 a 200 caracteres), no navegador e em /api/rotas.
+- R17. Telefone com máscara brasileira: (11) 91234-5678 ou (11) 1234-5678; DDD sem zero; celular começa com 9. Exemplos em todos os campos.
+- R18. Botão Topo aparece depois de uma tela rolada e fica enquanto a pessoa estiver abaixo disso.
+- R19. Links de e-mail do site com assunto "Gostaria de mais informações dos atendimentos" (o security.txt fica sem assunto, pelo padrão).
+- R20. Revisão de segurança: cabeçalhos (CSP com frame-src e upgrade-insecure-requests, COOP), rel noopener noreferrer, limites de tamanho e formato nas funções, dados do Google no HTML só como número/cor, npm audit sem vulnerabilidades.

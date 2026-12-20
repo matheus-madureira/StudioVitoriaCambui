@@ -31,7 +31,7 @@
       <h2 class="eyebrow !text-ivory">Contato</h2>
       <ul class="mt-4 space-y-2 text-[1.0125rem] md:text-[calc(1.0125rem+1px)]">
         <li><a href="{{ site.whatsapp.url }}" data-track="whatsapp" data-track-label="footer-numero" target="_blank" rel="noopener noreferrer" class="text-gold underline-offset-4 hover:underline">{{ site.phone.display }}<span class="sr-only"> (WhatsApp)</span></a></li>
-        <li><a href="mailto:{{ site.email }}" data-track="email" data-track-label="footer" class="text-gold underline-offset-4 hover:underline">{{ site.email | replace("@", "<wbr>@") | safe }}</a></li>
+        <li><a href="{{ site.emailUrl }}" data-track="email" data-track-label="footer" class="text-gold underline-offset-4 hover:underline">{{ site.email | replace("@", "<wbr>@") | safe }}</a></li>
         <li><a href="{{ site.social.youtube }}" target="_blank" rel="noopener noreferrer me" class="text-gold underline-offset-4 hover:underline">Cursos no YouTube</a></li>
         {%- if site.social.instagram %}
         <li><a href="{{ site.social.instagram }}" target="_blank" rel="noopener noreferrer me" class="text-gold underline-offset-4 hover:underline">Instagram</a></li>{% endif %}
