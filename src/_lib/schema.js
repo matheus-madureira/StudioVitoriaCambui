@@ -59,6 +59,12 @@ export function buildSchema(ctx) {
       availableLanguage: "pt-BR",
     },
     founder: { "@type": "Person", name: site.owner, jobTitle: "Lash, nail & brow designer" },
+    // agendamento é pelo WhatsApp (spec melhorias-02, R7)
+    potentialAction: {
+      "@type": "ReserveAction",
+      name: "Agendar pelo WhatsApp",
+      target: { "@type": "EntryPoint", urlTemplate: site.whatsapp.url, inLanguage: site.lang },
+    },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Serviços de beleza",

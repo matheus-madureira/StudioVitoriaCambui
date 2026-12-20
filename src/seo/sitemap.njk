@@ -8,8 +8,9 @@ eleventyExcludeFromCollections: true
   <url>
     <loc>{{ p.url | absUrl(site.url) }}</loc>
     <lastmod>{{ site.buildDate | isoDate }}</lastmod>
-    {%- if p.data.image %}
-    <image:image><image:loc>{{ p.data.image | absUrl(site.url) }}</image:loc></image:image>
+    {%- set img = p.data.image or (p.data.service and ("/assets/img/estudio/" + p.data.service.photo + "-1200.webp")) %}
+    {%- if img %}
+    <image:image><image:loc>{{ img | absUrl(site.url) }}</image:loc></image:image>
     {%- endif %}
   </url>
 {%- endfor %}

@@ -22,7 +22,9 @@ URL: {{ site.url }}/servicos/{{ s.slug }}/
 
 {{ s.summary }}
 
-{% for p in s.intro %}{{ p }}
+{% for p in s.about %}{{ p }}
+
+{% endfor %}{% for p in s.intro %}{{ p }}
 
 {% endfor %}### Procedimentos
 
@@ -46,4 +48,8 @@ URL: {{ site.url }}/servicos/{{ s.slug }}/
 {% endfor %}
 ## Como chegar
 
-Na página {{ site.url }}/localizacao/ a pessoa digita o endereço de partida (ou usa a localização do celular) e o site mostra rotas de transporte público (ônibus, metrô e trem) e de carro calculadas pelo Google Maps, além de links para abrir a rota no aplicativo.
+Na página {{ site.url }}/localizacao/ a pessoa digita o endereço de partida (ou usa a localização do celular) e escolhe transporte público ou carro: a rota abre pronta no Google Maps, em outra aba.
+
+## Redes
+
+- Lives no YouTube: {{ site.social.youtube }}

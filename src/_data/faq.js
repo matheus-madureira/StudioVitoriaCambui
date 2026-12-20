@@ -14,7 +14,7 @@ const hoursAnswer = site.hours.length
 export default [
   {
     q: "Onde fica o Vitória Cambuí beauty studio?",
-    a: `Na ${a.street}, no bairro ${a.neighborhood}, em ${a.city} (${a.state}), CEP ${a.postalCode}. Na página Localização você digita o seu endereço e vê as opções de ônibus, metrô e carro.`,
+    a: `Na ${a.street}, no bairro ${a.neighborhood}, em ${a.city} (${a.state}), CEP ${a.postalCode}. Na página Localização você digita o seu endereço e abre a rota de transporte público ou de carro no Google Maps.`,
   },
   {
     q: "Como faço para agendar?",
