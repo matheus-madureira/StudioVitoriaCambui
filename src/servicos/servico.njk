@@ -20,8 +20,8 @@ pageType: WebPage
       <p class="mt-5 max-w-xl text-lg text-ink-soft">{{ p }}</p>
       {%- endfor %}
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-        <a href="https://wa.me/{{ site.whatsapp.number }}?text={{ waText | encode }}" data-track="whatsapp" data-track-label="pagina-{{ service.slug }}" target="_blank" rel="noopener" class="btn btn-primary">Agendar {{ service.name | lower }}</a>
-        <a href="#procedimentos" class="btn btn-ghost">Ver procedimentos</a>
+        <a href="https://wa.me/{{ site.whatsapp.number }}?text={{ waText | encode }}" data-track="whatsapp" data-track-label="pagina-{{ service.slug }}" target="_blank" rel="noopener" class="btn btn-lg btn-primary">Agendar {{ service.name | lower }}</a>
+        <a href="#procedimentos" class="btn btn-lg btn-ghost">Ver procedimentos</a>
       </div>
     </div>
     <div class="overflow-hidden rounded-[2rem] bg-peach">

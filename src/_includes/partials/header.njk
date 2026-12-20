@@ -9,7 +9,7 @@
     <nav aria-label="Principal" class="hidden lg:block">
       <ul class="flex items-center gap-7">
         {%- for item in nav %}
-        <li><a href="{{ item.url }}" class="relative py-2 text-[0.8rem] font-medium tracking-[0.16em] text-ink-soft uppercase transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-pink after:transition-transform after:duration-500 hover:text-ink hover:after:scale-x-100 aria-[current=page]:text-ink aria-[current=page]:after:scale-x-100"
+        <li><a href="{{ item.url }}" class="relative py-2 text-[0.8625rem] font-medium tracking-[0.16em] text-ink-soft uppercase transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-pink after:transition-transform after:duration-500 hover:text-ink hover:after:scale-x-100 aria-[current=page]:text-ink aria-[current=page]:after:scale-x-100"
                {%- if page.url == item.url %} aria-current="page"{% endif %}>{{ item.name }}</a></li>
         {%- endfor %}
       </ul>
@@ -22,7 +22,7 @@
 
     <div class="flex items-center justify-end gap-3">
       <a href="{{ site.whatsapp.url }}" data-track="whatsapp" data-track-label="header"
-         class="btn btn-primary hidden !min-h-11 !px-5 sm:inline-flex" target="_blank" rel="noopener">
+         class="btn btn-primary hidden sm:inline-flex" target="_blank" rel="noopener">
         Agendar horário
       </a>
       <button type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-mobile"
@@ -42,10 +42,10 @@
        class="fixed inset-x-0 top-[4.25rem] bottom-0 z-[45] overflow-y-auto bg-ivory lg:hidden">
     <nav aria-label="Menu" class="wrap flex min-h-full flex-col pt-6 pb-[calc(2rem+env(safe-area-inset-bottom))]">
       <ul class="divide-y divide-line border-y border-line">
-        <li><a href="/" class="flex items-baseline justify-between py-4 font-serif text-4xl italic">Início <span class="font-sans text-xs not-italic tracking-[0.2em] text-gray">01</span></a></li>
+        <li><a href="/" class="flex items-baseline justify-between py-4 font-serif text-4xl italic">Início <span class="font-sans text-xs not-italic tracking-[0.2em] text-gray" aria-hidden="true">01</span></a></li>
         {%- for item in nav %}
         <li><a href="{{ item.url }}" class="flex items-baseline justify-between py-4 font-serif text-4xl italic"
-               {%- if page.url == item.url %} aria-current="page"{% endif %}>{{ item.name }} <span class="font-sans text-xs not-italic tracking-[0.2em] text-gray">0{{ loop.index + 1 }}</span></a></li>
+               {%- if page.url == item.url %} aria-current="page"{% endif %}>{{ item.name }} <span class="font-sans text-xs not-italic tracking-[0.2em] text-gray" aria-hidden="true">0{{ loop.index + 1 }}</span></a></li>
         {%- endfor %}
       </ul>
       <p class="eyebrow mt-8">Serviços</p>
@@ -55,7 +55,7 @@
         {%- endfor %}
       </ul>
       <div class="mt-auto pt-10">
-        <a href="{{ site.whatsapp.url }}" data-track="whatsapp" data-track-label="menu" target="_blank" rel="noopener" class="btn btn-primary w-full">Agendar pelo WhatsApp</a>
+        <a href="{{ site.whatsapp.url }}" data-track="whatsapp" data-track-label="menu" target="_blank" rel="noopener" class="btn btn-lg btn-primary w-full">Agendar pelo WhatsApp</a>
         <p class="mt-4 text-center text-sm text-ink-soft">{{ site.address.street }} · {{ site.address.city }}</p>
       </div>
     </nav>
