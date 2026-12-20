@@ -1,6 +1,6 @@
-# Vitória Cambuí · beauty studio
+# Studio Vtória Cambui
 
-Site do **Vitória Cambuí beauty studio**, estúdio de unhas, extensão de cílios e design de sobrancelhas em Guarulhos (SP).
+Site para agendamentos via whatsapp do estúdio de unhas, extensão de cílios e design de sobrancelhas em Guarulhos (SP).
 O site existe para duas coisas: **gerar agendamentos pelo WhatsApp** e **ser encontrado** no Google, no Google Maps e nas IAs.
 
 🌐 <https://studiovitoriacambui.com.br>
