@@ -1,0 +1,15 @@
+---
+permalink: /teste-endereco/
+eleventyExcludeFromCollections: true
+---
+<!doctype html><html lang="pt-BR"><meta name="robots" content="noindex"><title>teste</title><h1>teste</h1><pre id="out">...</pre>
+<script type="module">
+const pts = [[-23.44690,-46.47400],[-23.56134,-46.65588],[-23.40367,-46.48143]];
+const out = [];
+for (const [lat,lng] of pts) {
+  const r = await fetch("/api/endereco",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lat,lng})});
+  out.push(`${lat},${lng} -> ${r.status} ${await r.text()}`);
+  await new Promise(res=>setTimeout(res,1200));
+}
+document.getElementById("out").textContent = out.join("\n");
+</script>
