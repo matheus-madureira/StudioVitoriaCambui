@@ -8,7 +8,7 @@
 const env = (name, fallback = "") => process.env[name]?.trim() || fallback;
 
 const phoneDigits = "5511973901212";
-const whatsappText = "Olá! Vim pelo site e gostaria de agendar um horário no Vitória Cambuí.";
+const whatsappText = "Olá! Vim pelo site e gostaria de realizar um agendamento.";
 
 export default {
   url: env("SITE_URL", "https://studiovitoriacambui.com.br"),
