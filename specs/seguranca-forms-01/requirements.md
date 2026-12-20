@@ -37,3 +37,4 @@ Pedidos do Matheus em 20/12/2026, todos no mesmo deploy.
 
 - R14. Botão "voltar ao topo" só no celular, seguindo o NN/g (página com mais de 4 telas, aparece depois de 1,5 tela ao rolar para cima ou no fim, canto inferior direito, com texto "Topo", 44 px de altura, respeita "reduzir movimento", some com o aviso de cookies aberto).
 - R15. Barra fixa do celular e do tablet no formato curvo (topo arredondado com curva no meio, sem botão central): Agendar em rosa à esquerda, Localização à direita.
+- R15 (refeita). A barra curva foi recusada pelo Matheus. Nova barra: cápsula escura flutuante com fundo desfocado, Agendar horário em rosa ocupando o espaço e Localização à direita (só ícone abaixo de 380 px).
