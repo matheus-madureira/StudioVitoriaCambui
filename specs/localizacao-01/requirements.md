@@ -12,6 +12,7 @@ Pedido do Matheus (2026-12-20): na página Localização, do tablet para cima, o
 - R2. O card de Endereço e Horários fica por cima do mapa, no canto inferior direito.
 - R3. O formulário "Monte sua rota" fica na metade esquerda; o botão "Já sabe como chegar? Agende seu horário" passa para baixo do formulário, para não tapar mais o mapa.
 - R4. O campo de origem mostra "CEP ou endereço completo".
+- R6. **Rodapé.** O texto "Vitória Cambuí · Beauty Studio © <ano> - Todos os direitos reservados." fica em maiúsculas, com o mesmo tamanho, peso e espaçamento de "Privacidade" e "Cookies", à direita na mesma linha.
 - R5. No celular (abaixo de 768 px), a ordem e o visual continuam os de hoje.
 
 ## Critérios de aceite
