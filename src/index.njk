@@ -119,12 +119,15 @@ faqSource: faq
 </section>
 
 {# ============================================================ FIDELIDADE #}
-<section class="bg-peach" aria-labelledby="fidelidade-titulo">
-  <div class="wrap grid items-center gap-10 py-16 md:grid-cols-[0.9fr_1.1fr] lg:gap-20 lg:py-24">
-    <div class="reveal order-2 overflow-hidden rounded-[2rem] md:order-1">
-      {% foto "cartao-fidelidade", "Cartões fidelidade para unhas, cílios e sobrancelhas sobre uma bandeja dourada", "(min-width: 768px) 40vw, 92vw", "aspect-[4/5] w-full object-cover md:aspect-[4/5]" %}
+{#- Do tablet (md) para cima, a foto ocupa toda a metade esquerda da seção, de cima a baixo e
+    até a borda da tela, sem arredondamento; o texto fica à direita. No celular, nada muda
+    (spec localizacao-01, R7). #}
+<section class="relative bg-peach" aria-labelledby="fidelidade-titulo">
+  <div class="wrap grid items-center gap-10 py-16 md:min-h-[38rem] md:grid-cols-2 md:gap-0 lg:min-h-[44rem] lg:py-24">
+    <div class="reveal order-2 overflow-hidden rounded-[2rem] md:absolute md:inset-y-0 md:left-0 md:order-1 md:w-1/2 md:rounded-none md:[&>picture]:block md:[&>picture]:h-full">
+      {% foto "cartao-fidelidade", "Cartões fidelidade para unhas, cílios e sobrancelhas sobre uma bandeja dourada", "(min-width: 768px) 50vw, 92vw", "aspect-[4/5] w-full object-cover md:aspect-auto md:h-full" %}
     </div>
-    <div class="reveal order-1 md:order-2">
+    <div class="reveal order-1 md:order-2 md:col-start-2 md:pl-10 lg:pl-16">
       <p class="eyebrow">Cartão fidelidade</p>
       <h2 id="fidelidade-titulo" class="mt-4 text-5xl lg:text-7xl">O 10º é por <em>nossa conta</em>.</h2>
       <p class="mt-5 max-w-md text-lg text-ink-soft">{{ site.loyalty }} O cartão é carimbado a cada visita.</p>
