@@ -23,6 +23,11 @@ const MODES = {
 const COORDS = /^-?\d{1,2}\.\d+,-?\d{1,3}\.\d+$/;
 const HERE = "Minha localização atual";
 
+// mesmo critério da função /api/rotas: endereço curto ("Rua X, 10") ganha a cidade,
+// senão o mapa embutido não acha a origem e mostra o mundo inteiro
+const withRegion = (origin) =>
+  COORDS.test(origin) || /guarulhos|s[aã]o paulo|\bsp\b|\d{5}-?\d{3}/i.test(origin) ? origin : `${origin}, Guarulhos - SP`;
+
 export const mapsUrl = (origin, mode) =>
   `https://www.google.com/maps/dir/?${new URLSearchParams({ api: "1", origin, destination: DESTINATION, travelmode: mode })}`;
 
@@ -35,6 +40,9 @@ export function initRoutes() {
   const last = document.querySelector("[data-route-last]");
   const map = document.querySelector("[data-route-map]");
   let coords = ""; // "lat,lng" quando a pessoa usa a localização do aparelho
+  let currentMode = "";
+  let shownOrigin = "";
+  let cache = { origin: "", data: null }; // última resposta da /api/rotas, para trocar de modo sem refazer a busca
 
   const say = (text) => {
     status.textContent = text;
@@ -49,7 +57,7 @@ export function initRoutes() {
     const info = MODES[mode];
     if (!info) return;
     if (map) {
-      map.src = `https://www.google.com/maps?output=embed&saddr=${encodeURIComponent(origin)}&daddr=${encodeURIComponent(DESTINATION)}&dirflg=${info.dirflg}`;
+      map.src = `https://www.google.com/maps?output=embed&saddr=${encodeURIComponent(withRegion(origin))}&daddr=${encodeURIComponent(DESTINATION)}&dirflg=${info.dirflg}`;
     }
     form.querySelectorAll("button[data-mode]").forEach((button) => {
       const active = button.dataset.mode === mode;
@@ -60,6 +68,27 @@ export function initRoutes() {
       `De ${COORDS.test(origin) ? "sua localização" : origin}, de ${info.label}.`;
     last.querySelector("[data-route-last-link]").href = mapsUrl(origin, mode);
     last.classList.remove("hidden");
+    currentMode = mode;
+    shownOrigin = origin;
+    stats();
+  }
+
+  // tempo e distância do modo escolhido, ao lado do resumo (spec melhorias-03, R2)
+  function stats() {
+    const box = last.querySelector("[data-route-stats]");
+    if (!box) return;
+    const data = cache.origin === shownOrigin ? cache.data : null;
+    const pick = currentMode === "driving" ? data?.drive : data?.transit?.[0];
+    if (!pick?.duration) {
+      box.classList.add("hidden");
+      return;
+    }
+    box.querySelector("[data-route-time]").textContent = pick.duration;
+    box.querySelector("[data-route-km]").textContent = pick.distance || "—";
+    box.querySelector("[data-route-note]").textContent = currentMode === "driving"
+      ? "Estimativa do Google Maps com o trânsito de agora."
+      : "Estimativa do Google Maps para sair agora, com a caminhada.";
+    box.classList.remove("hidden");
   }
 
   // estado na URL (?de=…&modo=…): sobrevive à troca de aba, ao recarregar e ao compartilhar (R5)
@@ -71,6 +100,11 @@ export function initRoutes() {
   }
 
   async function summarize(origin) {
+    if (cache.origin === origin && cache.data) {
+      render(cache.data);
+      stats();
+      return;
+    }
     results.innerHTML = "";
     const payload = COORDS.test(origin)
       ? { lat: Number(origin.split(",")[0]), lng: Number(origin.split(",")[1]) }
@@ -82,7 +116,9 @@ export function initRoutes() {
         body: JSON.stringify(payload),
       });
       if (!res.ok) return; // sem chave da Routes API ou sem rota: o Google Maps já resolve
-      render(await res.json());
+      cache = { origin, data: await res.json() };
+      render(cache.data);
+      stats();
     } catch { /* rede instável: o link do Google Maps continua valendo */ }
   }
 

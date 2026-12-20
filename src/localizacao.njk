@@ -49,9 +49,26 @@ heroLead: "Digite de onde você vai sair e escolha transporte público ou carro:
       </div>
 
       <div data-route-status class="mt-6 hidden rounded-2xl bg-white px-5 py-4 text-sm" role="status" aria-live="polite"></div>
-      <div data-route-last class="mt-6 hidden rounded-2xl bg-peach-soft px-5 py-4 text-sm">
-        <p><span class="eyebrow block">Sua rota</span><span data-route-last-text class="mt-1 block text-base"></span></p>
-        <a data-route-last-link href="#" target="_blank" rel="noopener" data-track="maps" data-track-label="rota-reabrir" class="prose-link mt-2 inline-block">Abrir de novo no Google Maps<span class="sr-only"> (abre em outra aba)</span></a>
+      {#- Tempo e distância ao lado do resumo (spec melhorias-03, R2): só aparecem quando a
+          função /api/rotas responde com números do Google; sem a chave, o card segue como antes. #}
+      <div data-route-last class="mt-6 hidden rounded-2xl bg-peach-soft px-5 py-4 text-sm sm:flex sm:items-center sm:gap-6">
+        <div class="min-w-0 flex-1">
+          <p><span class="eyebrow block">Sua rota</span><span data-route-last-text class="mt-1 block text-base"></span></p>
+          <a data-route-last-link href="#" target="_blank" rel="noopener" data-track="maps" data-track-label="rota-reabrir" class="prose-link mt-2 inline-block">Abrir de novo no Google Maps<span class="sr-only"> (abre em outra aba)</span></a>
+        </div>
+        <div data-route-stats class="mt-4 hidden sm:mt-0 sm:w-64 sm:shrink-0" aria-live="polite">
+          <dl class="grid grid-cols-2 gap-2.5">
+            <div class="rounded-xl bg-ivory px-3.5 py-3">
+              <dt class="eyebrow block">Tempo</dt>
+              <dd data-route-time class="mt-1 font-serif text-2xl leading-none whitespace-nowrap"></dd>
+            </div>
+            <div class="rounded-xl bg-ivory px-3.5 py-3">
+              <dt class="eyebrow block">Distância</dt>
+              <dd data-route-km class="mt-1 font-serif text-2xl leading-none whitespace-nowrap"></dd>
+            </div>
+          </dl>
+          <p data-route-note class="mt-2 text-[0.8125rem] leading-snug text-ink-soft"></p>
+        </div>
       </div>
       <div data-route-results class="mt-6 grid gap-4" aria-live="polite"></div>
     </div>
