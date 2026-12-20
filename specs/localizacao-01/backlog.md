@@ -19,3 +19,4 @@
 | 2026-12-20 | prévia `deploy-preview-6` | 1024 e 768 px, `/localizacao/` | Aprovado após ajuste: botões de modo e card do mapa em uma coluna até 1280 px |
 | 2026-12-20 | prévia `deploy-preview-6` | 1440 e 768 px, home | Aprovado: foto do cartão fidelidade em toda a metade esquerda, texto à direita |
 | 2026-12-20 | prévia `deploy-preview-6` | 500 px, home e `/localizacao/` | Aprovado: celular igual à produção; rodapé com direitos em maiúsculas, como Privacidade e Cookies |
+| 2026-12-20 | prévia `deploy-preview-6` | 1440×813, `/sobre/` | Aprovado: topo verde, breadcrumb, eyebrow, título e texto em ivory, "Vitória Cambuí" em rosa; resto da página igual |
