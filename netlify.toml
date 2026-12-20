@@ -14,7 +14,7 @@
 # troca só aqui (e em src/_data/site.js).
 [[redirects]]
   from = "/agendar"
-  to = "https://wa.me/5511973901212?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20no%20Vit%C3%B3ria%20Cambu%C3%AD."
+  to = "https://wa.me/5511973901212?text=Ol%C3%A1!%20Gostaria%20de%20realizar%20um%20agendamento."
   status = 302
 
 [[redirects]]
