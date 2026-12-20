@@ -8,6 +8,7 @@ import { initConsent } from "./modules/consent.js";
 import { initOrigem } from "./modules/origem.js";
 import { initStacks, initFilters } from "./modules/stack.js";
 import { initTracking } from "./modules/tracking.js";
+import { initToTop } from "./modules/to-top.js";
 
 document.documentElement.classList.replace("no-js", "js");
 
@@ -23,3 +24,4 @@ initOrigem();
 initStacks();
 initFilters();
 initTracking();
+initToTop();

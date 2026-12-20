@@ -1,0 +1,10 @@
+{#- Voltar ao topo, só no celular (pedido do Matheus, 2026-12-20; spec seguranca-forms-01, R14).
+    Segue o NN/g: só em página longa (mais de 4 telas), aparece depois de algumas telas
+    quando a pessoa rola para cima ou chega ao fim, fica parado no canto inferior direito,
+    com texto e não só a seta. Fica acima da barra de agendamento e some enquanto o aviso
+    de cookies estiver aberto. Sem JavaScript, não aparece (o atributo hidden fica). -#}
+<button type="button" data-to-top hidden aria-label="Voltar ao topo"
+        class="to-top fixed right-4 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-40 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-peach py-2 pr-4 pl-3 text-sm font-medium text-ink shadow-[0_10px_24px_-10px_rgb(36_31_33/0.55)] md:hidden">
+  <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  Topo
+</button>

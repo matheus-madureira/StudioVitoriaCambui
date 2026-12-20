@@ -189,6 +189,14 @@
   .stack-dot { @apply h-0.5 max-w-8 flex-1 rounded-full bg-ivory/25 transition-colors duration-300; }
   .stack-dot[data-active] { @apply bg-peach; }
 
+  /* voltar ao topo: entra e sai com opacidade e um leve deslize, só CSS */
+  .to-top {
+    opacity: 0; transform: translateY(0.75rem); pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+  .to-top[data-visible] { opacity: 1; transform: none; pointer-events: auto; }
+  .to-top:hover, .to-top:focus-visible { @apply bg-ink text-peach; }
+  body:has([data-consent]:not([hidden])) .to-top { display: none; }
   .card { @apply rounded-(--radius-card) bg-white shadow-[0_1px_0_rgb(36_31_33/0.04),0_20px_40px_-28px_rgb(36_31_33/0.35)]; }
 }
 
@@ -203,6 +211,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .stack-card { transition: none; }
+  .to-top { transition: none; transform: none; }
 }
 /* texto ao lado da pilha: entra suave junto com a foto (spec ajustes-01, R3) */
 @media (prefers-reduced-motion: no-preference) {
