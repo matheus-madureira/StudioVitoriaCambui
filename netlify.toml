@@ -55,25 +55,66 @@
     Permissions-Policy = "geolocation=(self), camera=(), microphone=(), payment=(), usb=()"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
 
+# ---------------------------------------------------------------- cache (spec melhorias-03, R6)
+# Páginas HTML: ficam no padrão do Netlify (o CDN guarda e troca a cada deploy; o
+# navegador só confere com um 304 rápido), para ninguém ver página velha depois de publicar.
+# CSS e o main.js: o endereço muda a cada build (?v=buildId), então podem ficar 1 ano.
+# Fotos, vídeo, logos e ícones: o endereço não muda, então 8 horas.
+# Módulos JS (importados sem ?v pelo main.js): seguem o padrão, para não misturar versões.
 [[headers]]
   for = "/assets/fonts/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
+  for = "/assets/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/js/main.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
   for = "/assets/img/*"
   [headers.values]
-    Cache-Control = "public, max-age=2592000"
+    Cache-Control = "public, max-age=28800"
 
 [[headers]]
   for = "/assets/video/*"
   [headers.values]
-    Cache-Control = "public, max-age=2592000"
+    Cache-Control = "public, max-age=28800"
 
 [[headers]]
   for = "/assets/logo/*"
   [headers.values]
-    Cache-Control = "public, max-age=2592000"
+    Cache-Control = "public, max-age=28800"
+
+[[headers]]
+  for = "/favicon*"
+  [headers.values]
+    Cache-Control = "public, max-age=28800"
+
+[[headers]]
+  for = "/apple-touch-icon.png"
+  [headers.values]
+    Cache-Control = "public, max-age=28800"
+
+[[headers]]
+  for = "/icon-*"
+  [headers.values]
+    Cache-Control = "public, max-age=28800"
+
+[[headers]]
+  for = "/og-image.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=28800"
+
+[[headers]]
+  for = "/site.webmanifest"
+  [headers.values]
+    Cache-Control = "public, max-age=28800"
 
 [[headers]]
   for = "/*.txt"
