@@ -20,3 +20,7 @@ Pedido do Matheus em 20/12/2026, para subir direto em produção depois de testa
 2. Fotos grandes não ocupam mais que uma tela no tablet em pé (início, serviços, sobre).
 3. Blocos que ficavam sobrando no tablet ganham um arranjo próprio: terceiro card de serviço na horizontal, cartão fidelidade em três colunas, "O estúdio" e "Sobre" em duas colunas, galeria alinhada com o texto.
 4. Celular e desktop sem regressão.
+
+## R4. Faixa "Agendamento" na página Localização
+
+Pedido do Matheus em 20/12/2026 (mesmo pacote): a faixa rosa "Seu próximo momento começa aqui" (`partials/cta-band.njk`, a mesma das outras páginas) entra logo acima do rodapé na página Localização.
